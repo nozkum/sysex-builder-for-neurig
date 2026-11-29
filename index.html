@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.2.8 / build 2611300037 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.2.9 / build 2611300045 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -125,7 +125,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.8</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.9</span></div>
 </header>
 <div style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style="font-size:12px;">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span></div>
 <div style="border:1px solid #a33; background:#2a1315; color:#ffb3b3; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style="font-size:12px;">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span></div>
@@ -243,8 +243,8 @@
 </form>
 <iframe name="reportFrame" id="reportFrame" style="display:none;"></iframe>
 <h2>開発を応援する</h2>
-<p class="note">このツールは個人が趣味で開発しています。役に立ったら応援していただけると励みになります。今後の開発の支えになります。</p>
-<div style="margin:8px 0 14px;"><a href="https://square.link/u/E52aGngs" target="_blank" rel="noopener" style="display:inline-block; background:#c9a227; color:#141414; font-weight:700; font-size:15px; padding:10px 28px; border-radius:8px; text-decoration:none;">応援する</a></div>
+<p class="note">このツールは個人が趣味で開発しています。役に立ったら応援していただけると励みになります。今後の開発の支えになります。<br>This tool is developed by an individual as a hobby. If it helps you, your support would really encourage further development.</p>
+<div style="margin:8px 0 14px;"><a href="https://square.link/u/E52aGngs" target="_blank" rel="noopener" style="display:inline-block; background:#c9a227; color:#141414; font-weight:700; font-size:15px; padding:10px 28px; border-radius:8px; text-decoration:none;">応援する / Support</a></div>
 <footer>
 <p class="note">【免責・非公式ツールについて】<br>
 本ツールは有志による非公式のサードパーティ製ツールです。株式会社ズーム（ZOOM）およびその関連会社とは一切関係がなく、ZOOM の承認・推奨を受けたものではありません。「NEURIG」「ZOOM」は株式会社ズームの商標または登録商標です。本ツールに関する問い合わせを ZOOM に行わないでください。ZOOM は本ツールについて案内・サポートできません。本ツールの利用は自己責任でお願いします。本体データ（リグ等）の消失・変更について作者は責任を負いません。大切なデータは事前にバックアップしてください。<br><br>[Disclaimer] This is an unofficial third-party tool created by an individual as a hobby. It is not affiliated with, endorsed, or supported by ZOOM Corporation. "NEURIG" and "ZOOM" are trademarks of ZOOM Corporation. Please do not contact ZOOM regarding this tool. Use at your own risk, and back up your data in advance. The author is not responsible for any loss or alteration of data (such as rigs) on your device.</p>
@@ -3084,7 +3084,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.2.8 (build 2611300037)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.2.9 (build 2611300045)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
