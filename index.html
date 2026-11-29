@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.2.10 / build 2611300127 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.2.11 / build 2611300131 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -125,7 +125,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.10</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.11</span></div>
 </header>
 <div style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style="font-size:12px;">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span></div>
 <div style="border:1px solid #a33; background:#2a1315; color:#ffb3b3; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style="font-size:12px;">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span></div>
@@ -3058,7 +3058,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.2.10 (build 2611300127)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.2.11 (build 2611300131)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
@@ -3108,7 +3108,19 @@ for (const ef of EFFECTS) {
 
 // ---- state ----
 const blocks = [];
-for (let i = 0; i < NBLOCKS; i++) blocks.push({ enabled: true, fx: "", fxB: undefined, onOffA: undefined, onOffB: undefined, setFxA: true, setFxB: false, slotA: undefined, slotB: undefined, params: [], paramsFxKey: "", paramsB: [], paramsBFxKey: "", fetched: "", amb: false });
+function initBlocks() {
+  blocks.length = 0;
+  for (let i = 0; i < NBLOCKS; i++) blocks.push({ enabled: true, fx: "", fxB: undefined, onOffA: undefined, onOffB: undefined, setFxA: true, setFxB: false, slotA: undefined, slotB: undefined, params: [], paramsFxKey: "", paramsB: [], paramsBFxKey: "", fetched: "", amb: false });
+}
+initBlocks();
+let rigLoaded = false;
+function resetEditorUnloaded(target) {
+  initBlocks();
+  rigLoaded = false;
+  selBlock = 0;
+  renderChain(); renderEditor(); regenerate();
+  $("fetchInfo").textContent = `Rig ${target} に切り替えました。[リグ読み込み] で内容を取得してください`;
+}
 
 // ---- MIDI ----
 let midiOut = null, midiIn = null, waiter = null;
@@ -3149,6 +3161,7 @@ function onMidiMessage(e) {
   if (d[0] === 0xC0 && rigQueryAt && Date.now() - rigQueryAt < 4000) {
     const rig = ($("selPcMode").value === "direct" ? lastBankLsb * 128 + d[1] : lastBankLsb * 10 + d[1]) + 1;
     curRigNum = rig;
+    $("rigNum").value = rig;
     { const cl = $("curRigLabel"); if (cl) cl.textContent = rigDisp(rig); }
     refreshRigNumNames();
     logMsg(`現在のリグ番号: Rig ${rig}（Bank LSB ${lastBankLsb} + PC ${d[1]}）`, "rx");
@@ -3185,6 +3198,7 @@ $("btnConnect").addEventListener("click", async () => {
     $("btnInit").disabled = false;
     $("btnLoadSel").disabled = false;
     setTimeout(() => { const nb = $("btnAllRigNames"); if (nb && !nb.disabled) nb.click(); }, 600);
+    setTimeout(() => { rigQueryAt = Date.now(); try { midiOut.send([0xF0, 0x52, 0x00, 0x6E, 0x33, 0xF7]); } catch (e) {} }, 400);
     $("btnAllRigNames").disabled = false;
     $("btnRigNamesTop").disabled = false;
     refreshExtMM();
@@ -3727,6 +3741,7 @@ $("btnFetch").addEventListener("click", async () => {
   logMsg(`パラメーター値を ${pcount} 件取得しました（取得所要時間: 約 ${Math.round(lastFetchMs / 100) / 10} 秒）`, "sys");
   setProgress(100);
   hideProgress();
+  rigLoaded = true;
   $("btnFetch").disabled = false;
 });
 
@@ -4074,8 +4089,21 @@ function parseAllRigNames(chunks) {
     rigSel.appendChild(o);
   }
   rigSel.value = "1";
-  rigSel.addEventListener("change", () => {
+  rigSel.addEventListener("change", async () => {
     refreshRigNumNames();
+    if (!midiOut) return;
+    const target = Number(rigSel.value);
+    if (rigLoaded && curRigNum === target) return;
+    $("btnRigSwitch").click();
+    resetEditorUnloaded(target);
+    await sleep(1100);
+    rigQueryAt = Date.now();
+    try { midiOut.send([0xF0, 0x52, 0x00, 0x6E, 0x33, 0xF7]); } catch (e) {}
+    for (let i = 0; i < 10 && rigQueryAt; i++) await sleep(100);
+    if (curRigNum !== null && curRigNum !== target) {
+      logMsg(`注意: 本体は Rig ${curRigNum} のままです（目標 Rig ${target}）。PCモードが本体の設定（Program Change Mode）と一致しているか、Program Change Receive = On か確認してください`, "err");
+      rigSel.value = String(curRigNum);
+    }
   });
 }
 $("allRigList").addEventListener("change", () => {
@@ -4178,17 +4206,22 @@ $("btnLoadSel").addEventListener("click", async () => {
   const btn = $("btnLoadSel");
   btn.disabled = true;
   try {
-    showProgress("リグを切り替えています...");
     const target = Math.min(200, Math.max(1, Number($("rigNum").value) || 1));
-    $("btnRigSwitch").click();
-    await sleep(1100);
     rigQueryAt = Date.now();
     try { midiOut.send([0xF0, 0x52, 0x00, 0x6E, 0x33, 0xF7]); } catch (e) {}
     for (let i = 0; i < 10 && rigQueryAt; i++) await sleep(100);
-    if (curRigNum !== null && curRigNum !== target) {
-      logMsg(`注意: 本体は Rig ${curRigNum} のままです（目標 Rig ${target}）。PCモードが本体の設定（Program Change Mode）と一致しているか、Program Change Receive = On か確認してください。このまま Rig ${curRigNum} の内容を読み込みます`, "err");
-    } else if (curRigNum === null) {
-      logMsg("注意: 本体の現在のリグ番号を確認できませんでした（このまま読み込みます）", "err");
+    if (curRigNum !== target) {
+      showProgress("リグを切り替えています...");
+      $("btnRigSwitch").click();
+      await sleep(1100);
+      rigQueryAt = Date.now();
+      try { midiOut.send([0xF0, 0x52, 0x00, 0x6E, 0x33, 0xF7]); } catch (e) {}
+      for (let i = 0; i < 10 && rigQueryAt; i++) await sleep(100);
+      if (curRigNum !== null && curRigNum !== target) {
+        logMsg(`注意: 本体は Rig ${curRigNum} のままです（目標 Rig ${target}）。PCモードが本体の設定（Program Change Mode）と一致しているか、Program Change Receive = On か確認してください。このまま Rig ${curRigNum} の内容を読み込みます`, "err");
+      } else if (curRigNum === null) {
+        logMsg("注意: 本体の現在のリグ番号を確認できませんでした（このまま読み込みます）", "err");
+      }
     }
     $("btnFetch").click();
     for (let i = 0; i < 250 && $("btnFetch").disabled; i++) await sleep(200);
@@ -4610,10 +4643,22 @@ function copyCurrentSound(face) {
   syncBaseToHome(st, face);
   renderEditor(); regenerate();
 }
+function liveDelete(face, b, st) {
+  const devFx = st.devFx !== undefined ? st.devFx : (st.baseFx ?? st.fx ?? "");
+  if (devFx !== "DELETE" && midiOut) {
+    try { midiOut.send(deleteMsg(b)); } catch (e) {}
+    logMsg(`Block ${b + 1} のエフェクトを削除しました（${face}面に切替）`, "tx");
+  }
+  st.devFx = "DELETE";
+  st.devVals = {};
+  st.devFace = face;
+  st.devSrc = face;
+}
 function switchFaceSend(face, b, st) {
   if (st.devFace === face && typeof st.devSrc !== "number") return;
   const fxKey = face === "B" && bFxDiffers(st) ? st.fxB : st.fx;
-  if (!fxKey || fxKey === "DELETE") { st.devFace = face; st.devSrc = face; return; }
+  if (!fxKey) { st.devFace = face; st.devSrc = face; return; }
+  if (fxKey === "DELETE") { liveDelete(face, b, st); applyHomeSlot(face, st, fxKey); regenerate(); return; }
   const hm = homeMoveMsgs(face, b, st);
   const devFx = st.devFx !== undefined ? st.devFx : (st.baseFx ?? st.fx ?? "");
   if (devFx !== fxKey || !st.devVals) { liveSetup(face, b, st, hm); applyHomeSlot(face, st, fxKey); regenerate(); return; }
@@ -4878,6 +4923,7 @@ function renderEditor() {
     if (e.target.dataset.face === "B") {
       const v = e.target.value;
       st.fxB = v === "__same__" ? undefined : v;
+      if (st.fxB === "DELETE" && midiOut && st.devFace === "B" && st.devSrc === "B") liveDelete("B", selBlock, st);
       ensureDbParams(st, "B");
       renderChain(); renderEditor(); regenerate();
       if (fxSync && bFxDiffers(st) && st.fxB !== "DELETE") {
@@ -4887,6 +4933,7 @@ function renderEditor() {
       return;
     }
     st.fx = e.target.value;
+    if (st.fx === "DELETE" && midiOut && st.devFace === "A" && st.devSrc === "A") liveDelete("A", selBlock, st);
     ensureDbParams(st, "A");
     if (st.onOffA === undefined && st.fx && st.fx !== "DELETE") st.onOffA = "on";
     renderChain(); renderEditor(); regenerate();
