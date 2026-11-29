@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.2.5 / build 2611292003 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.2.6 / build 2611292026 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ZOOM NEURIG 用の非公式 SysEx ビルダー。リグを読み込んでパラメーターを編集し、純正アプリではできない SysEx の書き出しができます。">
+<meta property="og:title" content="SysEx Builder for NEURIG（ベータ版）">
+<meta property="og:description" content="ZOOM NEURIG 用の非公式 SysEx ビルダー。純正アプリではできない SysEx の書き出しができます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nozkum.github.io/sysex-builder-for-neurig/">
+<meta property="og:image" content="https://nozkum.github.io/sysex-builder-for-neurig/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>SysEx Builder for NEURIG（ベータ版）</title>
 <style>
   * { box-sizing: border-box; }
@@ -118,7 +125,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.5</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.6</span></div>
 </header>
 <div style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）</div>
 <div style="border:1px solid #a33; background:#2a1315; color:#ffb3b3; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。</div>
@@ -3077,7 +3084,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.2.5 (build 2611292003)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.2.6 (build 2611292026)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
