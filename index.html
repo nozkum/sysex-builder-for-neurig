@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.2.1 / build 2611291929 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.2.2 / build 2611291944 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -118,11 +118,11 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.1</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.2</span></div>
 </header>
 <div style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）</div>
 <div style="border:1px solid #a33; background:#2a1315; color:#ffb3b3; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。</div>
-<div style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>ベータ版</b>です。右側のパネルは将来の機能拡張を予定しており、現在は表示のみで操作できません。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。</div>
+<div style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。</div>
 <p class="note">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [接続] を押してください。Chrome / Edge 専用です。</p>
 <div style="margin:10px 0;"><button id="btnConnect">接続</button> <span id="portInfo" class="note">未接続</span></div>
 <div class="toolbar">
@@ -3078,7 +3078,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.2.1 (build 2611291929)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.2.2 (build 2611291944)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
