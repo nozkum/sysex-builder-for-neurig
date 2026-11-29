@@ -6,7 +6,7 @@ UI は日本語 / English の切替に対応しています（右上のプルダ
 
 ## 使い方
 
-1. Chrome / Edge でこのページを開く（Safari は SysEx 非対応のため使えません）
+1. Chrome / Edge でこのページを開く（Safari は SysEx 非対応のため使えません。iPhone / iPad（iOS）では Chrome でも動作しません）
 2. PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切る
 3. [接続] → [リグ読み込み] → パラメーターを調整すると SysEx が生成される
 4. 生成された SysEx をコピーして Chocolate Plus に貼り付ける
@@ -14,10 +14,11 @@ UI は日本語 / English の切替に対応しています（右上のプルダ
 ## できること
 
 - リグの読み込みとパラメーター編集（変更は本体へ即送信）
-- 差分のみの SysEx 生成（Chocolate Plus のバイト予算に収まる形）
+- 差分のみの SysEx 生成（バイト数メーター付き、Chocolate Plus のバイト予算に収まる形）
 - 元に戻す SysEx の生成
 - SW バー（プログラム切替 / On/Off Control の再現）
 - リグ設定の変更（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能など）
+- 全部が1画面（本体では奥のメニューにある Rig Mode の切替も、ページを潜らずその場でできます）
 
 ## できないこと（ベータ版）
 
@@ -40,7 +41,7 @@ UI は日本語 / English の切替に対応しています（右上のプルダ
 
 ## バージョン
 
-v0.3.1（ベータ版）
+v0.3.4（ベータ版）
 
 ---
 
@@ -50,10 +51,20 @@ An unofficial, fan-made SysEx builder for the ZOOM NEURIG. It loads a rig from t
 
 ## Usage
 
-1. Open this page in Chrome / Edge (Safari does not support SysEx)
+1. Open this page in Chrome / Edge (Safari does not support SysEx; it does not work on iPhone / iPad (iOS), even in Chrome)
 2. Connect the NEURIG to your PC via USB, and turn off the unit's Bluetooth (app connection)
 3. [Connect] → [Load Rig] → adjust parameters; SysEx is generated as you edit
 4. Copy the generated SysEx into your Chocolate Plus
+
+## What it can do
+
+- Load a rig and edit parameters (changes are sent to the unit live)
+- Export edits as SysEx for an external footswitch — one-press multi-switching the official app cannot do
+- Difference-only SysEx generation with a byte meter, sized for the Chocolate Plus budget
+- "Undo SysEx" generation to return to the pre-edit state
+- SW bar (program switching / On/Off Control)
+- Rig settings (volume, tempo, EXT Pedal / Switch, footswitch functions)
+- Everything on one screen — even Rig Mode, buried deep in the unit's menus, is right there
 
 ## Notes
 

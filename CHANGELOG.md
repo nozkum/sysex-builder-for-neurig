@@ -1,5 +1,17 @@
 # 更新履歴 / Changelog
 
+## v0.3.4（2026-11-30）
+- 接続案内に「iPhone / iPad（iOS）では Chrome でも動作しません」を明記
+- The connect note now states that it does not work on iPhone / iPad (iOS), even in Chrome
+
+## v0.3.3（2026-11-30）
+- 「このツールでできること」に、純正アプリ・本体にない利点（差分生成とバイト数メーター、全部が1画面で Rig Mode もその場で切替）を追記
+- The "What this tool can do" box now highlights advantages over the official app/device (difference-only generation with a byte meter, everything on one screen including Rig Mode)
+
+## v0.3.2（2026-11-30）
+- Tap Tempo を直近4クリックの平均で計算するよう変更（従来は2クリックから送信）
+- Tap Tempo now averages the last 4 taps (previously sent from 2 taps)
+
 ## v0.3.1（2026-11-30）
 - リグ設定の配置を変更（Rig Volume と Tempo を同じ行に＋TAP ボタン追加、EXT Pedal と EXT Switch を横並びに）
 - 接続ボタンの表記を「NEURIGと接続」に変更

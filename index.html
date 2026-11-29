@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.3.2 / build 2611300224 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.3.4 / build 2611300247 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -125,7 +125,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.2</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.4</span></div>
   <select id="langSel" style="float:right; margin-top:4px;"><option value="ja">日本語</option><option value="en">English</option></select>
 </header>
 <div data-i18n-html="unofficial" style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style="font-size:12px;">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span></div>
@@ -134,9 +134,11 @@
 <div data-i18n-html="aboutBox" style="border:1px solid #3a3a4a; background:#17171f; color:#d8d8e4; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>このツールでできること</b><br>
 ・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>
 ・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>
+・差分だけを生成するので SysEx が短く収まります。バイト数メーターで容量（約127バイト目安）を確認しながら作れます<br>
 ・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>
-・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます</div>
-<div data-i18n-html="connectNote" style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [NEURIGと接続] を押してください。Chrome / Edge 専用です。<br><span style="font-size:12px;">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span></div>
+・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます<br>
+・全部が1画面にあります。本体では奥のメニューにある Rig Mode の切替も、ページを潜らずその場でできます</div>
+<div data-i18n-html="connectNote" style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [NEURIGと接続] を押してください。Chrome / Edge 専用です。iPhone / iPad（iOS）では Chrome でも動作しません。<br><span style="font-size:12px;">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only. Does not work on iPhone / iPad (iOS), even in Chrome.</span></div>
 <div style="margin:10px 0;"><button id="btnConnect" data-i18n="NEURIGと接続">NEURIGと接続</button> <span id="portInfo" class="note" data-i18n="未接続">未接続</span></div>
 <div class="toolbar">
 
@@ -3129,12 +3131,12 @@ function trMsg(s) {
   return out.replace(/（/g, " (").replace(/）/g, ")").replace(/ {2,}/g, " ");
 }
 const HTML_I18N = {
-  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.2", "Beta / for Chocolate Plus / v0.3.2"],
+  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.4", "Beta / for Chocolate Plus / v0.3.4"],
   unofficial: ["⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style=\"font-size:12px;\">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span>", "⚠ This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. <b>Please do not contact ZOOM about this tool.</b> (See the disclaimer at the bottom of this page.)"],
   autosave: ["⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style=\"font-size:12px;\">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span>", "⚠ <b>Turn OFF Auto Save on the NEURIG before use.</b> If it stays ON, your current rig will be overwritten as you audition and send changes."],
   betaBanner: ["<b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style=\"font-size:12px;\">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span>", "<b>Beta version.</b> You can edit and generate SysEx with the left panel. The right panel is display-only, planned for a future update. Not supported: looper control / saving to the device from this tool (save on the device itself) / Bluetooth (USB + Chrome/Edge only; Safari is not supported). Some features are still being verified on real hardware and may be unstable. Back up your important rigs in advance."],
-  aboutBox: ["<b>このツールでできること</b><br>\n・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>\n・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>\n・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>\n・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます", "<b>What this tool can do</b><br>・Load a rig from the device and edit its parameters on your PC screen (changes are sent to the device live)<br>・Export your edits as <b>SysEx</b>. Paste them into an external footswitch such as the Chocolate Plus to switch several things with a single press — something the official app cannot do<br>・Generate \"Undo SysEx\" to return to the pre-edit state<br>・Change rig settings (volume, tempo, EXT Pedal / Switch, footswitch functions)"],
-  connectNote: ["PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [NEURIGと接続] を押してください。Chrome / Edge 専用です。<br><span style=\"font-size:12px;\">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span>", "Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click [Connect to NEURIG]. Chrome / Edge only."],
+  aboutBox: ["<b>このツールでできること</b><br>\n・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>\n・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>\n・差分だけを生成するので SysEx が短く収まります。バイト数メーターで容量（約127バイト目安）を確認しながら作れます<br>\n・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>\n・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます<br>\n・全部が1画面にあります。本体では奥のメニューにある Rig Mode の切替も、ページを潜らずその場でできます", "<b>What this tool can do</b><br>・Load a rig from the device and edit its parameters on your PC screen (changes are sent to the device live)<br>・Export your edits as <b>SysEx</b>. Paste them into an external footswitch such as the Chocolate Plus to switch several things with a single press — something the official app cannot do<br>・Generates differences only, keeping the SysEx short. A byte meter helps you stay within capacity (~127 bytes per bank)<br>・Generate \"Undo SysEx\" to return to the pre-edit state<br>・Change rig settings (volume, tempo, EXT Pedal / Switch, footswitch functions)<br>・Everything is on one screen — even Rig Mode, buried deep in the device's menus, is right there"],
+  connectNote: ["PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [NEURIGと接続] を押してください。Chrome / Edge 専用です。iPhone / iPad（iOS）では Chrome でも動作しません。<br><span style=\"font-size:12px;\">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only. Does not work on iPhone / iPad (iOS), even in Chrome.</span>", "Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click [Connect to NEURIG]. Chrome / Edge only. Does not work on iPhone / iPad (iOS), even in Chrome."],
   pcNote: ["注意: 本体の設定（Program Change Mode）と一致させること。合っていないと切り替わりません。切替には「Program Change Receive = On」が必要です（RX Ch は Omni 前提）", "Note: this must match the device's Program Change Mode setting, or switching will not work. Program Change Receive must be On (RX Ch assumed Omni)."],
   swNote: ["本体のフットスイッチと同じ働きをするボタン（割り当ては「リグ設定」の Foot Switch で変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。", "Buttons that work like the device's footswitches (change assignments in Rig settings → Foot Switch). In Program mode, a Program/Stomp switch selects a program (press the selected program again for On/Off Control); in Stomp mode it toggles the assigned block ON/OFF. Tap Tempo calculates BPM from your tap intervals, and All Bypass toggles between \"all blocks OFF\" and the state at load time. The Looper cannot be controlled — no SysEx command for it has been found."],
   undoNote: ["試聴や A/B の送信後に、読み込んだ現在値へ戻すための SysEx です。", "SysEx that returns the device to the loaded current values after auditioning or A/B sends."],
@@ -3178,7 +3180,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.3.2 (build 2611300224)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.3.4 (build 2611300247)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
