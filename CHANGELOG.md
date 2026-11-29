@@ -1,0 +1,61 @@
+# 更新履歴 / Changelog
+
+## v0.3.0（2026-11-30）
+- UI の英語対応（右上のプルダウンで日本語 / English を切替。ブラウザの言語で初期表示が決まります）
+- English UI added (language switch at the top right; initial language follows your browser)
+
+## v0.2.11（2026-11-30）
+- リグ選択の連動（接続時に本体の現在リグを表示、変更で本体も切替、読み込み時の無駄な切替を省略）
+- プレビュー切替でエフェクト削除が本体に反映されない問題を修正
+- Rig selector now follows the device (shows the current rig on connect, switches the device when changed, skips redundant switching on load)
+- Fixed effect deletion not being applied to the device when switching panels
+
+## v0.2.10（2026-11-30）
+- ダウンロードモデル2種（Ampeg B15 / EDEN WTDI）を公開版から除去（内蔵213種のみに）
+- Removed 2 downloaded models from the public build (213 built-in effects)
+
+## v0.2.9（2026-11-30）
+- 応援ボタン・応援セクションに英語併記
+- English text added to the support section
+
+## v0.2.8（2026-11-30）
+- 注意書き（非公式バナー／オートセーブ警告／ベータ案内／接続案内／免責）に英語併記
+- English text added to the caution banners and disclaimer
+
+## v0.2.7（2026-11-29）
+- OGP 画像を変更
+- Updated the OGP image
+
+## v0.2.6（2026-11-29）
+- OGP（SNS シェア用メタタグと画像）を追加
+- Added OGP meta tags and image
+
+## v0.2.5（2026-11-29）
+- 接続の注意書きを見やすくボックス化
+- Connection note restyled
+
+## v0.2.4（2026-11-29）
+- 「このツールでできること」の案内枠を追加
+- Added the "What this tool can do" box
+
+## v0.2.3（2026-11-29）
+- リグ設定のストンプSW割り当てプルダウンを削除（SW割り当てボタンに一本化）
+- Removed the stomp SW dropdowns (use the Assign SW button instead)
+
+## v0.2.2（2026-11-29）
+- ベータ案内バナーの文面を修正
+- Beta banner wording fix
+
+## v0.2.1（2026-11-29）
+- 「開発を応援する」セクションを追加
+- Added the support section
+
+## v0.2.0（2026-11-29）
+- 不具合レポートフォームを組み込み（版・ログが自動で添付されます）
+- 編集まわりの最新改修を反映
+- Built-in bug report form (version and log attached automatically)
+- Latest editor improvements
+
+## v0.1.0（2026-11-29）
+- 初版公開。左パネルでの編集と SysEx 生成、右パネルは表示のみ
+- First public beta. Editing and SysEx generation on the left panel; right panel is display-only
