@@ -2,6 +2,8 @@
 
 ZOOM NEURIG 用の SysEx ビルダー（非公式・個人制作）。NEURIG 本体からリグを読み込み、パラメーターを調整して、Mvave Chocolate Plus などの外部フットスイッチに仕込むための SysEx を生成するツールです。純正アプリではできない「SysEx の書き出し」ができます。
 
+UI は日本語 / English の切替に対応しています（右上のプルダウン。ブラウザの言語で初期表示が決まります）。The UI is available in Japanese and English (dropdown at the top right).
+
 ## 使い方
 
 1. Chrome / Edge でこのページを開く（Safari は SysEx 非対応のため使えません）
@@ -38,7 +40,7 @@ ZOOM NEURIG 用の SysEx ビルダー（非公式・個人制作）。NEURIG 本
 
 ## バージョン
 
-v0.2.1（ベータ版）
+v0.3.0（ベータ版）
 
 ---
 
@@ -62,4 +64,4 @@ An unofficial, fan-made SysEx builder for the ZOOM NEURIG. It loads a rig from t
 
 This is an unofficial third-party tool made by an individual as a hobby. It is not affiliated with, endorsed, or sponsored by Zoom Corporation. "NEURIG" and "ZOOM" are trademarks of Zoom Corporation. Please do not contact ZOOM about this tool. Use at your own risk; the author is not responsible for any loss or alteration of data on your unit.
 
-*The tool UI is currently in Japanese. An English UI is planned.*
+*The UI is available in Japanese and English (switch at the top right).*
