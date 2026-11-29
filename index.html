@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.3.1 / build 2611300205 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.3.2 / build 2611300224 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -125,7 +125,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.1</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.2</span></div>
   <select id="langSel" style="float:right; margin-top:4px;"><option value="ja">日本語</option><option value="en">English</option></select>
 </header>
 <div data-i18n-html="unofficial" style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style="font-size:12px;">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span></div>
@@ -3129,7 +3129,7 @@ function trMsg(s) {
   return out.replace(/（/g, " (").replace(/）/g, ")").replace(/ {2,}/g, " ");
 }
 const HTML_I18N = {
-  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.1", "Beta / for Chocolate Plus / v0.3.1"],
+  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.2", "Beta / for Chocolate Plus / v0.3.2"],
   unofficial: ["⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style=\"font-size:12px;\">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span>", "⚠ This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. <b>Please do not contact ZOOM about this tool.</b> (See the disclaimer at the bottom of this page.)"],
   autosave: ["⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style=\"font-size:12px;\">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span>", "⚠ <b>Turn OFF Auto Save on the NEURIG before use.</b> If it stays ON, your current rig will be overwritten as you audition and send changes."],
   betaBanner: ["<b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style=\"font-size:12px;\">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span>", "<b>Beta version.</b> You can edit and generate SysEx with the left panel. The right panel is display-only, planned for a future update. Not supported: looper control / saving to the device from this tool (save on the device itself) / Bluetooth (USB + Chrome/Edge only; Safari is not supported). Some features are still being verified on real hardware and may be unstable. Back up your important rigs in advance."],
@@ -3178,7 +3178,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.3.1 (build 2611300205)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.3.2 (build 2611300224)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
@@ -3991,11 +3991,8 @@ function applyModeVisibility() {
 }
 $("btnTap").addEventListener("click", () => {
   if (!midiOut) return;
-  const now = performance.now();
-  tapTimes = tapTimes.filter(t => now - t < 2000); tapTimes.push(now);
-  if (tapTimes.length >= 2) {
-    const iv = (tapTimes[tapTimes.length - 1] - tapTimes[0]) / (tapTimes.length - 1);
-    const bpm = Math.min(250, Math.max(40, Math.round(60000 / iv)));
+  const bpm = tapTempoInput();
+  if (bpm !== null) {
     $("rigTempo").value = bpm; $("rigTempoNum").value = bpm;
     sendRigSetting("tempo", tempoMsg(bpm));
     $("btnTap").textContent = `TAP ${bpm}`;
@@ -4005,6 +4002,15 @@ $("btnTap").addEventListener("click", () => {
 $("rigModeSel").addEventListener("change", () => { applyModeVisibility(); renderChain(); renderEditor(); regenerate(); if (!midiOut) return; const stomp = $("rigModeSel").value === "stomp"; midiOut.send(modeMsg(stomp)); logMsg(`${stomp ? "ストンプ" : "プログラム"}モードへ切り替えました（51 00 06）`, "tx"); });
 applyModeVisibility();
 let tapTimes = [], allBypassOn = false, bypassSnapshot = null;
+function tapTempoInput() {
+  const now = performance.now();
+  if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2000) tapTimes = [];
+  tapTimes.push(now);
+  if (tapTimes.length > 4) tapTimes = tapTimes.slice(-4);
+  if (tapTimes.length < 4) return null;
+  const iv = (tapTimes[3] - tapTimes[0]) / 3;
+  return Math.min(250, Math.max(40, Math.round(60000 / iv)));
+}
 async function refreshProgState() {
   if (!midiOut || captureBuf || progRefreshBusy) return;
   progRefreshBusy = true; busyOn();
@@ -4060,11 +4066,8 @@ function pressSw(sw) {
       logMsg(`SW${sw + 1}: Program ${sw + 1} の On/Off Control を ${nv ? "ON" : "OFF"}`, "tx");
     }
   } else if (fn === 1) {
-    const now = performance.now();
-    tapTimes = tapTimes.filter(t => now - t < 2000); tapTimes.push(now);
-    if (tapTimes.length >= 2) {
-      const iv = (tapTimes[tapTimes.length - 1] - tapTimes[0]) / (tapTimes.length - 1);
-      const bpm = Math.min(250, Math.max(40, Math.round(60000 / iv)));
+    const bpm = tapTempoInput();
+    if (bpm !== null) {
       $("rigTempo").value = bpm; $("rigTempoNum").value = bpm;
       sendRigSetting("tempo", tempoMsg(bpm));
       const lb = $("fswFn" + sw); if (lb) lb.textContent = `Tap Tempo: ${bpm}`;
