@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.3.0 / build 2611300147 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.3.1 / build 2611300205 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -125,7 +125,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.0</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.1</span></div>
   <select id="langSel" style="float:right; margin-top:4px;"><option value="ja">日本語</option><option value="en">English</option></select>
 </header>
 <div data-i18n-html="unofficial" style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style="font-size:12px;">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span></div>
@@ -136,8 +136,8 @@
 ・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>
 ・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>
 ・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます</div>
-<div data-i18n-html="connectNote" style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [接続] を押してください。Chrome / Edge 専用です。<br><span style="font-size:12px;">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span></div>
-<div style="margin:10px 0;"><button id="btnConnect" data-i18n="接続">接続</button> <span id="portInfo" class="note" data-i18n="未接続">未接続</span></div>
+<div data-i18n-html="connectNote" style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [NEURIGと接続] を押してください。Chrome / Edge 専用です。<br><span style="font-size:12px;">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span></div>
+<div style="margin:10px 0;"><button id="btnConnect" data-i18n="NEURIGと接続">NEURIGと接続</button> <span id="portInfo" class="note" data-i18n="未接続">未接続</span></div>
 <div class="toolbar">
 
   <label style="display:none;">生成:
@@ -171,9 +171,9 @@
 <div class="edrow">
 <span class="plabel">Rig Volume</span>
   <label><input type="range" id="rigVol" min="0" max="120" value="100" disabled> <span id="rigVolVal">100</span></label>
-  <span style="flex-basis:100%; height:0;"></span>
   <span class="plabel">Tempo</span>
   <label><input type="range" id="rigTempo" min="40" max="250" value="120" disabled> <input type="number" id="rigTempoNum" min="40" max="250" value="120" style="width:60px;" disabled> BPM</label>
+  <button class="sub" id="btnTap" disabled>TAP</button>
   <span style="flex-basis:100%; height:0;"></span>
   <span class="plabel">Foot Switch</span>
   <label>SW1: <select id="fsAssign0" class="fsAssignSel" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></label><label>SW2: <select id="fsAssign1" class="fsAssignSel" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></label><label>SW3: <select id="fsAssign2" class="fsAssignSel" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></label><label>SW4: <select id="fsAssign3" class="fsAssignSel" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></label>
@@ -181,13 +181,13 @@
   <span style="flex-basis:100%; height:0;"></span>
 <span class="plabel">EXT Pedal</span>
   <label><select id="selExtPedal"><option value="0">No Assign</option><option value="1">Auto Assign</option><option value="2">Input Volume</option><option value="3">Output Volume</option></select></label>
+  <span class="plabel">EXT Switch</span>
+  <label><select id="selExtSw"><option value="0">No Assign</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Tuner</option></select></label>
   <span style="flex-basis:100%; height:0;"></span>
   <span class="plabel extMMrow"></span>
   <label class="extMMrow">Min: <input type="range" id="extMin" min="0" max="100" value="0" disabled> <span id="extMinVal">0</span></label>
   <label class="extMMrow">Max: <input type="range" id="extMax" min="0" max="100" value="100" disabled> <span id="extMaxVal">100</span></label>
   <span class="extMMrow" style="flex-basis:100%; height:0;"></span>
-  <span class="plabel">EXT Switch</span>
-  <label><select id="selExtSw"><option value="0">No Assign</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Tuner</option></select></label>
   <span style="flex-basis:100%; height:0;"></span>
   <span class="plabel">Rig Mode</span>
   <label><select id="rigModeSel" disabled><option value="prog" data-i18n="プログラムモード">プログラムモード</option><option value="stomp" data-i18n="ストンプモード">ストンプモード</option></select></label>
@@ -3054,7 +3054,7 @@ const L10N = {
   "このパラメーターを現在値に戻す": "Reset this parameter to the current value", "このパラメーターをもとに戻す": "Reset this parameter",
   "SW割り当て": "Assign SW", "SW割り当て（終了）": "Assign SW (Done)", "プログラム名": "Program names",
   "元に戻す SysEx（現在値に復帰）": "Undo SysEx (restore current values)", "開発を応援する": "Support development",
-  "不具合レポート": "Bug report", "リグ設定": "Rig settings", "接続": "Connect", "未接続": "Not connected",
+  "不具合レポート": "Bug report", "リグ設定": "Rig settings", "接続": "Connect", "NEURIGと接続": "Connect to NEURIG", "未接続": "Not connected",
   "リグ読み込み": "Load rig", "リグ名を再取得": "Reload rig names", "リグ選択: ": "Rig: ", "PCモード: ": "PC mode: ",
   "プログラム: ": "Program: ", "連絡先（任意）: ": "Contact (optional): ", "応援する / Support": "Support", "送信": "Send", "半角英数・記号のみ、28文字まで": "ASCII letters, numbers and symbols only, up to 28 characters", "何が起きましたか（例: リグ読み込みで止まる、など）": "What happened? (e.g. loading a rig freezes)", "メールアドレスや X の ID など": "Email address or X handle", "本体と通信中…": "Communicating with the device…", "読み込み中...": "Loading...", "将来機能拡張予定のため、現在は操作できません": "Planned for a future update — not available yet", "生成対象外": "Excluded", "（変更しない）": "(No change)", "（エフェクトを削除する）": "(Delete effect)", "（A面と同じ）": "(Same as left panel)", "選択中のスロット: ": "Selected slot: ", "現在: ": "Current: ", "エフェクトを選んだら本体と同期（本体へセット＋パラメーター項目名・値を取得）": "Sync with the device when an effect is selected (set on device + fetch parameter names/values)", "（Block 8以降は選択不可）": " (not available on Block 8+)"
 };
@@ -3065,7 +3065,7 @@ const MSG_EXACT = {
   "MIDI 出力ポートが見つかりません": "No MIDI output port found",
   "NEURIG から応答がありません。USB 接続と、本体の Bluetooth（アプリ接続）が切れているか確認してください": "No response from the NEURIG. Check the USB connection and that Bluetooth (app connection) is off on the device.",
   "パラメーター同期には MIDI 接続が必要です": "MIDI connection is required for parameter sync",
-  "ページを読み込みました。「接続」から始めてください（接続なしでも生成とコピーはできます）。": "Page loaded. Start with [Connect]. (You can generate and copy SysEx without connecting.)",
+  "ページを読み込みました。「NEURIGと接続」から始めてください（接続なしでも生成とコピーはできます）。": "Page loaded. Start with [Connect to NEURIG]. (You can generate and copy SysEx without connecting.)",
   "送信しました。ありがとうございます。": "Sent. Thank you!",
   "症状を書いてから送信してください": "Please describe the symptom before sending",
   "自動コピーに失敗。手動コピー用ボックスを表示しました": "Auto-copy failed. Showing the manual copy box",
@@ -3129,12 +3129,12 @@ function trMsg(s) {
   return out.replace(/（/g, " (").replace(/）/g, ")").replace(/ {2,}/g, " ");
 }
 const HTML_I18N = {
-  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.0", "Beta / for Chocolate Plus / v0.3.0"],
+  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.1", "Beta / for Chocolate Plus / v0.3.1"],
   unofficial: ["⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style=\"font-size:12px;\">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span>", "⚠ This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. <b>Please do not contact ZOOM about this tool.</b> (See the disclaimer at the bottom of this page.)"],
   autosave: ["⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style=\"font-size:12px;\">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span>", "⚠ <b>Turn OFF Auto Save on the NEURIG before use.</b> If it stays ON, your current rig will be overwritten as you audition and send changes."],
   betaBanner: ["<b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style=\"font-size:12px;\">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span>", "<b>Beta version.</b> You can edit and generate SysEx with the left panel. The right panel is display-only, planned for a future update. Not supported: looper control / saving to the device from this tool (save on the device itself) / Bluetooth (USB + Chrome/Edge only; Safari is not supported). Some features are still being verified on real hardware and may be unstable. Back up your important rigs in advance."],
   aboutBox: ["<b>このツールでできること</b><br>\n・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>\n・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>\n・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>\n・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます", "<b>What this tool can do</b><br>・Load a rig from the device and edit its parameters on your PC screen (changes are sent to the device live)<br>・Export your edits as <b>SysEx</b>. Paste them into an external footswitch such as the Chocolate Plus to switch several things with a single press — something the official app cannot do<br>・Generate \"Undo SysEx\" to return to the pre-edit state<br>・Change rig settings (volume, tempo, EXT Pedal / Switch, footswitch functions)"],
-  connectNote: ["PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [接続] を押してください。Chrome / Edge 専用です。<br><span style=\"font-size:12px;\">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span>", "Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click [Connect]. Chrome / Edge only."],
+  connectNote: ["PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [NEURIGと接続] を押してください。Chrome / Edge 専用です。<br><span style=\"font-size:12px;\">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span>", "Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click [Connect to NEURIG]. Chrome / Edge only."],
   pcNote: ["注意: 本体の設定（Program Change Mode）と一致させること。合っていないと切り替わりません。切替には「Program Change Receive = On」が必要です（RX Ch は Omni 前提）", "Note: this must match the device's Program Change Mode setting, or switching will not work. Program Change Receive must be On (RX Ch assumed Omni)."],
   swNote: ["本体のフットスイッチと同じ働きをするボタン（割り当ては「リグ設定」の Foot Switch で変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。", "Buttons that work like the device's footswitches (change assignments in Rig settings → Foot Switch). In Program mode, a Program/Stomp switch selects a program (press the selected program again for On/Off Control); in Stomp mode it toggles the assigned block ON/OFF. Tap Tempo calculates BPM from your tap intervals, and All Bypass toggles between \"all blocks OFF\" and the state at load time. The Looper cannot be controlled — no SysEx command for it has been found."],
   undoNote: ["試聴や A/B の送信後に、読み込んだ現在値へ戻すための SysEx です。", "SysEx that returns the device to the loaded current values after auditioning or A/B sends."],
@@ -3178,7 +3178,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.3.0 (build 2611300147)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.3.1 (build 2611300205)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
@@ -3325,6 +3325,7 @@ $("btnConnect").addEventListener("click", async () => {
     $("rigVol").disabled = false;
     $("rigTempo").disabled = false;
     $("rigTempoNum").disabled = false;
+    $("btnTap").disabled = false;
     $("rigModeSel").disabled = false;
     for (let i = 0; i < 4; i++) $("fsw" + i).disabled = false;
     document.querySelectorAll(".swAssignSel").forEach(el => el.disabled = false);
@@ -3988,6 +3989,19 @@ function applyModeVisibility() {
   if (!stomp && swAssignMode) { swAssignMode = false; const sb = $("btnSwAssignMode"); if (sb) { sb.classList.remove("on"); sb.textContent = "SW割り当て"; } const hint = $("swAssignHint"); if (hint) hint.style.display = "none"; }
   refreshFsUI();
 }
+$("btnTap").addEventListener("click", () => {
+  if (!midiOut) return;
+  const now = performance.now();
+  tapTimes = tapTimes.filter(t => now - t < 2000); tapTimes.push(now);
+  if (tapTimes.length >= 2) {
+    const iv = (tapTimes[tapTimes.length - 1] - tapTimes[0]) / (tapTimes.length - 1);
+    const bpm = Math.min(250, Math.max(40, Math.round(60000 / iv)));
+    $("rigTempo").value = bpm; $("rigTempoNum").value = bpm;
+    sendRigSetting("tempo", tempoMsg(bpm));
+    $("btnTap").textContent = `TAP ${bpm}`;
+    logMsg(`TAP: ${bpm} BPM`, "tx");
+  }
+});
 $("rigModeSel").addEventListener("change", () => { applyModeVisibility(); renderChain(); renderEditor(); regenerate(); if (!midiOut) return; const stomp = $("rigModeSel").value === "stomp"; midiOut.send(modeMsg(stomp)); logMsg(`${stomp ? "ストンプ" : "プログラム"}モードへ切り替えました（51 00 06）`, "tx"); });
 applyModeVisibility();
 let tapTimes = [], allBypassOn = false, bypassSnapshot = null;
@@ -5267,7 +5281,7 @@ async function collectSilence(maxMs, silenceMs) {
 let lastDump7f = null;
 
 renderAll();
-logMsg("ページを読み込みました。「接続」から始めてください（接続なしでも生成とコピーはできます）。", "sys");
+logMsg("ページを読み込みました。「NEURIGと接続」から始めてください（接続なしでも生成とコピーはできます）。", "sys");
 </script>
 </body>
 </html>

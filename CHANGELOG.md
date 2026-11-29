@@ -1,5 +1,11 @@
 # 更新履歴 / Changelog
 
+## v0.3.1（2026-11-30）
+- リグ設定の配置を変更（Rig Volume と Tempo を同じ行に＋TAP ボタン追加、EXT Pedal と EXT Switch を横並びに）
+- 接続ボタンの表記を「NEURIGと接続」に変更
+- Rig settings layout updated (Rig Volume and Tempo on one row with a TAP button; EXT Pedal and EXT Switch side by side)
+- Connect button renamed to "Connect to NEURIG"
+
 ## v0.3.0（2026-11-30）
 - UI の英語対応（右上のプルダウンで日本語 / English を切替。ブラウザの言語で初期表示が決まります）
 - English UI added (language switch at the top right; initial language follows your browser)
