@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.2.2 / build 2611291944 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.2.4 / build 2611292001 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -118,11 +118,16 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.2</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.4</span></div>
 </header>
 <div style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）</div>
 <div style="border:1px solid #a33; background:#2a1315; color:#ffb3b3; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。</div>
 <div style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。</div>
+<div style="border:1px solid #3a3a4a; background:#17171f; color:#d8d8e4; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>このツールでできること</b><br>
+・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>
+・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>
+・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>
+・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます</div>
 <p class="note">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [接続] を押してください。Chrome / Edge 専用です。</p>
 <div style="margin:10px 0;"><button id="btnConnect">接続</button> <span id="portInfo" class="note">未接続</span></div>
 <div class="toolbar">
@@ -178,12 +183,6 @@
   <span style="flex-basis:100%; height:0;"></span>
   <span class="plabel">Rig Mode</span>
   <label><select id="rigModeSel" disabled><option value="prog">プログラムモード</option><option value="stomp">ストンプモード</option></select></label>
-  <span style="flex-basis:100%; height:0;"></span>
-</div>
-<div class="edrow" id="stompSwRow">
-  <span class="plabel">ストンプSW</span>
-  <label>SW1: <select id="swAssign0" class="swAssignSel" disabled><option value="-1">Empty</option><option value="0">Block 1</option><option value="1">Block 2</option><option value="2">Block 3</option><option value="3">Block 4</option><option value="4">Block 5</option><option value="5">Block 6</option><option value="6">Block 7</option><option value="7">Block 8</option><option value="8">Block 9</option><option value="9">Block 10</option><option value="10">Block 11</option><option value="11">Block 12</option><option value="12">Block 13</option><option value="13">Block 14</option></select></label><label>SW2: <select id="swAssign1" class="swAssignSel" disabled><option value="-1">Empty</option><option value="0">Block 1</option><option value="1">Block 2</option><option value="2">Block 3</option><option value="3">Block 4</option><option value="4">Block 5</option><option value="5">Block 6</option><option value="6">Block 7</option><option value="7">Block 8</option><option value="8">Block 9</option><option value="9">Block 10</option><option value="10">Block 11</option><option value="11">Block 12</option><option value="12">Block 13</option><option value="13">Block 14</option></select></label><label>SW3: <select id="swAssign2" class="swAssignSel" disabled><option value="-1">Empty</option><option value="0">Block 1</option><option value="1">Block 2</option><option value="2">Block 3</option><option value="3">Block 4</option><option value="4">Block 5</option><option value="5">Block 6</option><option value="6">Block 7</option><option value="7">Block 8</option><option value="8">Block 9</option><option value="9">Block 10</option><option value="10">Block 11</option><option value="11">Block 12</option><option value="12">Block 13</option><option value="13">Block 14</option></select></label><label>SW4: <select id="swAssign3" class="swAssignSel" disabled><option value="-1">Empty</option><option value="0">Block 1</option><option value="1">Block 2</option><option value="2">Block 3</option><option value="3">Block 4</option><option value="4">Block 5</option><option value="5">Block 6</option><option value="6">Block 7</option><option value="7">Block 8</option><option value="8">Block 9</option><option value="9">Block 10</option><option value="10">Block 11</option><option value="11">Block 12</option><option value="12">Block 13</option><option value="13">Block 14</option></select></label>
-  <span class="note">1スイッチ=1ブロック、同じブロックは1つのスイッチだけ。Empty で解除</span>
   <span style="flex-basis:100%; height:0;"></span>
 </div>
 <div class="edrow" id="progNameRow" style="flex-wrap: wrap;">
@@ -3078,7 +3077,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.2.2 (build 2611291944)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.2.4 (build 2611292001)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
@@ -4006,18 +4005,6 @@ $("selExtSw").addEventListener("change", () => {
   logMsg(`EXT Switch Assign: ${EXT_SW_OPTIONS[v]}（51 00 05）を送信しました`, "tx");
 });
 refreshExtMM();
-document.querySelectorAll(".swAssignSel").forEach(sel => {
-  sel.addEventListener("change", () => {
-    if (!midiOut) return;
-    const sw = Number(sel.id.replace("swAssign", ""));
-    const nv = Number(sel.value);
-    if (nv >= 0) { midiOut.send(swAssignMsg(sw, nv, true)); applySwState(sw, nv, 1); logMsg(`SW${sw + 1} に Block ${nv + 1} を割り当て（51 00 0C）`, "tx"); }
-    else {
-      const old = swAssign[sw];
-      if (old >= 0) { midiOut.send(swAssignMsg(sw, old, false)); applySwState(sw, old, 0); logMsg(`SW${sw + 1} の割り当てを解除（Empty）`, "tx"); }
-    }
-  });
-});
 document.querySelectorAll(".fsAssignSel").forEach(sel => {
   sel.addEventListener("change", () => {
     if (!midiOut) return;
