@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.2.11 / build 2611300131 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.3.0 / build 2611300147 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -125,18 +125,19 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span>ベータ版 / Chocolate Plus 用 / v0.2.11</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.0</span></div>
+  <select id="langSel" style="float:right; margin-top:4px;"><option value="ja">日本語</option><option value="en">English</option></select>
 </header>
-<div style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style="font-size:12px;">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span></div>
-<div style="border:1px solid #a33; background:#2a1315; color:#ffb3b3; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style="font-size:12px;">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span></div>
-<div style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style="font-size:12px;">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span></div>
-<div style="border:1px solid #3a3a4a; background:#17171f; color:#d8d8e4; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>このツールでできること</b><br>
+<div data-i18n-html="unofficial" style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style="font-size:12px;">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span></div>
+<div data-i18n-html="autosave" style="border:1px solid #a33; background:#2a1315; color:#ffb3b3; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style="font-size:12px;">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span></div>
+<div data-i18n-html="betaBanner" style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style="font-size:12px;">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span></div>
+<div data-i18n-html="aboutBox" style="border:1px solid #3a3a4a; background:#17171f; color:#d8d8e4; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;"><b>このツールでできること</b><br>
 ・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>
 ・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>
 ・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>
 ・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます</div>
-<div style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [接続] を押してください。Chrome / Edge 専用です。<br><span style="font-size:12px;">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span></div>
-<div style="margin:10px 0;"><button id="btnConnect">接続</button> <span id="portInfo" class="note">未接続</span></div>
+<div data-i18n-html="connectNote" style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [接続] を押してください。Chrome / Edge 専用です。<br><span style="font-size:12px;">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span></div>
+<div style="margin:10px 0;"><button id="btnConnect" data-i18n="接続">接続</button> <span id="portInfo" class="note" data-i18n="未接続">未接続</span></div>
 <div class="toolbar">
 
   <label style="display:none;">生成:
@@ -154,19 +155,19 @@
     <select id="allRigList" style="display:none; max-width: 320px;"></select>
   </span>
   <span id="rigSwitchWrap">
-    <label>リグ選択: <select id="rigNum" style="min-width:230px;"></select></label>
-    <label>PCモード: <select id="selPcMode"><option value="bank">Bank</option><option value="direct">Direct</option></select></label>
-    <span class="note">注意: 本体の設定（Program Change Mode）と一致させること。合っていないと切り替わりません。切替には「Program Change Receive = On」が必要です（RX Ch は Omni 前提）</span>
+    <label><span data-i18n="リグ選択: ">リグ選択: </span><select id="rigNum" style="min-width:230px;"></select></label>
+    <label><span data-i18n="PCモード: ">PCモード: </span><select id="selPcMode"><option value="bank">Bank</option><option value="direct">Direct</option></select></label>
+    <span class="note" data-i18n-html="pcNote">注意: 本体の設定（Program Change Mode）と一致させること。合っていないと切り替わりません。切替には「Program Change Receive = On」が必要です（RX Ch は Omni 前提）</span>
     <button id="btnRigSwitch" class="sub" disabled style="display:none;">リグ切替</button>
     <br>
-    <button id="btnLoadSel" disabled>リグ読み込み</button>
-    <button id="btnRigNamesTop" class="sub" disabled>リグ名を再取得</button>
+    <button id="btnLoadSel" disabled data-i18n="リグ読み込み">リグ読み込み</button>
+    <button id="btnRigNamesTop" class="sub" disabled data-i18n="リグ名を再取得">リグ名を再取得</button>
     <button id="btnFetch" class="sub" disabled style="display:none;">現在の内容を取得（エフェクト＋パラメーター値）</button>
     <span id="fetchInfo" class="note"></span>
   </span>
 </div>
 <main>
-<h2>リグ設定</h2>
+<h2 data-i18n="リグ設定">リグ設定</h2>
 <div class="edrow">
 <span class="plabel">Rig Volume</span>
   <label><input type="range" id="rigVol" min="0" max="120" value="100" disabled> <span id="rigVolVal">100</span></label>
@@ -189,16 +190,16 @@
   <label><select id="selExtSw"><option value="0">No Assign</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Tuner</option></select></label>
   <span style="flex-basis:100%; height:0;"></span>
   <span class="plabel">Rig Mode</span>
-  <label><select id="rigModeSel" disabled><option value="prog">プログラムモード</option><option value="stomp">ストンプモード</option></select></label>
+  <label><select id="rigModeSel" disabled><option value="prog" data-i18n="プログラムモード">プログラムモード</option><option value="stomp" data-i18n="ストンプモード">ストンプモード</option></select></label>
   <span style="flex-basis:100%; height:0;"></span>
 </div>
 <div class="edrow" id="progNameRow" style="flex-wrap: wrap;">
-  <span class="plabel">プログラム名</span>
+  <span class="plabel" data-i18n="プログラム名">プログラム名</span>
   <label>P1 <input type="text" class="libProgName" data-prog="0" maxlength="28" style="width:120px;"></label>
   <label>P2 <input type="text" class="libProgName" data-prog="1" maxlength="28" style="width:120px;"></label>
   <label>P3 <input type="text" class="libProgName" data-prog="2" maxlength="28" style="width:120px;"></label>
   <label>P4 <input type="text" class="libProgName" data-prog="3" maxlength="28" style="width:120px;"></label>
-  <span class="note">半角英数・記号のみ、28文字まで</span>
+  <span class="note" data-i18n="半角英数・記号のみ、28文字まで">半角英数・記号のみ、28文字まで</span>
 </div>
 <div id="chain"></div>
 <div class="swbar" id="swBar">
@@ -207,20 +208,20 @@
   <div class="swwrap"><button class="fsw" id="fsw2" disabled><span class="swfn" id="fswFn2">Program/Stomp</span></button></div>
   <div class="swwrap"><button class="fsw" id="fsw3" disabled><span class="swfn" id="fswFn3">Program/Stomp</span></button></div>
 </div>
-<div id="swAssignRow" style="text-align:center; margin-top:8px; display:none;"><button class="sub" id="btnSwAssignMode">SW割り当て</button></div>
+<div id="swAssignRow" style="text-align:center; margin-top:8px; display:none;"><button class="sub" id="btnSwAssignMode" data-i18n="SW割り当て">SW割り当て</button></div>
 <div id="swAssignHint" class="note" style="text-align:center; display:none; margin-top:4px;"></div>
-<p class="note" style="text-align:center;">本体のフットスイッチと同じ働きをするボタン（割り当ては「リグ設定」の Foot Switch で変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。</p>
+<p class="note" style="text-align:center;" data-i18n-html="swNote">本体のフットスイッチと同じ働きをするボタン（割り当ては「リグ設定」の Foot Switch で変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。</p>
 <div id="editor"></div>
 <div class="panel" style="margin-top:12px;">
-  <div class="ptitle">元に戻す SysEx（現在値に復帰）</div>
-  <div class="note">試聴や A/B の送信後に、読み込んだ現在値へ戻すための SysEx です。</div>
+  <div class="ptitle" data-i18n="元に戻す SysEx（現在値に復帰）">元に戻す SysEx（現在値に復帰）</div>
+  <div class="note" data-i18n-html="undoNote">試聴や A/B の送信後に、読み込んだ現在値へ戻すための SysEx です。</div>
   <div id="meterU"></div>
   <div id="listU" class="msglist"></div>
-  <div><button class="sub" id="btnCopyUndo">コピー</button></div>
+  <div><button class="sub" id="btnCopyUndo" data-i18n="コピー">コピー</button></div>
 </div>
 
 <div id="copyBoxWrap" style="display:none; margin-top:8px;">
-  <div style="font-size:12px; color:#ff8080;">自動コピーに失敗した場合は、ここから手動でコピーしてください:</div>
+  <div style="font-size:12px; color:#ff8080;" data-i18n-html="copyBoxLabel">自動コピーに失敗した場合は、ここから手動でコピーしてください:</div>
   <textarea id="copyBox" rows="6" readonly></textarea>
 </div>
 
@@ -228,12 +229,12 @@
 
 <div id="statusLine" class="statusline"></div>
 <div id="log" style="display:none;"></div>
-<h2>不具合レポート</h2>
-<p class="note">症状を書いて送信してください。バージョン情報・ブラウザ情報・ログ（直近分）が自動で添付されます。連絡先は任意です（追加でお聞きしたい場合のみ使います）。</p>
-<textarea id="reportBody" rows="4" placeholder="何が起きましたか（例: リグ読み込みで止まる、など）"></textarea>
+<h2 data-i18n="不具合レポート">不具合レポート</h2>
+<p class="note" data-i18n-html="reportNote">症状を書いて送信してください。バージョン情報・ブラウザ情報・ログ（直近分）が自動で添付されます。連絡先は任意です（追加でお聞きしたい場合のみ使います）。</p>
+<textarea id="reportBody" rows="4" placeholder="何が起きましたか（例: リグ読み込みで止まる、など）" data-i18n-ph="何が起きましたか（例: リグ読み込みで止まる、など）"></textarea>
 <div class="edrow" style="margin-top:6px;">
-  <label>連絡先（任意）: <input type="text" id="reportContact" placeholder="メールアドレスや X の ID など" style="width:260px;"></label>
-  <button class="sub" id="btnReport">送信</button>
+  <label><span data-i18n="連絡先（任意）: ">連絡先（任意）: </span><input type="text" id="reportContact" placeholder="メールアドレスや X の ID など" data-i18n-ph="メールアドレスや X の ID など" style="width:260px;"></label>
+  <button class="sub" id="btnReport" data-i18n="送信">送信</button>
   <span id="reportDone" class="note"></span>
 </div>
 <form id="reportForm" method="POST" target="reportFrame" action="https://docs.google.com/forms/d/e/1FAIpQLSd-UmeAVcmd_c2RU5-5m0HxfzEyXu-clprZBqqxLeIDMC2Vag/formResponse" style="display:none;">
@@ -242,18 +243,18 @@
   <input type="hidden" name="entry.1597132019" id="rfLog">
 </form>
 <iframe name="reportFrame" id="reportFrame" style="display:none;"></iframe>
-<h2>開発を応援する</h2>
-<p class="note">このツールは個人が趣味で開発しています。役に立ったら応援していただけると励みになります。今後の開発の支えになります。<br>This tool is developed by an individual as a hobby. If it helps you, your support would really encourage further development.</p>
-<div style="margin:8px 0 14px;"><a href="https://square.link/u/E52aGngs" target="_blank" rel="noopener" style="display:inline-block; background:#c9a227; color:#141414; font-weight:700; font-size:15px; padding:10px 28px; border-radius:8px; text-decoration:none;">応援する / Support</a></div>
+<h2 data-i18n="開発を応援する">開発を応援する</h2>
+<p class="note" data-i18n-html="supportNote">このツールは個人が趣味で開発しています。役に立ったら応援していただけると励みになります。今後の開発の支えになります。<br>This tool is developed by an individual as a hobby. If it helps you, your support would really encourage further development.</p>
+<div style="margin:8px 0 14px;"><a href="https://square.link/u/E52aGngs" target="_blank" rel="noopener" style="display:inline-block; background:#c9a227; color:#141414; font-weight:700; font-size:15px; padding:10px 28px; border-radius:8px; text-decoration:none;" data-i18n="応援する / Support">応援する / Support</a></div>
 <footer>
-<p class="note">【免責・非公式ツールについて】<br>
+<p class="note" data-i18n-html="footerDisc">【免責・非公式ツールについて】<br>
 本ツールは有志による非公式のサードパーティ製ツールです。株式会社ズーム（ZOOM）およびその関連会社とは一切関係がなく、ZOOM の承認・推奨を受けたものではありません。「NEURIG」「ZOOM」は株式会社ズームの商標または登録商標です。本ツールに関する問い合わせを ZOOM に行わないでください。ZOOM は本ツールについて案内・サポートできません。本ツールの利用は自己責任でお願いします。本体データ（リグ等）の消失・変更について作者は責任を負いません。大切なデータは事前にバックアップしてください。<br><br>[Disclaimer] This is an unofficial third-party tool created by an individual as a hobby. It is not affiliated with, endorsed, or supported by ZOOM Corporation. "NEURIG" and "ZOOM" are trademarks of ZOOM Corporation. Please do not contact ZOOM regarding this tool. Use at your own risk, and back up your data in advance. The author is not responsible for any loss or alteration of data (such as rigs) on your device.</p>
 </footer>
 </main>
-<div id="busyBadge" style="display:none; position:fixed; top:10px; right:12px; z-index:1000; background:#2a2a38; color:#eee; border:1px solid #55556e; border-radius:8px; padding:6px 12px; font-size:13px; box-shadow:0 2px 8px rgba(0,0,0,.5);"><span class="spin"></span>本体と通信中…</div>
+<div id="busyBadge" style="display:none; position:fixed; top:10px; right:12px; z-index:1000; background:#2a2a38; color:#eee; border:1px solid #55556e; border-radius:8px; padding:6px 12px; font-size:13px; box-shadow:0 2px 8px rgba(0,0,0,.5);"><span class="spin"></span><span data-i18n="本体と通信中…">本体と通信中…</span></div>
 <div id="progressOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:999; align-items:center; justify-content:center;">
   <div style="background:#1b1e26; border:1px solid #3a4152; border-radius:12px; padding:20px 24px; width:min(420px, 86vw);">
-    <div id="progressLabel" style="margin-bottom:10px;">読み込み中...</div>
+    <div id="progressLabel" style="margin-bottom:10px;" data-i18n="読み込み中...">読み込み中...</div>
     <div style="height:10px; background:#2a2f3a; border-radius:5px; overflow:hidden;"><div id="progressBar" style="height:100%; width:0%; background:#e94560; transition:width .3s;"></div></div>
     <div id="progressPct" class="note" style="margin-top:6px;">0%</div>
   </div>
@@ -3041,6 +3042,125 @@ const hexJoin = (arr, space) => arr.map(hx).join(space ? " " : "");
 const HEAD = [0xF0, 0x52, 0x00, 0x6E, 0x64];
 const NBLOCKS = 14;
 
+// ---- i18n (ja / en) ----
+let LANG = "ja";
+try { LANG = localStorage.getItem("sbfn_lang") || ((navigator.language || "ja").toLowerCase().startsWith("ja") ? "ja" : "en"); } catch (e) {}
+const L10N = {
+  "エフェクト": "Effect", "パラメーター": "Parameters", "ブロック ON/OFF": "Block ON/OFF", "スロット指定": "Slot",
+  "今の音を読み込む": "Load current sound", "コピー": "Copy", "送らない": "Don't send", "自動（Aの逆）": "Auto (opposite of A)",
+  "スロット": "Slot", "現在値": "Current values", "モード": "Mode", "プログラムモード": "Program mode", "ストンプモード": "Stomp mode",
+  "未取得": "Not loaded", "詳細（同期）": "Details (sync)", "変更": "changed ", "同名候補": "Same-name",
+  "（削除）": "(Delete)", "edit中": "editing", "音符で指定": "Select by note value", "音符…": "Note…", "数値に戻す": "Back to number",
+  "このパラメーターを現在値に戻す": "Reset this parameter to the current value", "このパラメーターをもとに戻す": "Reset this parameter",
+  "SW割り当て": "Assign SW", "SW割り当て（終了）": "Assign SW (Done)", "プログラム名": "Program names",
+  "元に戻す SysEx（現在値に復帰）": "Undo SysEx (restore current values)", "開発を応援する": "Support development",
+  "不具合レポート": "Bug report", "リグ設定": "Rig settings", "接続": "Connect", "未接続": "Not connected",
+  "リグ読み込み": "Load rig", "リグ名を再取得": "Reload rig names", "リグ選択: ": "Rig: ", "PCモード: ": "PC mode: ",
+  "プログラム: ": "Program: ", "連絡先（任意）: ": "Contact (optional): ", "応援する / Support": "Support", "送信": "Send", "半角英数・記号のみ、28文字まで": "ASCII letters, numbers and symbols only, up to 28 characters", "何が起きましたか（例: リグ読み込みで止まる、など）": "What happened? (e.g. loading a rig freezes)", "メールアドレスや X の ID など": "Email address or X handle", "本体と通信中…": "Communicating with the device…", "読み込み中...": "Loading...", "将来機能拡張予定のため、現在は操作できません": "Planned for a future update — not available yet", "生成対象外": "Excluded", "（変更しない）": "(No change)", "（エフェクトを削除する）": "(Delete effect)", "（A面と同じ）": "(Same as left panel)", "選択中のスロット: ": "Selected slot: ", "現在: ": "Current: ", "エフェクトを選んだら本体と同期（本体へセット＋パラメーター項目名・値を取得）": "Sync with the device when an effect is selected (set on device + fetch parameter names/values)", "（Block 8以降は選択不可）": " (not available on Block 8+)"
+};
+function tt(ja) { return LANG === "en" ? (L10N[ja] || ja) : ja; }
+const MSG_EXACT = {
+  "接続しました": "Connected",
+  "接続しています...": "Connecting...",
+  "MIDI 出力ポートが見つかりません": "No MIDI output port found",
+  "NEURIG から応答がありません。USB 接続と、本体の Bluetooth（アプリ接続）が切れているか確認してください": "No response from the NEURIG. Check the USB connection and that Bluetooth (app connection) is off on the device.",
+  "パラメーター同期には MIDI 接続が必要です": "MIDI connection is required for parameter sync",
+  "ページを読み込みました。「接続」から始めてください（接続なしでも生成とコピーはできます）。": "Page loaded. Start with [Connect]. (You can generate and copy SysEx without connecting.)",
+  "送信しました。ありがとうございます。": "Sent. Thank you!",
+  "症状を書いてから送信してください": "Please describe the symptom before sending",
+  "自動コピーに失敗。手動コピー用ボックスを表示しました": "Auto-copy failed. Showing the manual copy box",
+  "リグ情報: 応答なし": "Rig info: no response",
+  "リグ情報: 名前フィールドが見つかりませんでした": "Rig info: name field not found",
+  "コピー/移動の元と先が同じです": "Copy/move source and destination are the same",
+  "リグコピー/移動の元と先が同じです": "Rig copy/move source and destination are the same",
+  "プログラム名は半角英数・記号で入力してください": "Program names: ASCII letters, numbers and symbols only",
+  "全リグ名を照会しました（コマンド 64 30）": "Queried all rig names (command 64 30)",
+  "全リグ名: 応答がありませんでした": "All rig names: no response",
+  "51 7F ダンプのエフェクトIDで照合しました": "Matched by effect IDs from the 51 7F dump",
+  "注意: 本体の現在のリグ番号を確認できませんでした（このまま読み込みます）": "Note: could not confirm the device's current rig number (loading anyway)",
+  "All Bypass: 先に [読み込み] で現在の状態を取得してください": "All Bypass: load the current state first with [Load rig]",
+  "（何も受信しませんでした）": "(Nothing received)",
+  "（メッセージなし）": "(No messages)",
+  "未取得": "Not loaded",
+  "（空）": "(Empty)",
+  "（名前なし）": "(No name)",
+  "未知": "Unknown",
+  "枠は今本体で鳴っている音を示します。スロットはクリックでその音が鳴ります。生成・復帰の基準は edit中スロットの保存値です。": "The frame shows the sound currently playing on the device. Click a slot to hear it. Generation/restore is based on the saved values of the slot being edited.",
+  "枠は今本体で鳴っている音を示します（ストンプモードにはスロットはありません）。": "The frame shows the sound currently playing on the device. (Stomp mode has no slots.)",
+  "同名候補が複数あります（先頭候補を選択中）": "Multiple effects share this name (first candidate selected)",
+  "リグを切り替えています...": "Switching the rig...",
+  "本体から読み込んでいます...": "Loading from the device...",
+  "一括ダンプを受信中...": "Receiving the bulk dump...",
+  "リグ名称を取得しています...": "Loading rig names...",
+  "リグ名称の読み込みが終わるのを待っています...": "Waiting for rig names to load...",
+  "リグ名称を取得しました": "Rig names loaded",
+  "エフェクトIDで照合中...": "Matching effect IDs...",
+  "割り当てる SW をクリックしてください": "Click the SW to assign",
+  "ON（全ブロック OFF）": "ON (all blocks OFF)",
+  "OFF（読み込み時の状態に復帰）": "OFF (back to the loaded state)",
+  "なし": "None"
+};
+const MSG_PATTERNS = [
+  [/（初期値に復帰）/g, " (restore initial values)"], [/（現在値に戻す）/g, " (restore)"], [/（切替用）/g, " (switch)"], [/（試聴）/g, " (audition)"], [/（差分）/g, " (diff)"], [/（復帰）/g, " (restore)"], [/（一括）/g, " (all)"],
+  [/スロット指定/g, "Slot select"], [/パラメーター/g, "Parameter "], [/スロット/g, "Slot"], [/セット: /g, "Set: "], [/ セット/g, " Set"], [/削除/g, "Delete"],
+  [/^Block (\d+) のエフェクトを削除しました（([AB])面に切替）$/, "Block $1: effect deleted (switched to panel $2)"],
+  [/^Block (\d+): スロット (\d+) の音をコピーしました$/, "Block $1: copied the sound of slot $2"],
+  [/^Block (\d+): (左|右)の音をコピーしました$/, "Block $1: copied the other panel's sound"],
+  [/^SW(\d+): Block (\d+) を割り当てました$/, "SW$1: assigned Block $2"],
+  [/^SW(\d+): Block (\d+) の割り当てを解除しました$/, "SW$1: unassigned Block $2"],
+  [/を対象にしました$/, " is now an On/Off Control target"], [/を対象から外しました$/, " is no longer an On/Off Control target"],
+  [/^現在のリグ番号: Rig (\d+)/, "Current rig: Rig $1"],
+  [/^Rig (\d+) の内容をエディターに読み込みました$/, "Loaded Rig $1 into the editor"],
+  [/^Rig (\d+) に切り替えました。\[リグ読み込み\] で内容を取得してください$/, "Switched to Rig $1. Use [Load rig] to load its contents."],
+  [/^Rig (\d+) に切り替えました/, "Switched to Rig $1"],
+  [/^取得完了: 一致 (\d+) \/ 空 (\d+) \/ 同名候補あり (\d+) \/ 不明 (\d+) \/ パラメーター (\d+) 件$/, "Loaded: matched $1 / empty $2 / same-name candidates $3 / unknown $4 / $5 parameters"],
+  [/^パラメーター値を (\d+) 件取得しました/, "Loaded $1 parameter values"],
+  [/^リグ切替: Rig (\d+)/, "Rig switch: Rig $1"],
+  [/^保存テスト: 64 4E/, "Save test: 64 4E"],
+  [/面（切替）/g, " panel (switch)"], [/面（ライブ反映）/g, " panel (live)"], [/([AB])面SysEx/g, "$1 panel SysEx"], [/^送信（/, "Sent ("], [/ON（全ブロック OFF）/g, "ON (all blocks OFF)"], [/OFF（読み込み時の状態に復帰）/g, "OFF (back to the loaded state)"],
+  [/^MIDI 接続に失敗: /, "MIDI connection failed: "]
+];
+function trMsg(s) {
+  if (LANG !== "en" || typeof s !== "string") return s;
+  if (MSG_EXACT[s]) return MSG_EXACT[s];
+  let out = s;
+  for (const [re, rep] of MSG_PATTERNS) if (re.source.startsWith("^")) out = out.replace(re, rep);
+  for (const [re, rep] of MSG_PATTERNS) if (!re.source.startsWith("^")) out = out.replace(re, rep);
+  return out.replace(/（/g, " (").replace(/）/g, ")").replace(/ {2,}/g, " ");
+}
+const HTML_I18N = {
+  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.0", "Beta / for Chocolate Plus / v0.3.0"],
+  unofficial: ["⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style=\"font-size:12px;\">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span>", "⚠ This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. <b>Please do not contact ZOOM about this tool.</b> (See the disclaimer at the bottom of this page.)"],
+  autosave: ["⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style=\"font-size:12px;\">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span>", "⚠ <b>Turn OFF Auto Save on the NEURIG before use.</b> If it stays ON, your current rig will be overwritten as you audition and send changes."],
+  betaBanner: ["<b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style=\"font-size:12px;\">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span>", "<b>Beta version.</b> You can edit and generate SysEx with the left panel. The right panel is display-only, planned for a future update. Not supported: looper control / saving to the device from this tool (save on the device itself) / Bluetooth (USB + Chrome/Edge only; Safari is not supported). Some features are still being verified on real hardware and may be unstable. Back up your important rigs in advance."],
+  aboutBox: ["<b>このツールでできること</b><br>\n・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>\n・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>\n・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>\n・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます", "<b>What this tool can do</b><br>・Load a rig from the device and edit its parameters on your PC screen (changes are sent to the device live)<br>・Export your edits as <b>SysEx</b>. Paste them into an external footswitch such as the Chocolate Plus to switch several things with a single press — something the official app cannot do<br>・Generate \"Undo SysEx\" to return to the pre-edit state<br>・Change rig settings (volume, tempo, EXT Pedal / Switch, footswitch functions)"],
+  connectNote: ["PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [接続] を押してください。Chrome / Edge 専用です。<br><span style=\"font-size:12px;\">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only.</span>", "Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click [Connect]. Chrome / Edge only."],
+  pcNote: ["注意: 本体の設定（Program Change Mode）と一致させること。合っていないと切り替わりません。切替には「Program Change Receive = On」が必要です（RX Ch は Omni 前提）", "Note: this must match the device's Program Change Mode setting, or switching will not work. Program Change Receive must be On (RX Ch assumed Omni)."],
+  swNote: ["本体のフットスイッチと同じ働きをするボタン（割り当ては「リグ設定」の Foot Switch で変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。", "Buttons that work like the device's footswitches (change assignments in Rig settings → Foot Switch). In Program mode, a Program/Stomp switch selects a program (press the selected program again for On/Off Control); in Stomp mode it toggles the assigned block ON/OFF. Tap Tempo calculates BPM from your tap intervals, and All Bypass toggles between \"all blocks OFF\" and the state at load time. The Looper cannot be controlled — no SysEx command for it has been found."],
+  undoNote: ["試聴や A/B の送信後に、読み込んだ現在値へ戻すための SysEx です。", "SysEx that returns the device to the loaded current values after auditioning or A/B sends."],
+  copyBoxLabel: ["自動コピーに失敗した場合は、ここから手動でコピーしてください:", "If auto-copy failed, copy manually from here:"],
+  reportNote: ["症状を書いて送信してください。バージョン情報・ブラウザ情報・ログ（直近分）が自動で添付されます。連絡先は任意です（追加でお聞きしたい場合のみ使います）。", "Describe the problem and send. Version info, browser info and the recent log are attached automatically. Contact is optional (only used if we need to ask for details)."],
+  supportNote: ["このツールは個人が趣味で開発しています。役に立ったら応援していただけると励みになります。今後の開発の支えになります。<br>This tool is developed by an individual as a hobby. If it helps you, your support would really encourage further development.", "This tool is developed by an individual as a hobby. If it helps you, your support would really encourage further development."],
+  footerDisc: ["【免責・非公式ツールについて】<br>\n本ツールは有志による非公式のサードパーティ製ツールです。株式会社ズーム（ZOOM）およびその関連会社とは一切関係がなく、ZOOM の承認・推奨を受けたものではありません。「NEURIG」「ZOOM」は株式会社ズームの商標または登録商標です。本ツールに関する問い合わせを ZOOM に行わないでください。ZOOM は本ツールについて案内・サポートできません。本ツールの利用は自己責任でお願いします。本体データ（リグ等）の消失・変更について作者は責任を負いません。大切なデータは事前にバックアップしてください。<br><br>[Disclaimer] This is an unofficial third-party tool created by an individual as a hobby. It is not affiliated with, endorsed, or supported by ZOOM Corporation. \"NEURIG\" and \"ZOOM\" are trademarks of ZOOM Corporation. Please do not contact ZOOM regarding this tool. Use at your own risk, and back up your data in advance. The author is not responsible for any loss or alteration of data (such as rigs) on your device.", "[Disclaimer]<br>This is an unofficial third-party tool created by an individual as a hobby. It is not affiliated with, endorsed, or supported by ZOOM Corporation. \"NEURIG\" and \"ZOOM\" are trademarks of ZOOM Corporation. Please do not contact ZOOM regarding this tool. ZOOM cannot provide guidance or support for this tool. Use at your own risk. The author is not responsible for any loss or alteration of data (such as rigs) on your device. Back up your important data in advance."]
+};
+function applyLang() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (L10N[k]) el.textContent = LANG === "en" ? L10N[k] : k; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.getAttribute("data-i18n-html"); const e = HTML_I18N[k]; if (e) el.innerHTML = e[LANG === "en" ? 1 : 0]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.getAttribute("data-i18n-ph"); if (L10N[k]) el.placeholder = LANG === "en" ? L10N[k] : k; });
+  const ls = $("langSel"); if (ls) ls.value = LANG;
+}
+window.addEventListener("DOMContentLoaded", () => {
+  applyLang();
+  renderChain(); renderEditor(); regenerate(); refreshFsUI();
+  const ls = $("langSel");
+  if (ls) ls.addEventListener("change", () => {
+    LANG = ls.value;
+    try { localStorage.setItem("sbfn_lang", LANG); } catch (e) {}
+    applyLang();
+    renderChain(); renderEditor(); regenerate(); refreshFsUI();
+  });
+});
+
 const logLines = [];
 function logMsg(text, cls = "") {
   const el = $("log");
@@ -3049,7 +3169,7 @@ function logMsg(text, cls = "") {
   div.textContent = text;
   if (el) { el.appendChild(div); el.scrollTop = el.scrollHeight; }
   logLines.push(text); if (logLines.length > 300) logLines.shift();
-  const sl = $("statusLine"); if (sl) { sl.textContent = text; sl.className = "statusline" + (cls ? " " + cls : ""); }
+  const sl = $("statusLine"); if (sl) { sl.textContent = trMsg(text); sl.className = "statusline" + (cls ? " " + cls : ""); }
 }
 let reporterId = "unknown";
 try { reporterId = localStorage.getItem("sbfn_uid") || ""; if (!reporterId) { reporterId = Math.random().toString(36).slice(2, 8); localStorage.setItem("sbfn_uid", reporterId); } } catch (e) {}
@@ -3058,7 +3178,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.2.11 (build 2611300131)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.3.0 (build 2611300147)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
@@ -3119,7 +3239,7 @@ function resetEditorUnloaded(target) {
   rigLoaded = false;
   selBlock = 0;
   renderChain(); renderEditor(); regenerate();
-  $("fetchInfo").textContent = `Rig ${target} に切り替えました。[リグ読み込み] で内容を取得してください`;
+  $("fetchInfo").textContent = trMsg(`Rig ${target} に切り替えました。[リグ読み込み] で内容を取得してください`);
 }
 
 // ---- MIDI ----
@@ -3224,7 +3344,7 @@ function fxGroups() {
   }).filter(([, items]) => items.length);
 }
 function fxOptions(selected) {
-  let html = `<option value="">（変更しない）</option><option value="DELETE">（エフェクトを削除する）</option>`;
+  let html = `<option value="">${tt("（変更しない）")}</option><option value="DELETE">${tt("（エフェクトを削除する）")}</option>`;
   for (const [label, items] of fxGroups()) {
     html += `<optgroup label="${label}">`;
     for (const ef of items) { const k = keyOf(ef); html += `<option value="${k}" ${k === selected ? "selected" : ""}>${ef.name}</option>`; }
@@ -3234,7 +3354,7 @@ function fxOptions(selected) {
 }
 const bFxDiffers = st => !!st.fxB && st.fxB !== st.fx;
 function fxOptionsB(st) {
-  let html = `<option value="__same__" ${!st.fxB ? "selected" : ""}>（A面と同じ）</option><option value="DELETE" ${st.fxB === "DELETE" ? "selected" : ""}>（エフェクトを削除する）</option>`;
+  let html = `<option value="__same__" ${!st.fxB ? "selected" : ""}>${tt("（A面と同じ）")}</option><option value="DELETE" ${st.fxB === "DELETE" ? "selected" : ""}>（エフェクトを削除する）</option>`;
   for (const [label, items] of fxGroups()) {
     html += `<optgroup label="${label}">`;
     for (const ef of items) { const k = keyOf(ef); html += `<option value="${k}" ${k === st.fxB ? "selected" : ""}>${ef.name}</option>`; }
@@ -3570,7 +3690,7 @@ async function syncBlockParams(b, face = "A") {
   } finally { fxSyncBusy = false; busyOff(); }
 }
 function showProgress(label) { const o = $("progressOverlay"); if (o) o.style.display = "flex"; setProgress(0, label); }
-function setProgress(pct, label) { const b = $("progressBar"), p = $("progressPct"), l = $("progressLabel"); if (b) b.style.width = pct + "%"; if (p) p.textContent = pct + "%"; if (l && label) l.textContent = label; }
+function setProgress(pct, label) { const b = $("progressBar"), p = $("progressPct"), l = $("progressLabel"); if (b) b.style.width = pct + "%"; if (p) p.textContent = pct + "%"; if (l && label) l.textContent = trMsg(label); }
 function hideProgress() { const o = $("progressOverlay"); if (o) o.style.display = "none"; }
 async function fetchBlockCurrent(b) {
   if (!midiOut || !midiIn || fxSyncBusy || captureBuf) return false;
@@ -3733,7 +3853,7 @@ $("btnFetch").addEventListener("click", async () => {
   renderAll();
   regenerate();
   resetCmp(); allBypassOn = false; bypassSnapshot = null; for (let i = 0; i < 4; i++) { const fb = $("fsw" + i); if (fb) fb.classList.remove("on"); }
-  $("fetchInfo").textContent = `取得完了: 一致 ${matched} / 空 ${blank} / 同名候補あり ${amb} / 不明 ${unknown} / パラメーター ${pcount} 件`;
+  $("fetchInfo").textContent = trMsg(`取得完了: 一致 ${matched} / 空 ${blank} / 同名候補あり ${amb} / 不明 ${unknown} / パラメーター ${pcount} 件`);
   blocks.forEach(st => { if (st.baseParams !== undefined) { st.slotVals = [undefined, undefined, undefined]; st.slotVals[st.cvSlot ?? 0] = st.baseParams; st.selSlot = st.cvSlot ?? 0; st.baseSlot = st.cvSlot ?? 0; st.srcSlot = { A: st.cvSlot ?? 0, B: undefined }; st.devFace = "A"; st.devVals = {}; (st.baseParams || []).forEach(pr => { if (pr.base !== undefined) st.devVals[pr.p] = pr.base; }); st.devSrc = isStompRig() ? "S" : (st.cvSlot ?? 0); } });
   fetchBlockSlots(selBlock);
   lastFetchMs = Date.now() - fetchT0;
@@ -3779,7 +3899,7 @@ function updateSwAssignHint() {
   const hint = $("swAssignHint"); if (!hint) return;
   if (!swAssignMode) { hint.style.display = "none"; return; }
   hint.style.display = "";
-  hint.textContent = swAssignSel >= 0 ? `SW${swAssignSel + 1} に割り当てるブロックをクリックしてください（割り当て済みのブロックをクリックすると解除）` : "割り当てる SW をクリックしてください";
+  hint.textContent = swAssignSel >= 0 ? (LANG === "en" ? `Click a block to assign it to SW${swAssignSel + 1} (click an assigned block to unassign)` : `SW${swAssignSel + 1} に割り当てるブロックをクリックしてください（割り当て済みのブロックをクリックすると解除）`) : trMsg("割り当てる SW をクリックしてください");
 }
 let fsAssign = [0, 0, 0, 0];
 const fsMsg = (sw, fn) => [...HEAD, 0x51, 0x00, 0x07, sw, fn, 0xF7];
@@ -3969,7 +4089,7 @@ $("btnSwAssignMode").addEventListener("click", () => {
   if (!swAssignMode) swAssignSel = -1;
   const btn = $("btnSwAssignMode");
   btn.classList.toggle("on", swAssignMode);
-  btn.textContent = swAssignMode ? "SW割り当て（終了）" : "SW割り当て";
+  btn.textContent = swAssignMode ? tt("SW割り当て（終了）") : tt("SW割り当て");
   refreshFsUI();
   updateSwAssignHint();
 });
@@ -4399,7 +4519,7 @@ function catColor(st) {
   return "#3a3a4a";
 }
 function dispName(st) {
-  if (st.fx === "DELETE") return "（削除）";
+  if (st.fx === "DELETE") return tt("（削除）");
   const ef = st.fx ? byKey.get(st.fx) : null;
   if (ef) return ef.name;
   return st.fetched || "Blank";
@@ -4416,13 +4536,13 @@ function renderChain() {
     card.style.borderColor = on ? catColor(st) : dimColor(catColor(st));
     const ch = changedCount(st);
     const slotIdx = Math.min(2, Math.max(0, st.cvSlot !== undefined ? st.cvSlot : (st.slotA || 0)));
-    const dots = !isStompRig() && dispName(st) !== "Blank" ? `<div class="slotdots" title="選択中のスロット: ${slotIdx + 1}">${[0, 1, 2].map(i => `<span class="sdothit" data-slot="${i}" title="スロット ${i + 1}">${i === slotIdx ? `<span class="sdot on" style="background:${on ? catColor(st) : dimColor(catColor(st))}"></span>` : `<span class="sdot"></span>`}</span>`).join("")}</div>` : "";
+    const dots = !isStompRig() && dispName(st) !== "Blank" ? `<div class="slotdots" title="${tt("選択中のスロット: ")}${slotIdx + 1}">${[0, 1, 2].map(i => `<span class="sdothit" data-slot="${i}" title="${tt("スロット")} ${i + 1}">${i === slotIdx ? `<span class="sdot on" style="background:${on ? catColor(st) : dimColor(catColor(st))}"></span>` : `<span class="sdot"></span>`}</span>`).join("")}</div>` : "";
     const efCard = (st.fx && st.fx !== "DELETE" ? byKey.get(st.fx) : null) || (st.baseFx ? byKey.get(st.baseFx) : null);
     const dnaBadge = efCard && efCard.id && efCard.id[3] === 0x20 && efCard.id[4] === 0x01 ? `<span class="chg">DNA</span>` : "";
     const oocDot = !isStompRig() && oocTargets[liveProg] && oocTargets[liveProg][b] === 1 ? `<span class="oocdot" title="On/Off Control 対象"></span>` : "";
     card.innerHTML = `${dots}${oocDot}<div class="cname">${dispName(st)}</div>` +
       `<div class="cmeta">` +
-      (ch ? `<span class="chg">変更${ch}</span>` : "") + (st.amb ? `<span class="chg">同名候補</span>` : "") + dnaBadge + (st.enabled ? "" : `<span class="chg">生成対象外</span>`) + `</div>`;
+      (ch ? `<span class="chg">${tt("変更")}${ch}</span>` : "") + (st.amb ? `<span class="chg">${tt("同名候補")}</span>` : "") + dnaBadge + (st.enabled ? "" : `<span class="chg">${tt("生成対象外")}</span>`) + `</div>`;
     card.addEventListener("click", e => { if (isStompRig() && swAssignMode) { if (swAssignSel >= 0 && e.detail <= 1) assignStompSw(swAssignSel, b); return; } selBlock = b; renderChain(); renderEditor(); fetchBlockSlots(b); });
     card.querySelectorAll(".sdothit").forEach(d => d.addEventListener("click", e => { e.stopPropagation(); selBlock = b; renderChain(); selectCvSlot(b, +d.dataset.slot); }));
     if (b === NBLOCKS - 1) refreshFsUI();
@@ -4461,7 +4581,7 @@ function renderChain() {
 
 function noteOptions(pr) {
   const base = pr.bpmBase ?? 4000, steps = pr.bpmSteps ?? 23;
-  return NOTE_NAMES.slice(0, steps).map((nm, i) => [nm, base + i]);
+  return noteNames().slice(0, steps).map((nm, i) => [nm, base + i]);
 }
 function sliderMax(pr) {
   if (pr.rmax !== undefined) {
@@ -4496,7 +4616,9 @@ const PARAM_ENUMS = {
   "FD B-Man": { "Input": [["Normal", 0], ["Bright", 1]] },
   "FD Deluxe-R": { "Input": [["Normal", 0], ["Vibrato", 1]] }
 };
-const NOTE_NAMES = ["16分音符", "4分3連", "付点16分", "8分音符", "2分3連", "付点8分", "4分音符", "付点4分", "4分 x2", "4分 x3", "4分 x4", "4分 x5", "4分 x6", "4分 x7", "4分 x8", "4分 x9", "4分 x10", "4分 x11", "4分 x12", "4分 x13", "4分 x14", "4分 x15", "4分 x16", "4分 x17", "4分 x18", "4分 x19", "4分 x20", "4分 x21"];
+const NOTE_NAMES_JA = ["16分音符", "4分3連", "付点16分", "8分音符", "2分3連", "付点8分", "4分音符", "付点4分", "4分 x2", "4分 x3", "4分 x4", "4分 x5", "4分 x6", "4分 x7", "4分 x8", "4分 x9", "4分 x10", "4分 x11", "4分 x12", "4分 x13", "4分 x14", "4分 x15", "4分 x16", "4分 x17", "4分 x18", "4分 x19", "4分 x20", "4分 x21"];
+const NOTE_NAMES_EN = ["16th note", "Quarter triplet", "Dotted 16th", "8th note", "Half triplet", "Dotted 8th", "Quarter note", "Dotted quarter", "Quarter x2", "Quarter x3", "Quarter x4", "Quarter x5", "Quarter x6", "Quarter x7", "Quarter x8", "Quarter x9", "Quarter x10", "Quarter x11", "Quarter x12", "Quarter x13", "Quarter x14", "Quarter x15", "Quarter x16", "Quarter x17", "Quarter x18", "Quarter x19", "Quarter x20", "Quarter x21"];
+const noteNames = () => LANG === "en" ? NOTE_NAMES_EN : NOTE_NAMES_JA;
 function dbOpts(fxKey, pr) {
   const db = fxKey ? PARAM_DB[fxKey] : null;
   if (!db) return null;
@@ -4589,7 +4711,7 @@ function refreshSlotTags(st) {
     const isDev = !!st.fetched && (st.cvSlot ?? 0) === s;
     const isBase = (st.selSlot !== undefined ? st.selSlot : (st.cvSlot ?? 0)) === s;
     const isEdit = !!st.srcSlot && st.srcSlot[ef] === s;
-    head.innerHTML = isEdit ? '<span class="devtag">edit中</span>' : "";
+    head.innerHTML = isEdit ? '<span class="devtag">' + tt("edit中") + '</span>' : "";
   });
 }
 
@@ -4719,16 +4841,16 @@ function buildParamRows(wrapEl, st, side) {
     const valOf = q => isA ? q.v : (q.vB !== undefined ? q.vB : q.v);
     const en = enumFor(st, pr, st.params, valOf);
     const noModeBpm = pr.bpmBase !== undefined && !st.params.some(q => q.name === "Mode");
-    const en2 = en && noModeBpm && val >= pr.bpmBase ? [["数値に戻す", pr.maxT ?? 100], ...en] : en;
+    const en2 = en && noModeBpm && val >= pr.bpmBase ? [[tt("数値に戻す"), pr.maxT ?? 100], ...en] : en;
     const valHtml = en2
       ? `<select class="vsel vin ${changed ? "changed" : ""}">${en2.some(([, rv]) => rv === val) ? "" : `<option value="${val}">値 ${val}</option>`}${en2.map(([lb, rv]) => `<option value="${rv}" ${rv === val ? "selected" : ""}>${lb}</option>`).join("")}</select>`
       : `<input type="range" class="sld" min="${pr.rmin ?? 0}" max="${sliderMax(pr)}" value="${Math.min(val, sliderMax(pr))}">` +
         `<input type="number" class="vin ${changed ? "changed" : ""}" min="${pr.rmin ?? 0}" max="${sliderMax(pr)}" value="${val}">` +
-        (noModeBpm ? `<select class="noteSel" title="音符で指定"><option value="">音符…</option>${noteOptions(pr).map(([lb, rv]) => `<option value="${rv}">${lb}</option>`).join("")}</select>` : "");
+        (noModeBpm ? `<select class="noteSel" title="${tt("音符で指定")}"><option value="">${tt("音符…")}</option>${noteOptions(pr).map(([lb, rv]) => `<option value="${rv}">${lb}</option>`).join("")}</select>` : "");
     r.innerHTML = `` +
       (pr.name ? `<b class="pname">${pr.name}</b>` : `<span class="pname"></span>`) +
       valHtml +
-      (pr.base !== undefined ? `<button class="sub pRev" title="このパラメーターを現在値に戻す">def</button>` : "");
+      (pr.base !== undefined ? `<button class="sub pRev" title="${tt("このパラメーターを現在値に戻す")}">def</button>` : "");
     const revEl = r.querySelector(".pRev");
     if (revEl) revEl.addEventListener("click", () => {
       if (pr.base === undefined) return;
@@ -4791,16 +4913,16 @@ function buildParamRowsB2(wrapEl, st) {
     else if (!en && pr.base !== undefined && (pr.base === 0 || pr.base === 1) && pr.disp && /^(off|on)$/i.test(pr.disp.trim())) en = [["Off", 0], ["On", 1]];
     else if (!en) { const t = PARAM_ENUMS[efB ? efB.name : ""]; if (t && pr.name && t[pr.name]) en = t[pr.name]; }
     const noModeBpmB = pr.bpmBase !== undefined && !(st.paramsB || []).some(q => q.name === "Mode");
-    if (en && noModeBpmB && pr.v >= pr.bpmBase) en = [["数値に戻す", pr.maxT ?? 100], ...en];
+    if (en && noModeBpmB && pr.v >= pr.bpmBase) en = [[tt("数値に戻す"), pr.maxT ?? 100], ...en];
     const valHtml = en
       ? `<select class="vsel vin ${changed ? "changed" : ""}">${en.some(([, rv]) => rv === pr.v) ? "" : `<option value="${pr.v}">値 ${pr.v}</option>`}${en.map(([lb, rv]) => `<option value="${rv}" ${rv === pr.v ? "selected" : ""}>${lb}</option>`).join("")}</select>`
       : `<input type="range" class="sld" min="${pr.rmin ?? 0}" max="${sliderMax(pr)}" value="${Math.min(pr.v, sliderMax(pr))}">` +
         `<input type="number" class="vin ${changed ? "changed" : ""}" min="${pr.rmin ?? 0}" max="${sliderMax(pr)}" value="${pr.v}">` +
-        (noModeBpmB ? `<select class="noteSel" title="音符で指定"><option value="">音符…</option>${noteOptions(pr).map(([lb, rv]) => `<option value="${rv}">${lb}</option>`).join("")}</select>` : "");
+        (noModeBpmB ? `<select class="noteSel" title="${tt("音符で指定")}"><option value="">${tt("音符…")}</option>${noteOptions(pr).map(([lb, rv]) => `<option value="${rv}">${lb}</option>`).join("")}</select>` : "");
     r.innerHTML = `` +
       (pr.name ? `<b class="pname">${pr.name}</b>` : `<span class="pname"></span>`) +
       valHtml +
-      (pr.base !== undefined ? `<button class="sub pRev" title="このパラメーターをもとに戻す">def</button>` : "");
+      (pr.base !== undefined ? `<button class="sub pRev" title="${tt("このパラメーターをもとに戻す")}">def</button>` : "");
     { const revEl = r.querySelector(".pRev"); if (revEl) revEl.addEventListener("click", () => { if (pr.base === undefined) return; pr.v = pr.base; liveParam("B", pr, pr.v); renderEditor(); regenerate(); }); }
     const vsel = r.querySelector(".vsel");
     if (vsel) {
@@ -4837,18 +4959,18 @@ function panelHtml(face, st) {
   const oo = isA ? st.onOffA : st.onOffB;
   const slotV = isA ? st.slotA : st.slotB;
   const ooOpts = isA
-    ? `<option value="" ${!oo ? "selected" : ""}>送らない</option><option value="on" ${oo === "on" ? "selected" : ""}>ON</option><option value="off" ${oo === "off" ? "selected" : ""}>OFF</option>`
-    : `<option value="" ${oo === undefined ? "selected" : ""}>自動（Aの逆）</option><option value="on" ${oo === "on" ? "selected" : ""}>ON</option><option value="off" ${oo === "off" ? "selected" : ""}>OFF</option><option value="none" ${oo === "none" ? "selected" : ""}>送らない</option>`;
-  return `<div class="panel${st.devSrc === face ? " editface" : ""}${face === "B" ? " locked" : ""}"><div class="ptitle"><button class="sub pCopySound">今の音を読み込む</button>${face === "B" ? ' <span class="probadge">拡張予定</span> <span class="note">将来機能拡張予定のため、現在は操作できません</span>' : ""}</div>
-    <div class="prow"><span class="plabel">エフェクト</span><select class="fxSel" data-face="${face}">${isA ? fxOptions(st.fx) : fxOptionsB(st)}</select></div>
-    <div class="prow"><span class="plabel">パラメーター</span></div>
+    ? `<option value="" ${!oo ? "selected" : ""}>${tt("送らない")}</option><option value="on" ${oo === "on" ? "selected" : ""}>ON</option><option value="off" ${oo === "off" ? "selected" : ""}>OFF</option>`
+    : `<option value="" ${oo === undefined ? "selected" : ""}>${tt("自動（Aの逆）")}</option><option value="on" ${oo === "on" ? "selected" : ""}>ON</option><option value="off" ${oo === "off" ? "selected" : ""}>OFF</option><option value="none" ${oo === "none" ? "selected" : ""}>${tt("送らない")}</option>`;
+  return `<div class="panel${st.devSrc === face ? " editface" : ""}${face === "B" ? " locked" : ""}"><div class="ptitle"><button class="sub pCopySound">${tt("今の音を読み込む")}</button>${face === "B" ? ' <span class="probadge">' + (LANG === "en" ? "Coming soon" : "拡張予定") + '</span> <span class="note">' + tt("将来機能拡張予定のため、現在は操作できません") + '</span>' : ""}</div>
+    <div class="prow"><span class="plabel">${tt("エフェクト")}</span><select class="fxSel" data-face="${face}">${isA ? fxOptions(st.fx) : fxOptionsB(st)}</select></div>
+    <div class="prow"><span class="plabel">${tt("パラメーター")}</span></div>
     <div id="edParams${face}"></div>
     <div class="sysexarea" style="margin-top:10px; border-top:1px solid #333; padding-top:8px;">
-    <div class="prow"><span class="plabel">ブロック ON/OFF</span><select class="onOffSel" data-face="${face}">${ooOpts}</select></div>
-    ${isStompRig() ? "" : `<div class="prow"><span class="plabel">スロット指定</span><select class="slotSel" data-face="${face}"><option value="" ${slotV === undefined ? "selected" : ""}>送らない</option><option value="0" ${slotV === 0 ? "selected" : ""}>スロット 1</option><option value="1" ${slotV === 1 ? "selected" : ""}>スロット 2</option><option value="2" ${slotV === 2 ? "selected" : ""}>スロット 3</option></select></div>`}
+    <div class="prow"><span class="plabel">${tt("ブロック ON/OFF")}</span><select class="onOffSel" data-face="${face}">${ooOpts}</select></div>
+    ${isStompRig() ? "" : `<div class="prow"><span class="plabel">${tt("スロット指定")}</span><select class="slotSel" data-face="${face}"><option value="" ${slotV === undefined ? "selected" : ""}>${tt("送らない")}</option><option value="0" ${slotV === 0 ? "selected" : ""}>${tt("スロット")} 1</option><option value="1" ${slotV === 1 ? "selected" : ""}>${tt("スロット")} 2</option><option value="2" ${slotV === 2 ? "selected" : ""}>${tt("スロット")} 3</option></select></div>`}
       <div id="meter${face}"></div>
       <div id="list${face}" class="msglist"></div>
-      <div><button class="sub pCopyLines">コピー</button></div>
+      <div><button class="sub pCopyLines">${tt("コピー")}</button></div>
     </div></div>`;
 }
 function renderEditor() {
@@ -4858,7 +4980,7 @@ function renderEditor() {
   const cvSlot = st.cvSlot !== undefined ? st.cvSlot : (st.slotA !== undefined ? st.slotA : 0);
   const cvRows = vals => vals ? vals.filter(pr => pr.base !== undefined).map(pr => `<div class="cvparam"><span class="pname">${pr.name || ""}</span><span>${pr.baseDisp ? pr.baseDisp : pr.base}</span></div>`).join("") : "";
   const slotCols = isStompRig()
-    ? `<div class="slotcol${st.devSrc === "S" ? " sel" : ""}" data-slot="S"><div class="slothead"><span>パラメーター（ストンプモード）</span></div>${cvRows(st.baseParams) || '<div class="note">未取得</div>'}</div>`
+    ? `<div class="slotcol${st.devSrc === "S" ? " sel" : ""}" data-slot="S"><div class="slothead"><span>${tt("パラメーター")} (${tt("ストンプモード")})</span></div>${cvRows(st.baseParams) || '<div class="note">' + tt("未取得") + '</div>'}</div>`
     : [0, 1, 2].map(s => {
     const vals = st.slotVals ? st.slotVals[s] : (s === (st.cvSlot ?? 0) ? st.baseParams : undefined);
     const rows = cvRows(vals);
@@ -4866,17 +4988,17 @@ function renderEditor() {
     const isDev = !!st.fetched && (st.cvSlot ?? 0) === s;
     const isBase = (st.selSlot !== undefined ? st.selSlot : (st.cvSlot ?? 0)) === s;
     const isEdit = !!st.srcSlot && st.srcSlot[st.devFace === "B" || st.devSrc === "B" ? "B" : "A"] === s;
-    return `<div class="slotcol${isSel ? " sel" : ""}" data-slot="${s}"><div class="slothead"><span>スロット ${s + 1}</span><span>${isEdit ? '<span class="devtag">edit中</span>' : ""}</span></div>${rows || '<div class="note">未取得</div>'}</div>`;
+    return `<div class="slotcol${isSel ? " sel" : ""}" data-slot="${s}"><div class="slothead"><span>${tt("スロット")} ${s + 1}</span><span>${isEdit ? '<span class="devtag">' + tt("edit中") + '</span>' : ""}</span></div>${rows || '<div class="note">' + tt("未取得") + '</div>'}</div>`;
   }).join("");
-  const cvHtml = `<div class="curview"><div class="ptitle">現在値</div><div class="prow"><span class="plabel">エフェクト</span><span>${st.fetched ? (cvFxName || st.fetched) : "未取得"}</span><span class="plabel" style="margin-left:16px;">ブロック ON/OFF</span><span>${st.fetchedOn === undefined ? "未取得" : st.fetchedOn ? "ON" : "OFF"}</span></div><div class="prow"><span class="plabel">モード</span><span>${($("rigModeSel") || {}).value === "stomp" ? "ストンプモード" : "プログラムモード"}</span></div><div class="note">${isStompRig() ? "枠は今本体で鳴っている音を示します（ストンプモードにはスロットはありません）。" : "枠は今本体で鳴っている音を示します。スロットはクリックでその音が鳴ります。生成・復帰の基準は edit中スロットの保存値です。"}</div><div class="slotcols">${slotCols}</div></div>`;
+  const cvHtml = `<div class="curview"><div class="ptitle">${tt("現在値")}</div><div class="prow"><span class="plabel">${tt("エフェクト")}</span><span>${st.fetched ? (cvFxName || st.fetched) : tt("未取得")}</span><span class="plabel" style="margin-left:16px;">${tt("ブロック ON/OFF")}</span><span>${st.fetchedOn === undefined ? tt("未取得") : st.fetchedOn ? "ON" : "OFF"}</span></div><div class="prow"><span class="plabel">${tt("モード")}</span><span>${($("rigModeSel") || {}).value === "stomp" ? tt("ストンプモード") : tt("プログラムモード")}</span></div><div class="note">${trMsg(isStompRig() ? "枠は今本体で鳴っている音を示します（ストンプモードにはスロットはありません）。" : "枠は今本体で鳴っている音を示します。スロットはクリックでその音が鳴ります。生成・復帰の基準は edit中スロットの保存値です。")}</div><div class="slotcols">${slotCols}</div></div>`;
   ed.innerHTML = `
     <div class="edhead">
       <span class="edtitle">Block ${b + 1}</span>
-      <span class="now">${st.fetched ? `現在: ${st.fetched}${st.fetchedOn !== undefined ? (st.fetchedOn ? "（ON）" : "（OFF）") : ""}` : ""}</span>
-      ${st.amb ? '<span class="amb">同名候補が複数あります（先頭候補を選択中）</span>' : ""}
+      <span class="now">${st.fetched ? `${tt("現在: ")}${st.fetched}${st.fetchedOn !== undefined ? (st.fetchedOn ? " (ON)" : " (OFF)") : ""}` : ""}</span>
+      ${st.amb ? '<span class="amb">' + trMsg("同名候補が複数あります（先頭候補を選択中）") + '</span>' : ""}
     </div>
-    <details class="eddetails"><summary>詳細（同期）</summary>
-    <div class="prow"><label><input type="checkbox" id="fxSyncChk" ${fxSync ? "checked" : ""}> エフェクトを選んだら本体と同期（本体へセット＋パラメーター項目名・値を取得）</label></div>
+    <details class="eddetails"><summary>${tt("詳細（同期）")}</summary>
+    <div class="prow"><label><input type="checkbox" id="fxSyncChk" ${fxSync ? "checked" : ""}> ${tt("エフェクトを選んだら本体と同期（本体へセット＋パラメーター項目名・値を取得）")}</label></div>
     </details>
     ${cvHtml}
     <div class="panels">${panelHtml("A", st)}${panelHtml("B", st)}</div>
@@ -4906,14 +5028,14 @@ function renderEditor() {
       const lim = routingLimit[o.value];
       if (lim !== undefined && b >= lim) {
         o.disabled = true;
-        o.textContent += "（Block 8以降は選択不可）";
-        limitNote = "Splitter / Line Selector / Mixer は上段（Block 1〜7）にのみ置けます。本体では「Invalid position: splitter/line selector/mixer can only be placed on the top row」というエラーになります。";
+        o.textContent += tt("（Block 8以降は選択不可）");
+        limitNote = LANG === "en" ? "Splitter / Line Selector / Mixer can only be placed on the top row (Block 1-7). The device shows an \"Invalid position\" error." : "Splitter / Line Selector / Mixer は上段（Block 1〜7）にのみ置けます。本体では「Invalid position: splitter/line selector/mixer can only be placed on the top row」というエラーになります。";
       }
     });
     if (limitNote) {
       const note = document.createElement("p");
       note.className = "note";
-      note.textContent = limitNote;
+      note.textContent = trMsg(limitNote);
       ed.querySelector(".panels").before(note);
     }
   }
@@ -5007,6 +5129,13 @@ function includedMsgs(msgs) { return msgs.filter(m => !excl.has(m.key)); }
 function meterText(el, msgs) {
   const inc = includedMsgs(msgs);
   const total = inc.reduce((a, m) => a + m.bytes.length, 0);
+  if (LANG === "en") {
+    if (total === 0) { el.innerHTML = "Total 0 bytes (nothing selected)"; return; }
+    if (total <= 127) el.innerHTML = `Total <b>${total}</b> bytes (${inc.length} messages) <span class="ok">— fits in one bank (~127 bytes)</span>`;
+    else if (total <= 200) el.innerHTML = `Total <b>${total}</b> bytes (${inc.length} messages) <span class="mid">— within the official 200-byte limit, but over the ~127-byte per-bank guide</span>`;
+    else el.innerHTML = `Total <b>${total}</b> bytes (${inc.length} messages) <span class="over">— over the official 200-byte limit. Split it up</span>`;
+    return;
+  }
   if (total === 0) { el.innerHTML = "合計 0 バイト（対象なし）"; return; }
   if (total <= 127) el.innerHTML = `合計 <b>${total}</b> バイト（${inc.length} メッセージ） <span class="ok">— 1バンク（127バイト目安）に収まります</span>`;
   else if (total <= 200) el.innerHTML = `合計 <b>${total}</b> バイト（${inc.length} メッセージ） <span class="mid">— 公式上限200バイト以内ですが、1バンクの目安127バイトを超えています</span>`;
@@ -5017,12 +5146,12 @@ function renderBundle(listId, meterId, msgs, face) {
   const list = $(listId);
   if (!list) return;
   list.innerHTML = "";
-  if (!msgs.length) list.innerHTML = '<div class="note">（メッセージなし）</div>';
+  if (!msgs.length) list.innerHTML = '<div class="note">' + trMsg("（メッセージなし）") + '</div>';
   for (const m of msgs) {
     const off = excl.has(m.key);
     const row = document.createElement("div");
     row.className = "msgrow" + (off ? " off" : "");
-    row.innerHTML = `<input type="checkbox" ${off ? "" : "checked"}><span class="mlabel">${m.label}</span><span class="mhex">${hexJoin(m.bytes, space)}</span>`;
+    row.innerHTML = `<input type="checkbox" ${off ? "" : "checked"}><span class="mlabel">${trMsg(m.label)}</span><span class="mhex">${hexJoin(m.bytes, space)}</span>`;
     row.querySelector("input").addEventListener("change", e => { if (e.target.checked) excl.delete(m.key); else excl.add(m.key); regenerate(); });
     list.appendChild(row);
   }
@@ -5073,7 +5202,7 @@ async function fetchRigNames() {
   if (!res) { logMsg("リグ情報: 応答なし", "err"); $("btnRig").disabled = false; return; }
   const names = parseRigNames(res);
   if (!names.length) { logMsg("リグ情報: 名前フィールドが見つかりませんでした", "err"); $("btnRig").disabled = false; return; }
-  $("rigInfo").textContent = `リグ: ${names[0]}`;
+  $("rigInfo").textContent = (LANG === "en" ? "Rig: " : "リグ: ") + names[0];
   { const lrn = $("libRigName"); if (lrn) lrn.value = names[0] || ""; }
   document.querySelectorAll(".libProgName").forEach(inp => { inp.value = names[Number(inp.dataset.prog) + 1] || ""; });
   const sel = $("selProg");
