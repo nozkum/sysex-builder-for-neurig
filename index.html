@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG / リリース v0.3.5 / build 2611300952 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
+<!-- SysEx Builder for NEURIG / リリース v0.3.8 / build 2611301044 （build は yymmddhhmm、編集のたびに更新。リリース版はセマンティック: 修正=パッチ +0.0.1、機能追加=マイナー +0.1.0、正式版で 1.0.0） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -125,7 +125,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.5</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">ベータ版 / Chocolate Plus 用 / v0.3.8</span></div>
   <select id="langSel" style="float:right; margin-top:4px;"><option value="ja">日本語</option><option value="en">English</option></select>
 </header>
 <div data-i18n-html="unofficial" style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style="font-size:12px;">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span></div>
@@ -171,15 +171,14 @@
 <main>
 <h2 data-i18n="リグ設定">リグ設定</h2>
 <div class="edrow">
+<span class="plabel">Rig Mode</span>
+  <label><select id="rigModeSel" disabled><option value="prog" data-i18n="プログラムモード">プログラムモード</option><option value="stomp" data-i18n="ストンプモード">ストンプモード</option></select></label>
+  <span style="flex-basis:100%; height:0;"></span>
 <span class="plabel">Rig Volume</span>
   <label><input type="range" id="rigVol" min="0" max="120" value="100" disabled> <span id="rigVolVal">100</span></label>
   <span class="plabel">Tempo</span>
   <label><input type="range" id="rigTempo" min="40" max="250" value="120" disabled> <input type="number" id="rigTempoNum" min="40" max="250" value="120" style="width:60px;" disabled> BPM</label>
   <button class="sub" id="btnTap" disabled>TAP</button>
-  <span style="flex-basis:100%; height:0;"></span>
-  <span class="plabel">Foot Switch</span>
-  <label>SW1: <select id="fsAssign0" class="fsAssignSel" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></label><label>SW2: <select id="fsAssign1" class="fsAssignSel" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></label><label>SW3: <select id="fsAssign2" class="fsAssignSel" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></label><label>SW4: <select id="fsAssign3" class="fsAssignSel" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></label>
-  
   <span style="flex-basis:100%; height:0;"></span>
 <span class="plabel">EXT Pedal</span>
   <label><select id="selExtPedal"><option value="0">No Assign</option><option value="1">Auto Assign</option><option value="2">Input Volume</option><option value="3">Output Volume</option></select></label>
@@ -190,9 +189,6 @@
   <label class="extMMrow">Min: <input type="range" id="extMin" min="0" max="100" value="0" disabled> <span id="extMinVal">0</span></label>
   <label class="extMMrow">Max: <input type="range" id="extMax" min="0" max="100" value="100" disabled> <span id="extMaxVal">100</span></label>
   <span class="extMMrow" style="flex-basis:100%; height:0;"></span>
-  <span style="flex-basis:100%; height:0;"></span>
-  <span class="plabel">Rig Mode</span>
-  <label><select id="rigModeSel" disabled><option value="prog" data-i18n="プログラムモード">プログラムモード</option><option value="stomp" data-i18n="ストンプモード">ストンプモード</option></select></label>
   <span style="flex-basis:100%; height:0;"></span>
 </div>
 <div class="edrow" id="progNameRow" style="flex-wrap: wrap;">
@@ -205,14 +201,14 @@
 </div>
 <div id="chain"></div>
 <div class="swbar" id="swBar">
-  <div class="swwrap"><button class="fsw" id="fsw0" disabled><span class="swfn" id="fswFn0">Program/Stomp</span></button></div>
-  <div class="swwrap"><button class="fsw" id="fsw1" disabled><span class="swfn" id="fswFn1">Program/Stomp</span></button></div>
-  <div class="swwrap"><button class="fsw" id="fsw2" disabled><span class="swfn" id="fswFn2">Program/Stomp</span></button></div>
-  <div class="swwrap"><button class="fsw" id="fsw3" disabled><span class="swfn" id="fswFn3">Program/Stomp</span></button></div>
+  <div class="swwrap"><button class="fsw" id="fsw0" disabled><span class="swfn" id="fswFn0">Program/Stomp</span></button><select id="fsAssign0" class="fsAssignSel" style="width:122px;" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></div>
+  <div class="swwrap"><button class="fsw" id="fsw1" disabled><span class="swfn" id="fswFn1">Program/Stomp</span></button><select id="fsAssign1" class="fsAssignSel" style="width:122px;" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></div>
+  <div class="swwrap"><button class="fsw" id="fsw2" disabled><span class="swfn" id="fswFn2">Program/Stomp</span></button><select id="fsAssign2" class="fsAssignSel" style="width:122px;" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></div>
+  <div class="swwrap"><button class="fsw" id="fsw3" disabled><span class="swfn" id="fswFn3">Program/Stomp</span></button><select id="fsAssign3" class="fsAssignSel" style="width:122px;" disabled><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></div>
 </div>
 <div id="swAssignRow" style="text-align:center; margin-top:8px; display:none;"><button class="sub" id="btnSwAssignMode" data-i18n="SW割り当て">SW割り当て</button></div>
 <div id="swAssignHint" class="note" style="text-align:center; display:none; margin-top:4px;"></div>
-<p class="note" style="text-align:center;" data-i18n-html="swNote">本体のフットスイッチと同じ働きをするボタン（割り当ては「リグ設定」の Foot Switch で変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。</p>
+<p class="note" style="text-align:center;" data-i18n-html="swNote">本体のフットスイッチと同じ働きをするボタン（機能は各カード下のプルダウンで変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。</p>
 <div id="editor"></div>
 <div class="panel" style="margin-top:12px;">
   <div class="ptitle" data-i18n="元に戻す SysEx（現在値に復帰）">元に戻す SysEx（現在値に復帰）</div>
@@ -3131,14 +3127,14 @@ function trMsg(s) {
   return out.replace(/（/g, " (").replace(/）/g, ")").replace(/ {2,}/g, " ");
 }
 const HTML_I18N = {
-  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.5", "Beta / for Chocolate Plus / v0.3.5"],
+  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.3.8", "Beta / for Chocolate Plus / v0.3.8"],
   unofficial: ["⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）<br><span style=\"font-size:12px;\">This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. Please do not contact ZOOM about this tool.</span>", "⚠ This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. <b>Please do not contact ZOOM about this tool.</b> (See the disclaimer at the bottom of this page.)"],
   autosave: ["⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。<br><span style=\"font-size:12px;\">Turn OFF Auto Save on the NEURIG before use. If it stays ON, your current rig will be overwritten as you audition and send changes.</span>", "⚠ <b>Turn OFF Auto Save on the NEURIG before use.</b> If it stays ON, your current rig will be overwritten as you audition and send changes."],
   betaBanner: ["<b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style=\"font-size:12px;\">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span>", "<b>Beta version.</b> You can edit and generate SysEx with the left panel. The right panel is display-only, planned for a future update. Not supported: looper control / saving to the device from this tool (save on the device itself) / Bluetooth (USB + Chrome/Edge only; Safari is not supported). Some features are still being verified on real hardware and may be unstable. Back up your important rigs in advance."],
   aboutBox: ["<b>このツールでできること</b><br>\n・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>\n・編集内容を <b>SysEx として書き出せます</b>。Chocolate Plus などの外部フットスイッチに貼り付ければ、純正アプリではできない「1踏みでまとめて切替」ができます<br>\n・差分だけを生成するので SysEx が短く収まります。バイト数メーターで容量（約127バイト目安）を確認しながら作れます<br>\n・編集前の状態に戻す「元に戻す SysEx」も生成できます<br>\n・リグ設定（音量・テンポ・EXT Pedal / Switch・フットスイッチ機能）の変更もできます<br>\n・全部が1画面にあります。本体では奥のメニューにある Rig Mode の切替も、ページを潜らずその場でできます", "<b>What this tool can do</b><br>・Load a rig from the device and edit its parameters on your PC screen (changes are sent to the device live)<br>・Export your edits as <b>SysEx</b>. Paste them into an external footswitch such as the Chocolate Plus to switch several things with a single press — something the official app cannot do<br>・Generates differences only, keeping the SysEx short. A byte meter helps you stay within capacity (~127 bytes per bank)<br>・Generate \"Undo SysEx\" to return to the pre-edit state<br>・Change rig settings (volume, tempo, EXT Pedal / Switch, footswitch functions)<br>・Everything is on one screen — even Rig Mode, buried deep in the device's menus, is right there"],
   connectNote: ["PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [NEURIGと接続] を押してください。Chrome / Edge 専用です。iPhone / iPad（iOS）では Chrome でも動作しません。<br><span style=\"font-size:12px;\">Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click Connect. Chrome / Edge only. Does not work on iPhone / iPad (iOS), even in Chrome.</span>", "Connect the NEURIG to your PC via USB, turn off Bluetooth (app connection) on the NEURIG, then click [Connect to NEURIG]. Chrome / Edge only. Does not work on iPhone / iPad (iOS), even in Chrome."],
   pcNote: ["注意: 本体の設定（Program Change Mode）と一致させること。合っていないと切り替わりません。切替には「Program Change Receive = On」が必要です（RX Ch は Omni 前提）", "Note: this must match the device's Program Change Mode setting, or switching will not work. Program Change Receive must be On (RX Ch assumed Omni)."],
-  swNote: ["本体のフットスイッチと同じ働きをするボタン（割り当ては「リグ設定」の Foot Switch で変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。", "Buttons that work like the device's footswitches (change assignments in Rig settings → Foot Switch). In Program mode, a Program/Stomp switch selects a program (press the selected program again for On/Off Control); in Stomp mode it toggles the assigned block ON/OFF. Tap Tempo calculates BPM from your tap intervals, and All Bypass toggles between \"all blocks OFF\" and the state at load time. The Looper cannot be controlled — no SysEx command for it has been found."],
+  swNote: ["本体のフットスイッチと同じ働きをするボタン（機能は各カード下のプルダウンで変更）。Program/Stomp のスイッチは、プログラムモードではプログラム選択（選択中のプログラムをもう一度押すと On/Off Control）、ストンプモードでは割り当てたブロックの ON/OFF。Tap Tempo はタップ間隔から BPM を計算して送信、All Bypass は「全ブロック OFF ⇄ 読み込み時の状態」で再現しています。Looper は SysEx で操作する命令が見つかっていないため効きません。", "Buttons that work like the device's footswitches (use the dropdown under each card to change its function). In Program mode, a Program/Stomp switch selects a program (press the selected program again for On/Off Control); in Stomp mode it toggles the assigned block ON/OFF. Tap Tempo calculates BPM from your tap intervals, and All Bypass toggles between \"all blocks OFF\" and the state at load time. The Looper cannot be controlled — no SysEx command for it has been found."],
   undoNote: ["試聴や A/B の送信後に、読み込んだ現在値へ戻すための SysEx です。", "SysEx that returns the device to the loaded current values after auditioning or A/B sends."],
   copyBoxLabel: ["自動コピーに失敗した場合は、ここから手動でコピーしてください:", "If auto-copy failed, copy manually from here:"],
   reportNote: ["症状を書いて送信してください。バージョン情報・ブラウザ情報・ログ（直近分）が自動で添付されます。連絡先は任意です（追加でお聞きしたい場合のみ使います）。", "Describe the problem and send. Version info, browser info and the recent log are attached automatically. Contact is optional (only used if we need to ask for details)."],
@@ -3180,7 +3176,7 @@ $("btnReport").addEventListener("click", () => {
   if (!body) { $("reportDone").textContent = "症状を書いてから送信してください"; return; }
   $("rfSymptom").value = body;
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG v0.3.5 (build 2611300952)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG v0.3.8 (build 2611301044)\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
   $("reportForm").submit();
   $("reportDone").textContent = "送信しました。ありがとうございます。";
   $("reportBody").value = "";
@@ -3800,6 +3796,12 @@ $("btnFetch").addEventListener("click", async () => {
       refreshSwUI();
       logMsg(`ストンプSW割当（ダンプ g31〜g34）: ${swv.map((v, i) => `SW${i + 1}=${v ? "Block " + (Math.round(Math.log2(v)) + 1) : "Empty"}`).join(", ")}`, "sys");
     }
+    if (res7.length > 83) {
+      const fsv = [];
+      for (let sw = 0; sw < 4; sw++) { const v = res7[63 + sw * 5] + res7[64 + sw * 5] * 128; fsv.push(v); if (v >= 0 && v <= 3) fsAssign[sw] = v; }
+      refreshFsUI();
+      logMsg(`Foot Switch 機能（ダンプ g11〜g14）: ${fsv.map((v, i) => `SW${i + 1}=${FS_OPTIONS[v] || v}`).join(", ")}`, "sys");
+    }
     { const g15 = res7[83] + res7[84] * 128, g30 = res7[158] + res7[159] * 128;
       if (g15 >= 0 && g15 <= 3) { liveProg = g15; const lp = $("liveProgSel"); if (lp) lp.value = String(g15); for (let b = 0; b < 14; b++) oocTargets[g15][b] = (g30 >> b) & 1 ? 1 : 0; oocState = [0, 0, 0, 0]; refreshOocButtons(); logMsg(`現在のプログラム: P${g15 + 1}、On/Off Control 対象: ${[0,1,2,3,4,5,6,7,8,9,10,11,12,13].filter(b => (g30 >> b) & 1).map(b => "Block " + (b + 1)).join(", ") || "なし"}`, "sys"); } }
     { const meta = parse7fMeta(res7); if (meta) { const slotsC = meta.slots.map((_, b) => { const src = b + idShift7; return src >= 0 && src < 14 ? meta.slots[src] : 0; }); slotsC.forEach((sl, b) => { if (sl >= 0 && sl <= 2) blocks[b].cvSlot = sl; }); const used = slotsC.map((sl, b) => sl > 0 ? `Block ${b + 1}=スロット${sl + 1}` : null).filter(Boolean); if (used.length) logMsg(`プログラムが選択中のスロット: ${used.join(", ")}`, "sys"); } }
@@ -3913,9 +3915,8 @@ function refreshFsUI() {
     const sel = $("fsAssign" + sw); if (sel) sel.value = String(fsAssign[sw]);
     const lb = $("fswFn" + sw); if (!lb) continue;
     const btn = $("fsw" + sw);
-    if (btn) { btn.classList.remove("psel", "pooc"); btn.style.borderColor = ""; btn.style.opacity = ""; btn.style.boxShadow = ""; }
-    if (fsAssign[sw] !== 0) lb.textContent = fsAssign[sw] === 3 ? "Looper(❌)" : FS_OPTIONS[fsAssign[sw]];
-    if (btn && fsAssign[sw] === 3) btn.style.opacity = "0.45";
+    if (btn) { btn.classList.remove("psel", "pooc"); btn.style.borderColor = ""; btn.style.opacity = ""; btn.style.boxShadow = ""; btn.style.pointerEvents = ""; }
+    if (fsAssign[sw] !== 0) { lb.textContent = fsAssign[sw] === 3 ? "Looper(❌)" : FS_OPTIONS[fsAssign[sw]]; if (btn && fsAssign[sw] === 3) { btn.style.opacity = "0.45"; btn.style.pointerEvents = "none"; } }
     else if (stomp) {
       const blk = swAssign[sw];
       if (blk >= 0) { lb.textContent = dispName(blocks[blk]); if (btn) btn.style.borderColor = blocks[blk].fetchedOn === false ? dimColor(catColor(blocks[blk])) : catColor(blocks[blk]); }
