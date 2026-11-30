@@ -1,5 +1,9 @@
 # 更新履歴 / Changelog
 
+## v0.3.5（2026-11-30）
+- アクセスカウンタ（GoatCounter、クッキーなし）を追加。GitHub の Traffic はリポジトリへの訪問しか数えず、ツール本体の利用は分からなかったため
+- Added a privacy-friendly access counter (GoatCounter, no cookies), since GitHub Traffic only counts repository visits
+
 ## v0.3.4（2026-11-30）
 - 接続案内に「iPhone / iPad（iOS）では Chrome でも動作しません」を明記
 - The connect note now states that it does not work on iPhone / iPad (iOS), even in Chrome
