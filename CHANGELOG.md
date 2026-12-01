@@ -1,5 +1,30 @@
 # 更新履歴 / Changelog
 
+## v0.4.0（2026-12-02）
+- ベータ版の編集モデルを整理: 1ブロックの音色比較と SysEx 書き出しに絞り、ブロックを切り替えると編集は破棄され、本体の音も読み込み時の状態に戻ります（本体を汚しません）
+- ORIGINAL は常に ON で鳴るようにし、比較試聴で音が出ないことがないように。ORIGINAL の ON/OFF 表示は廃止
+- edit のクリアボタンを両面に追加（その面だけを初期状態に戻します）
+- 「元に戻す SysEx」は、変化側の SysEx と対になる内容だけを出すようにしました（変化がなければ空）
+- ブロック ON/OFF の SysEx は、読み込んだ保存状態を基準に生成します
+- 接続時に本体のモード（Bank）を確認します。確認のため一度リグを切り替えるので、接続前に確認ダイアログを出します。切替に失敗したときも案内を表示します
+- 開発中の右 edit エリアは完全に操作不可にし、その SysEx も表示しません
+- Beta editing model clarified: single-block tone comparison and SysEx export; switching blocks discards the edit and restores the device to the loaded state
+- ORIGINAL now always plays with the block ON for reliable comparison listening; its ON/OFF readout was removed
+- Per-face clear buttons, undo SysEx that mirrors the change SysEx, and ON/OFF SysEx generated against the loaded state
+- Bank mode is verified on connect (with a confirmation dialog first, since the check switches the rig once); a failed rig switch also shows the guidance
+
+## v0.3.8（2026-11-30）
+- SW まわりを開発版に統一: リグ読み込み時に Foot Switch 機能も反映、Looper の SW カードは押せないように
+- SW area aligned with the development build: Foot Switch functions now load from the device, and a Looper switch card cannot be pressed
+
+## v0.3.7（2026-11-30）
+- Foot Switch の機能プルダウンを SW カードの直下に移設（リグ設定からは削除）。位置で対応が分かるため SW 番号のラベルも廃止
+- Foot Switch function dropdowns moved under each SW card (removed from Rig settings); the SW number labels are gone since position shows the pairing
+
+## v0.3.6（2026-11-30）
+- リグ設定の並びを開発版に合わせ、Rig Mode を先頭に移動
+- Rig Mode moved to the top of Rig settings, matching the development build
+
 ## v0.3.5（2026-11-30）
 - アクセスカウンタ（GoatCounter、クッキーなし）を追加。GitHub の Traffic はリポジトリへの訪問しか数えず、ツール本体の利用は分からなかったため
 - Added a privacy-friendly access counter (GoatCounter, no cookies), since GitHub Traffic only counts repository visits
