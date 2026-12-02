@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG Beta ver. v0.4.0 （形式: yymmddhhmm、編集のたびに更新） -->
+<!-- SysEx Builder for NEURIG Beta ver. v0.4.1 （形式: yymmddhhmm、編集のたびに更新） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -143,8 +143,8 @@
 .area h2 { margin-top: 2px; }
 #rigArea { padding: 4px 12px 6px; }
 #rigArea h2 { margin: 0 0 2px; font-size: 13px; padding-bottom: 2px; }
-#rigArea { padding: 6px 10px 8px; }
-#rigArea h2 { font-size: 17px; margin: 0 0 2px; }
+#rigArea { padding: 3px 10px 4px; margin: 6px 0; }
+#rigArea h2 { font-size: 17px; margin: 0; }
 #rigArea .edrow { margin: 0; gap: 3px 8px; }
 #rigArea select, #rigArea input[type=number] { padding: 3px; }
 #rigArea input[type=range] { height: 18px; }
@@ -185,7 +185,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">Beta / Chocolate Plus 用 / ver. v0.4.0</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">Beta / Chocolate Plus 用 / ver. v0.4.1</span></div>
   <select id="langSel" style="float:right; margin-top:4px;"><option value="ja">日本語</option><option value="en">English</option></select>
 </header>
 <div data-i18n-html="unofficial" style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）</div>
@@ -225,7 +225,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
     <span id="fetchDone" style="display:none;"><span data-i18n="取得完了">取得完了</span> <span class="tipwrap"><span class="tipmark">?</span><span class="tip" id="fetchDoneTip"></span></span></span>
     <label><span data-i18n="リグ選択: ">リグ選択: </span><select id="rigNum" style="min-width:230px;"></select></label>
     <button id="btnRigSwitch" class="sub" disabled style="display:none;">リグ切替</button>
-    <span class="devbtn-wrap" inert><span class="proonly-tag">開発中</span><button id="btnRigNamesTop" class="sub devbtn" disabled data-i18n="リグ名を再取得">リグ名を再取得</button></span>
+    <span class="devbtn-wrap" inert><span class="proonly-tag" data-i18n="開発中">開発中</span><button id="btnRigNamesTop" class="sub devbtn" disabled data-i18n="リグ名を再取得">リグ名を再取得</button></span>
     <span class="tipwrap"><span class="tipmark">?</span><span class="tip" data-i18n-html="pcNote">このツールは Bank モード専用です。本体の設定（Program Change Mode）が Bank でないと切り替わりません。切替には「Program Change Receive = On」が必要です（RX Ch は Omni 前提）<br>リグを切り替えたら [リグ読み込み] で内容を取得してください</span></span>
     <button id="btnFetch" class="sub" disabled style="display:none;">現在の内容を取得（エフェクト＋パラメーター値）</button>
     <span id="fetchInfo" class="note"></span>
@@ -238,7 +238,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
   <span class="plabel">Rig Mode</span>
   <label><select id="rigModeSel" disabled><option value="prog" data-i18n="プログラムモード">プログラムモード</option><option value="stomp" data-i18n="ストンプモード">ストンプモード</option></select></label>
 </div>
-<div class="proonly" style="margin: 10px 0 0;" inert><span class="proonly-tag">開発中</span>
+<div class="proonly" style="margin: 2px 0 0;" inert><span class="proonly-tag" data-i18n="開発中">開発中</span>
 <div class="edrow">
 <span class="plabel">Rig Volume</span>
   <label class="rigFirstCtl"><input type="range" id="rigVol" min="0" max="120" value="100" disabled> <span id="rigVolVal">100</span></label>
@@ -260,6 +260,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 </div>
 <div class="area" id="blswArea">
 <div id="chainWrap"><svg id="chainSvg"></svg><div id="chain"></div></div>
+<div id="cpuLine" class="note" style="margin-top:4px; display:none;"></div>
 <div class="swbar" id="swBar">
   <div class="swwrap"><button class="fsw" id="fsw0" disabled><span class="swfn libProgName" id="fswFn0" data-prog="0">Program/Stomp</span></button><select id="fsAssign0" class="fsAssignSel" disabled style="width:122px; font-size:11px; margin-top:2px;"><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></div>
   <div class="swwrap"><button class="fsw" id="fsw1" disabled><span class="swfn libProgName" id="fswFn1" data-prog="1">Program/Stomp</span></button><select id="fsAssign1" class="fsAssignSel" disabled style="width:122px; font-size:11px; margin-top:2px;"><option value="0">Program/Stomp</option><option value="1">Tap Tempo</option><option value="2">All Bypass</option><option value="3">Looper</option></select></div>
@@ -271,7 +272,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 </div>
 <div class="devonly" style="margin:10px 0;"><span class="devonly-tag">開発版のみ</span><button class="sub" id="btnRigCompare">保存状態と比較視聴</button></div>
 <div id="editor"></div>
-<div class="proonly" style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap;" inert><span class="proonly-tag">開発中</span>
+<div class="proonly" style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap;" inert><span class="proonly-tag" data-i18n="開発中">開発中</span>
   <div class="panel" style="flex:1; min-width:320px;">
     <div class="ptitle">Total SysEx（全ブロック・各ブロックで最後に選んだ面） <span class="tipwrap"><span class="tipmark">?</span><span class="tip" data-i18n-html="totalNote">全ブロックの SysEx をまとめたものです。各ブロックは、最後に選んだ面の内容で合成します。</span></span></div>
     <div id="meterT"></div>
@@ -292,12 +293,12 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 </div>
 
 
-<div class="proonly" inert><span class="proonly-tag">開発中</span>
-<h2>本体へ保存 <span class="tipwrap"><span class="tipmark">?</span><span class="tip">今聞こえている音（本体の現在の内容）を、指定した番号へそのまま保存します。保存コマンドが保存先を指定するので、内容の読み直しや書き込みは行いません。保存すると本体は保存先のリグへ切り替わります。保存後にリグ名一覧を取得し直します。名前欄で保存時のリグ名を指定できます（空欄の場合は現在のリグ名で保存します）。</span></span></h2>
+<div class="proonly" inert><span class="proonly-tag" data-i18n="開発中">開発中</span>
+<h2><span data-i18n="本体へ保存">本体へ保存</span> <span class="tipwrap"><span class="tipmark">?</span><span class="tip" data-i18n-html="saveNote">今聞こえている音（本体の現在の内容）を、指定した番号へそのまま保存します。保存コマンドが保存先を指定するので、内容の読み直しや書き込みは行いません。保存すると本体は保存先のリグへ切り替わります。保存後にリグ名一覧を取得し直します。名前欄で保存時のリグ名を指定できます（空欄の場合は現在のリグ名で保存します）。</span></span></h2>
 <div class="edrow">
-  <label>保存先リグ: <select id="saveRigNum" style="min-width:230px;"></select></label>
-  <label>名前: <input type="text" id="saveRigName" maxlength="28" style="width:200px;"></label>
-  <button id="btnSaveToDevice" class="warn" disabled>保存</button>
+  <label><span data-i18n="保存先リグ: ">保存先リグ: </span><select id="saveRigNum" style="min-width:230px;"></select></label>
+  <label><span data-i18n="名前: ">名前: </span><input type="text" id="saveRigName" maxlength="28" style="width:200px;"></label>
+  <button id="btnSaveToDevice" class="warn" disabled data-i18n="保存">保存</button>
 </div>
 </div>
 
@@ -307,7 +308,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
   <button id="btnLoadSelLib" disabled>リグ読み込み</button>
   <span class="plabel">リグ選択</span>
   <label><select id="rigNumLib" style="min-width:230px;"></select></label>
-  <span class="devbtn-wrap"><span class="proonly-tag">開発中</span><button class="sub devbtn" id="btnRigNamesTopLib" disabled>リグ名を再取得</button></span>
+  <span class="devbtn-wrap"><span class="proonly-tag" data-i18n="開発中">開発中</span><button class="sub devbtn" id="btnRigNamesTopLib" disabled>リグ名を再取得</button></span>
   <span class="tipwrap"><span class="tipmark">?</span><span class="tip">冒頭のリグ選択・リグ読み込み・リグ名を再取得と同じものです（表示も連動します）</span></span>
 </div>
 <div class="edrow">
@@ -406,6 +407,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 13700,
 "measured": true
 },
 {
@@ -419,6 +421,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 11900,
 "measured": true
 },
 {
@@ -432,6 +435,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 15400,
 "measured": true
 },
 {
@@ -445,6 +449,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 15200,
 "measured": true
 },
 {
@@ -458,6 +463,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 44900,
 "measured": true
 },
 {
@@ -471,6 +477,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 33000,
 "measured": true
 },
 {
@@ -484,6 +491,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 28400,
 "measured": true
 },
 {
@@ -497,6 +505,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 27400,
 "measured": true
 },
 {
@@ -510,6 +519,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 16600,
 "measured": true
 },
 {
@@ -523,6 +533,7 @@ const EFFECTS = [
 8,
 0
 ],
+"cpu": 18300,
 "measured": true
 },
 {
@@ -536,6 +547,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 17900,
 "measured": true
 },
 {
@@ -549,6 +561,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 18000,
 "measured": true
 },
 {
@@ -562,6 +575,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 21900,
 "measured": true
 },
 {
@@ -575,6 +589,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 16200,
 "measured": true
 },
 {
@@ -588,6 +603,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 19800,
 "measured": true
 },
 {
@@ -601,6 +617,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 23400,
 "measured": true
 },
 {
@@ -614,6 +631,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 20100,
 "measured": true
 },
 {
@@ -627,6 +645,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 22700,
 "measured": true
 },
 {
@@ -640,6 +659,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 20700,
 "measured": true
 },
 {
@@ -653,6 +673,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 22200,
 "measured": true
 },
 {
@@ -666,6 +687,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 20100,
 "measured": true
 },
 {
@@ -679,6 +701,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 10300,
 "measured": true
 },
 {
@@ -692,6 +715,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 18900,
 "measured": true
 },
 {
@@ -705,6 +729,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 9500,
 "measured": true
 },
 {
@@ -718,6 +743,7 @@ const EFFECTS = [
 16,
 0
 ],
+"cpu": 9500,
 "measured": true
 },
 {
@@ -731,6 +757,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 49600,
 "measured": true
 },
 {
@@ -744,6 +771,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 61000,
 "measured": true
 },
 {
@@ -757,6 +785,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 60600,
 "measured": true
 },
 {
@@ -770,6 +799,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 64800,
 "measured": true
 },
 {
@@ -783,6 +813,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 70300,
 "measured": true
 },
 {
@@ -796,6 +827,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 65000,
 "measured": true
 },
 {
@@ -809,6 +841,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 60500,
 "measured": true
 },
 {
@@ -822,6 +855,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 75400,
 "measured": true
 },
 {
@@ -835,6 +869,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 38400,
 "measured": true
 },
 {
@@ -848,6 +883,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 45500,
 "measured": true
 },
 {
@@ -861,6 +897,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 41000,
 "measured": true
 },
 {
@@ -874,6 +911,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 51400,
 "measured": true
 },
 {
@@ -887,6 +925,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 52100,
 "measured": true
 },
 {
@@ -900,6 +939,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 63400,
 "measured": true
 },
 {
@@ -913,6 +953,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 57900,
 "measured": true
 },
 {
@@ -926,6 +967,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 50900,
 "measured": true
 },
 {
@@ -939,6 +981,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 48400,
 "measured": true
 },
 {
@@ -952,6 +995,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 55500,
 "measured": true
 },
 {
@@ -965,6 +1009,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 45200,
 "measured": true
 },
 {
@@ -978,6 +1023,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 84300,
 "measured": true
 },
 {
@@ -991,6 +1037,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 52000,
 "measured": true
 },
 {
@@ -1004,6 +1051,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 50900,
 "measured": true
 },
 {
@@ -1017,6 +1065,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 48900,
 "measured": true
 },
 {
@@ -1030,6 +1079,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 40100,
 "measured": true
 },
 {
@@ -1043,6 +1093,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 11700,
 "measured": true
 },
 {
@@ -1056,6 +1107,7 @@ const EFFECTS = [
 24,
 0
 ],
+"cpu": 44100,
 "measured": true
 },
 {
@@ -1069,6 +1121,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1082,6 +1135,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1095,6 +1149,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1108,6 +1163,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1121,6 +1177,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1134,6 +1191,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1147,6 +1205,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1160,6 +1219,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1173,6 +1233,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 218800,
 "measured": true
 },
 {
@@ -1186,6 +1247,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1199,6 +1261,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 130800,
 "measured": true
 },
 {
@@ -1212,6 +1275,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 127300,
 "measured": true
 },
 {
@@ -1225,6 +1289,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 88400,
 "measured": true
 },
 {
@@ -1238,6 +1303,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 118700,
 "measured": true
 },
 {
@@ -1251,6 +1317,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 82600,
 "measured": true
 },
 {
@@ -1264,6 +1331,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 105700,
 "measured": true
 },
 {
@@ -1277,6 +1345,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 101900,
 "measured": true
 },
 {
@@ -1290,6 +1359,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 75900,
 "measured": true
 },
 {
@@ -1303,6 +1373,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 120700,
 "measured": true
 },
 {
@@ -1316,6 +1387,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 104600,
 "measured": true
 },
 {
@@ -1329,6 +1401,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 109600,
 "measured": true
 },
 {
@@ -1342,6 +1415,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 92800,
 "measured": true
 },
 {
@@ -1355,6 +1429,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 115800,
 "measured": true
 },
 {
@@ -1368,6 +1443,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 103800,
 "measured": true
 },
 {
@@ -1381,6 +1457,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 99800,
 "measured": true
 },
 {
@@ -1394,6 +1471,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 138200,
 "measured": true
 },
 {
@@ -1407,6 +1485,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 231300,
 "measured": true
 },
 {
@@ -1420,6 +1499,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 183900,
 "measured": true
 },
 {
@@ -1433,6 +1513,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 208500,
 "measured": true
 },
 {
@@ -1446,6 +1527,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 195700,
 "measured": true
 },
 {
@@ -1459,6 +1541,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 209500,
 "measured": true
 },
 {
@@ -1472,6 +1555,7 @@ const EFFECTS = [
 32,
 0
 ],
+"cpu": 203100,
 "measured": true
 },
 {
@@ -1485,6 +1569,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1498,6 +1583,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1511,6 +1597,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1524,6 +1611,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1537,6 +1625,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1550,6 +1639,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1563,6 +1653,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1576,6 +1667,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1589,6 +1681,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 188200,
 "measured": true
 },
 {
@@ -1602,6 +1695,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 188200,
 "measured": true
 },
 {
@@ -1615,6 +1709,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1628,6 +1723,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1641,6 +1737,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1654,6 +1751,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 198400,
 "measured": true
 },
 {
@@ -1667,6 +1765,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1680,6 +1779,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1693,6 +1793,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1706,6 +1807,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1719,6 +1821,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1732,6 +1835,7 @@ const EFFECTS = [
 32,
 1
 ],
+"cpu": 208600,
 "measured": true
 },
 {
@@ -1745,6 +1849,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1758,6 +1863,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1771,6 +1877,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1784,6 +1891,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1797,6 +1905,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1810,6 +1919,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1823,6 +1933,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1836,6 +1947,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1849,6 +1961,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1862,6 +1975,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1875,6 +1989,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1888,6 +2003,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1901,6 +2017,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1914,6 +2031,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1927,6 +2045,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1940,6 +2059,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1953,6 +2073,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1966,6 +2087,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1979,6 +2101,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -1992,6 +2115,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -2005,6 +2129,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -2018,6 +2143,7 @@ const EFFECTS = [
 40,
 0
 ],
+"cpu": 49230,
 "measured": true
 },
 {
@@ -2031,6 +2157,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 20900,
 "measured": true
 },
 {
@@ -2044,6 +2171,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 24300,
 "measured": true
 },
 {
@@ -2057,6 +2185,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 24200,
 "measured": true
 },
 {
@@ -2070,6 +2199,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 49800,
 "measured": true
 },
 {
@@ -2083,6 +2213,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 25900,
 "measured": true
 },
 {
@@ -2096,6 +2227,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 22100,
 "measured": true
 },
 {
@@ -2109,6 +2241,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 18900,
 "measured": true
 },
 {
@@ -2122,6 +2255,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 19500,
 "measured": true
 },
 {
@@ -2135,6 +2269,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 15900,
 "measured": true
 },
 {
@@ -2148,6 +2283,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 17900,
 "measured": true
 },
 {
@@ -2161,6 +2297,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 22600,
 "measured": true
 },
 {
@@ -2174,6 +2311,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 21400,
 "measured": true
 },
 {
@@ -2187,6 +2325,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 22500,
 "measured": true
 },
 {
@@ -2200,6 +2339,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 24800,
 "measured": true
 },
 {
@@ -2213,6 +2353,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 16300,
 "measured": true
 },
 {
@@ -2226,6 +2367,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 22700,
 "measured": true
 },
 {
@@ -2239,6 +2381,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 22100,
 "measured": true
 },
 {
@@ -2252,6 +2395,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 22300,
 "measured": true
 },
 {
@@ -2265,6 +2409,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 14800,
 "measured": true
 },
 {
@@ -2278,6 +2423,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 19700,
 "measured": true
 },
 {
@@ -2291,6 +2437,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 19900,
 "measured": true
 },
 {
@@ -2304,6 +2451,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 19600,
 "measured": true
 },
 {
@@ -2317,6 +2465,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 170000,
 "measured": true
 },
 {
@@ -2330,6 +2479,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 27600,
 "measured": true
 },
 {
@@ -2343,6 +2493,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 16000,
 "measured": true
 },
 {
@@ -2356,6 +2507,7 @@ const EFFECTS = [
 48,
 0
 ],
+"cpu": 14200,
 "measured": true
 },
 {
@@ -2369,6 +2521,7 @@ const EFFECTS = [
 56,
 0
 ],
+"cpu": 16000,
 "measured": true
 },
 {
@@ -2382,6 +2535,7 @@ const EFFECTS = [
 56,
 0
 ],
+"cpu": 14500,
 "measured": true
 },
 {
@@ -2395,6 +2549,7 @@ const EFFECTS = [
 56,
 0
 ],
+"cpu": 56700,
 "measured": true
 },
 {
@@ -2408,6 +2563,7 @@ const EFFECTS = [
 56,
 0
 ],
+"cpu": 19900,
 "measured": true
 },
 {
@@ -2421,6 +2577,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 16100,
 "measured": true
 },
 {
@@ -2434,6 +2591,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 16100,
 "measured": true
 },
 {
@@ -2447,6 +2605,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 18100,
 "measured": true
 },
 {
@@ -2460,6 +2619,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 55800,
 "measured": true
 },
 {
@@ -2473,6 +2633,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 38400,
 "measured": true
 },
 {
@@ -2486,6 +2647,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 37200,
 "measured": true
 },
 {
@@ -2499,6 +2661,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 39000,
 "measured": true
 },
 {
@@ -2512,6 +2675,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 17400,
 "measured": true
 },
 {
@@ -2525,6 +2689,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 14200,
 "measured": true
 },
 {
@@ -2538,6 +2703,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 21400,
 "measured": true
 },
 {
@@ -2551,6 +2717,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 23300,
 "measured": true
 },
 {
@@ -2564,6 +2731,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 27600,
 "measured": true
 },
 {
@@ -2577,6 +2745,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 31500,
 "measured": true
 },
 {
@@ -2590,6 +2759,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 37000,
 "measured": true
 },
 {
@@ -2603,6 +2773,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 43300,
 "measured": true
 },
 {
@@ -2616,6 +2787,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 73900,
 "measured": true
 },
 {
@@ -2629,6 +2801,7 @@ const EFFECTS = [
 64,
 0
 ],
+"cpu": 17000,
 "measured": true
 },
 {
@@ -2642,6 +2815,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 44700,
 "measured": true
 },
 {
@@ -2655,6 +2829,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 44500,
 "measured": true
 },
 {
@@ -2668,6 +2843,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 40300,
 "measured": true
 },
 {
@@ -2681,6 +2857,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 94700,
 "measured": true
 },
 {
@@ -2694,6 +2871,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 117600,
 "measured": true
 },
 {
@@ -2707,6 +2885,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 44900,
 "measured": true
 },
 {
@@ -2720,6 +2899,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 44900,
 "measured": true
 },
 {
@@ -2733,6 +2913,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 124300,
 "measured": true
 },
 {
@@ -2746,6 +2927,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 157600,
 "measured": true
 },
 {
@@ -2759,6 +2941,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 142100,
 "measured": true
 },
 {
@@ -2772,6 +2955,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 122800,
 "measured": true
 },
 {
@@ -2785,6 +2969,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 12900,
 "measured": true
 },
 {
@@ -2798,6 +2983,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 33500,
 "measured": true
 },
 {
@@ -2811,6 +2997,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 91500,
 "measured": true
 },
 {
@@ -2824,6 +3011,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 118400,
 "measured": true
 },
 {
@@ -2837,6 +3025,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 131500,
 "measured": true
 },
 {
@@ -2850,6 +3039,7 @@ const EFFECTS = [
 72,
 0
 ],
+"cpu": 131490,
 "measured": true
 },
 {
@@ -2863,6 +3053,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 8100,
 "measured": true
 },
 {
@@ -2876,6 +3067,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 20000,
 "measured": true
 },
 {
@@ -2889,6 +3081,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 19800,
 "measured": true
 },
 {
@@ -2902,6 +3095,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 16900,
 "measured": true
 },
 {
@@ -2915,6 +3109,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 26200,
 "measured": true
 },
 {
@@ -2928,6 +3123,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 19600,
 "measured": true
 },
 {
@@ -2941,6 +3137,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 19800,
 "measured": true
 },
 {
@@ -2954,6 +3151,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 60700,
 "measured": true
 },
 {
@@ -2967,6 +3165,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 16100,
 "measured": true
 },
 {
@@ -2980,6 +3179,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 24700,
 "measured": true
 },
 {
@@ -2993,6 +3193,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 46700,
 "measured": true
 },
 {
@@ -3006,6 +3207,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 17900,
 "measured": true
 },
 {
@@ -3019,6 +3221,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 16400,
 "measured": true
 },
 {
@@ -3032,6 +3235,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 43600,
 "measured": true
 },
 {
@@ -3045,6 +3249,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 45000,
 "measured": true
 },
 {
@@ -3058,6 +3263,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 14100,
 "measured": true
 },
 {
@@ -3071,6 +3277,7 @@ const EFFECTS = [
 88,
 0
 ],
+"cpu": 10900,
 "measured": true
 },
 {
@@ -3084,6 +3291,7 @@ const EFFECTS = [
 96,
 1
 ],
+"cpu": 33510,
 "measured": true
 },
 {
@@ -3097,6 +3305,7 @@ const EFFECTS = [
 96,
 1
 ],
+"cpu": 24620,
 "measured": true
 },
 {
@@ -3110,6 +3319,7 @@ const EFFECTS = [
 96,
 1
 ],
+"cpu": 24380,
 "measured": true
 },
 {
@@ -3123,6 +3333,7 @@ const EFFECTS = [
 96,
 1
 ],
+"cpu": 1000,
 "measured": true
 },
 {
@@ -3136,6 +3347,7 @@ const EFFECTS = [
 96,
 1
 ],
+"cpu": 1000,
 "measured": true
 },
 {
@@ -3149,6 +3361,7 @@ const EFFECTS = [
 96,
 1
 ],
+"cpu": 1000,
 "measured": true
 },
 {
@@ -3162,6 +3375,7 @@ const EFFECTS = [
 96,
 1
 ],
+"cpu": 5000,
 "measured": true
 }
 ];
@@ -3183,7 +3397,7 @@ const L10N = {
   "エフェクト": "Effect", "パラメーター": "Parameters", "ブロック ON/OFF": "Block ON/OFF", "スロット指定": "Slot",
   "今の音を読み込む": "Load current sound", "コピー": "Copy", "送らない": "Don't send", "自動（Aの逆）": "Auto (opposite of A)",
   "スロット": "Slot", "現在値": "Current values", "モード": "Mode", "プログラムモード": "Program mode", "ストンプモード": "Stomp mode",
-  "未取得": "Not loaded", "詳細（同期）": "Details (sync)", "変更": "changed ", "同名候補": "Same-name",
+  "CPU 合計": "Total CPU", "（未測定のエフェクトを含む）": " (incl. unmeasured effect)", "未取得": "Not loaded", "詳細（同期）": "Details (sync)", "変更": "changed ", "同名候補": "Same-name",
   "（削除）": "(Delete)", "edit中": "editing", "音符で指定": "Select by note value", "音符…": "Note…", "数値に戻す": "Back to number",
   "このパラメーターを現在値に戻す": "Reset this parameter to the current value", "このパラメーターをもとに戻す": "Reset this parameter",
   "SW割り当て": "Assign SW", "SW割り当て（終了）": "Assign SW (Done)", "プログラム名": "Program names",
@@ -3263,7 +3477,7 @@ function trMsg(s) {
   return out.replace(/（/g, " (").replace(/）/g, ")").replace(/ {2,}/g, " ");
 }
 const HTML_I18N = {
-  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.4.0", "Beta / for Chocolate Plus / v0.4.0"],
+  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.4.1", "Beta / for Chocolate Plus / v0.4.1"],
   unofficial: ["⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）", "⚠ This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. <b>Please do not contact ZOOM about this tool.</b> (See the disclaimer at the bottom of this page.)"],
   autosave: ["⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。", "⚠ <b>Turn OFF Auto Save on the NEURIG before use.</b> If it stays ON, your current rig will be overwritten as you audition and send changes."],
   betaBanner: ["<b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style=\"font-size:12px;\">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span>", "<b>Beta version.</b> You can edit and generate SysEx with the left panel. The right panel is display-only, planned for a future update. Not supported: looper control / saving to the device from this tool (save on the device itself) / Bluetooth (USB + Chrome/Edge only; Safari is not supported). Some features are still being verified on real hardware and may be unstable. Back up your important rigs in advance."],
@@ -3297,6 +3511,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
 
 Object.assign(L10N, {
+  "開発中": "In development", "本体へ保存": "Save to device", "保存先リグ: ": "Save to rig: ", "名前: ": "Name: ", "保存": "Save",
+  "送信中…": "Sending...", "送信しました。ありがとうございます。": "Sent. Thank you.", "送信できませんでした。通信環境を確認して、もう一度お試しください。": "Could not send. Check your connection and try again.",
   "レポートを送る": "Send report", "試用レポート": "Trial report", "取得完了": "Loaded",
   "感想だけでも助かります（空でも送信できます）": "Just your impressions are fine (you can send it empty)",
   "貼り付け": "Paste", "クリア": "Clear", "未設定": "Not set",
@@ -3315,7 +3531,7 @@ Object.assign(MSG_EXACT, {
   "Line Selector は Splitter とは併用できません": "Line Selector cannot be used with Splitter",
   "本体では Mixer の前に Splitter か Line Selector が必要です": "On the device, a Mixer needs a Splitter or Line Selector before it"
 });
-Object.assign(HTML_I18N, { totalNote: ["全ブロックの SysEx をまとめたものです。各ブロックは、最後に選んだ面の内容で合成します。", "The SysEx of all blocks combined. Each block uses the panel you selected last."] });
+Object.assign(HTML_I18N, { saveNote: ["今聞こえている音（本体の現在の内容）を、指定した番号へそのまま保存します。保存コマンドが保存先を指定するので、内容の読み直しや書き込みは行いません。保存すると本体は保存先のリグへ切り替わります。保存後にリグ名一覧を取得し直します。名前欄で保存時のリグ名を指定できます（空欄の場合は現在のリグ名で保存します）。", "Saves the sound you are hearing now (the current contents of the device) to the specified rig number, as-is. The save command itself specifies the destination, so nothing is read back or written separately. After saving, the device switches to the saved rig and the rig name list is reloaded. You can set the rig name in the name field (if empty, the current rig name is used)."], totalNote: ["全ブロックの SysEx をまとめたものです。各ブロックは、最後に選んだ面の内容で合成します。", "The SysEx of all blocks combined. Each block uses the panel you selected last."] });
 MSG_PATTERNS.push(
   [/^PCモードを確認します（Rig (\d+) へ試しに切り替えます）$/, "Checking the PC mode (switching to Rig $1 as a test)"],
   [/^元の Rig (\d+) に戻しました$/, "Returned to Rig $1"],
@@ -3327,7 +3543,7 @@ MSG_PATTERNS.push(
   [/^(.+) はリグ内に1つまでです$/, "Only one $1 per rig"]
 );
 const logLines = [];
-const BUILD_VER = "v0.4.0";
+const BUILD_VER = "v0.4.1";
 function logMsg(text, cls = "") {
   logLines.push(text); if (logLines.length > 300) logLines.shift();
   const el = $("log");
@@ -3340,14 +3556,32 @@ function logMsg(text, cls = "") {
 }
 let reporterId = "unknown";
 try { reporterId = localStorage.getItem("sbfn_uid") || ""; if (!reporterId) { reporterId = Math.random().toString(36).slice(2, 8); localStorage.setItem("sbfn_uid", reporterId); } } catch (e) {}
+let reportPending = false, reportTimer = null;
+function reportFail() {
+  if (!reportPending) return;
+  reportPending = false; reportTimer = null;
+  $("btnReport").disabled = false;
+  $("reportDone").textContent = tt("送信できませんでした。通信環境を確認して、もう一度お試しください。");
+}
+$("reportFrame").addEventListener("load", () => {
+  if (!reportPending) return;
+  reportPending = false;
+  if (reportTimer) { clearTimeout(reportTimer); reportTimer = null; }
+  $("btnReport").disabled = false;
+  $("reportDone").textContent = tt("送信しました。ありがとうございます。");
+  $("reportBody").value = "";
+});
 $("btnReport").addEventListener("click", () => {
+  if (reportPending) return;
   const body = $("reportBody").value.trim();
   $("rfSymptom").value = body || "（本文なし）";
   $("rfContact").value = $("reportContact").value.trim();
-  $("rfLog").value = `SysEx Builder for NEURIG Beta ver. v0.4.0\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  $("rfLog").value = `SysEx Builder for NEURIG Beta ver. ${BUILD_VER}\nID: ${reporterId}\n日時: ${new Date().toLocaleString("ja-JP")}\nUA: ${navigator.userAgent}\n--- ログ ---\n${logLines.slice(-150).join("\n")}`;
+  reportPending = true;
+  $("btnReport").disabled = true;
+  $("reportDone").textContent = tt("送信中…");
   $("reportForm").submit();
-  $("reportDone").textContent = "送信しました。ありがとうございます。";
-  $("reportBody").value = "";
+  reportTimer = setTimeout(reportFail, 15000);
 });
 async function copyText(text, label) {
   let ok = false;
@@ -3602,7 +3836,7 @@ function fxOptions(selected) {
     for (const ef of items) { const k = keyOf(ef); html += `<option value="${k}" ${k === selected ? "selected" : ""}>${ef.name}</option>`; }
     html += "</optgroup>";
   }
-  html += '<option disabled>ダウンロードエフェクト（開発中）</option>';
+  html += '<option disabled>' + tt("ダウンロードエフェクト（開発中）") + '</option>';
   return html;
 }
 const bFxDiffers = st => !!st.fxB && st.fxB !== st.fx;
@@ -3615,7 +3849,7 @@ function fxOptionsB(st) {
     for (const ef of items) { const k = keyOf(ef); html += `<option value="${k}" ${k === selB ? "selected" : ""}>${ef.name}</option>`; }
     html += "</optgroup>";
   }
-  html += '<option disabled>ダウンロードエフェクト（開発中）</option>';
+  html += '<option disabled>' + tt("ダウンロードエフェクト（開発中）") + '</option>';
   return html;
 }
 // ---- generation ----
@@ -3659,10 +3893,7 @@ function restoreBlockMessages(b, st) {
   return msgs;
 }
 const FREE_TIER = true; // beta (free) build flips this: leaving a block discards its edit and restores the fetched sound
-function freeTierLeave(b) {
-  if (!FREE_TIER || !midiOut) return;
-  const st = blocks[b];
-  if (!st || !st.fetched || (!st.fx && !st.fxB)) return;
+function restoreFetchedMessages(b, st) {
   const msgs = [];
   const ef = st.baseFx && st.baseFx !== "DELETE" ? byKey.get(st.baseFx) : null;
   if (ef) msgs.push({ key: `FT-${b}-set`, label: `Block ${b + 1} セット: ${ef.name}`, bytes: setMsg(b, ef.id) });
@@ -3672,18 +3903,29 @@ function freeTierLeave(b) {
   for (const pr of (st.baseParams || [])) if (pr.base !== undefined) msgs.push({ key: `FT-${b}-p${pr.p}`, label: `Block ${b + 1} パラメーター${pr.p} = ${pr.base}`, bytes: paramMsg(b, pr.p, pr.base) });
   const baseOnF = st.fetchOn !== undefined ? st.fetchOn : st.fetchedOn;
   if (baseOnF !== undefined && !isNoOnOffFx(st.baseFx)) msgs.push({ key: `FT-${b}-onoff`, label: `Block ${b + 1} ${baseOnF ? "ON" : "OFF"}`, bytes: onOffMsg(b, baseOnF) });
-  if (msgs.length) sendBundle(msgs, `Block ${b + 1} の編集を破棄して元の音に復元`);
-  const cv = homeSlot ?? st.cvSlot ?? 0;
+  return msgs;
+}
+function resetDevToFetched(st) {
+  const homeSlot = st.fetchSlot !== undefined ? st.fetchSlot : st.cvSlot;
+  const cv = homeSlot ?? 0;
   st.cvSlot = cv;
   st.slotVals = [undefined, undefined, undefined]; if (st.baseParams) st.slotVals[cv] = st.baseParams;
   st.selSlot = cv; st.baseSlot = cv;
-  st.fx = ""; st.params = []; st.paramsFxKey = ""; st.fxB = undefined; st.paramsB = []; st.paramsBFxKey = "";
-  st.onOffA = undefined; st.onOffB = undefined; st.slotTouchedA = false; st.slotTouchedB = false;
-  st.srcSlot = { A: undefined, B: undefined };
   st.devFace = undefined; st.selFace = undefined;
   st.selSrc = isStompRig() ? "S" : cv; st.devSrc = isStompRig() ? "S" : cv;
   st.devFx = st.baseFx; st.dispFx = st.baseFx;
   st.devVals = {}; (st.baseParams || []).forEach(pr => { if (pr.base !== undefined) st.devVals[pr.p] = pr.base; });
+}
+function freeTierLeave(b) {
+  if (!FREE_TIER || !midiOut) return;
+  const st = blocks[b];
+  if (!st || !st.fetched || (!st.fx && !st.fxB)) return;
+  const msgs = restoreFetchedMessages(b, st);
+  if (msgs.length) sendBundle(msgs, `Block ${b + 1} の編集を破棄して元の音に復元`);
+  st.fx = ""; st.params = []; st.paramsFxKey = ""; st.fxB = undefined; st.paramsB = []; st.paramsBFxKey = "";
+  st.onOffA = undefined; st.onOffB = undefined; st.slotTouchedA = false; st.slotTouchedB = false;
+  st.srcSlot = { A: undefined, B: undefined };
+  resetDevToFetched(st);
 }
 function clearFace(face, b) {
   const st = blocks[b];
@@ -3706,14 +3948,10 @@ function clearFace(face, b) {
     for (const pr of (st.params || [])) { delete pr.vB; pr.incB = undefined; }
     clearB();
   }
-  if (st.devSrc === face || st.selSrc === face) {
-    st.devFace = undefined; st.selFace = undefined;
-    const cv = st.cvSlot ?? 0;
-    st.selSrc = isStompRig() ? "S" : cv; st.devSrc = isStompRig() ? "S" : cv;
-    st.devFx = st.baseFx; st.dispFx = st.baseFx;
-    st.devVals = {}; (st.baseParams || []).forEach(pr => { if (pr.base !== undefined) st.devVals[pr.p] = pr.base; });
-  }
+  const wasLive = st.devSrc === face || st.selSrc === face;
+  if (wasLive) resetDevToFetched(st);
   logMsg(`Block ${b + 1} の edit（${face === "A" ? "左" : "右"}）を初期状態に戻しました`, "sys");
+  if (wasLive && midiOut) { const rm = restoreFetchedMessages(b, st); if (rm.length) sendBundle(rm, `Block ${b + 1} の edit をクリアして元の音に復元`); }
   renderEditor(); regenerate();
 }
 function restoreMessages() {
@@ -4569,22 +4807,42 @@ document.querySelectorAll(".fsAssignSel").forEach(sel => {
   });
 });
 $("btnProgCopy").addEventListener("click", () => doProgTransfer("copy"));
-const doRigTransfer = (kind) => {
+const rigRefMsg = (idx0) => { const bank = Math.floor(idx0 / 10), idx = idx0 % 10; return [...HEAD, 0x4E, 0x00, 0x00, bank & 0x7F, (bank >> 7) & 0x7F, idx, 0x00, 0xF7]; };
+const doRigTransfer = async (kind) => {
   if (!midiOut) return;
   const from = Math.min(200, Math.max(1, Number($("rigCopyFrom").value) || 1)) - 1;
   const to = Math.min(200, Math.max(1, Number($("rigCopyTo").value) || 1)) - 1;
   if (from === to) { logMsg("リグコピー/移動の元と先が同じです", "rx"); return; }
-  midiOut.send(kind === "copy" ? rigCopyMsg(from, to) : rigMoveMsg(from, to));
-  logMsg(`リグ${kind === "copy" ? "コピー" : "移動"}: Rig ${from + 1} → Rig ${to + 1}（51 00 ${kind === "copy" ? "11" : "12"}）を送信しました。現在のリグが${kind === "copy" ? "コピー" : "移動"}先に切り替わります`, "tx");
+  const sub = kind === "copy" ? 0x11 : 0x12;
+  const opMsg = kind === "copy" ? rigCopyMsg(from, to) : rigMoveMsg(from, to);
+  const label = `リグ${kind === "copy" ? "コピー" : "移動"}: Rig ${from + 1} → Rig ${to + 1}`;
+  if (!midiIn) {
+    midiOut.send([...HEAD, 0x5F, 0xF7]);
+    setTimeout(() => { if (midiOut) midiOut.send(rigRefMsg(from)); }, 150);
+    setTimeout(() => { if (midiOut) midiOut.send(opMsg); }, 300);
+    logMsg(`${label}（64 5F → 64 4E → 51 00 ${kind === "copy" ? "11" : "12"}）を送信しました`, "tx");
+    return;
+  }
+  const r1 = await sendAndWait([...HEAD, 0x5F, 0xF7], d => d.length >= 7 && d[4] === 0x64 && d[5] === 0x60, 2000);
+  if (!r1) { logMsg(`${label}: 本体から応答がありません（64 5F）`, "err"); return; }
+  const r2 = await sendAndWait(rigRefMsg(from), d => d.length === 7 && d[4] === 0x00 && d[5] === 0x00, 2000);
+  if (!r2) { logMsg(`${label}: 本体から応答がありません（64 4E）`, "err"); return; }
+  const r3 = await sendAndWait(opMsg, d => d.length >= 10 && d[5] === 0x51 && d[6] === 0x01 && d[8] === sub, 3000);
+  if (!r3) { logMsg(`${label}: 本体から完了応答がありませんでした`, "err"); return; }
+  logMsg(`${label} が完了しました。現在のリグが${kind === "copy" ? "コピー" : "移動"}先に切り替わります`, "tx");
+  const nb = $("btnAllRigNames"); if (nb && !nb.disabled) setTimeout(() => nb.click(), 400);
 };
 $("btnRigCopy").addEventListener("click", () => doRigTransfer("copy"));
 $("btnRigMove").addEventListener("click", () => doRigTransfer("move"));
-$("btnRigDelete").addEventListener("click", () => {
+$("btnRigDelete").addEventListener("click", async () => {
   if (!midiOut) return;
   const to = Math.min(200, Math.max(1, Number($("rigCopyTo").value) || 1)) - 1;
   if (!window.confirm(`Rig ${to + 1} を削除します。よろしいですか？`)) return;
-  midiOut.send(rigDeleteMsg(to));
-  logMsg(`リグ削除: Rig ${to + 1}（51 00 13）を送信しました`, "tx");
+  if (!midiIn) { midiOut.send(rigDeleteMsg(to)); logMsg(`リグ削除: Rig ${to + 1}（51 00 13）を送信しました`, "tx"); return; }
+  const r = await sendAndWait(rigDeleteMsg(to), d => d.length >= 10 && d[5] === 0x51 && d[6] === 0x01 && d[8] === 0x13, 3000);
+  if (!r) { logMsg(`リグ削除: Rig ${to + 1} の完了応答がありませんでした`, "err"); return; }
+  logMsg(`リグ削除: Rig ${to + 1} を削除しました`, "tx");
+  const nb = $("btnAllRigNames"); if (nb && !nb.disabled) setTimeout(() => nb.click(), 400);
 });
 $("btnProgMove").addEventListener("click", () => doProgTransfer("move"));
 const validName = nm => !!nm && /^[\x20-\x7E]+$/.test(nm);
@@ -5200,6 +5458,8 @@ function dispName(st) {
 }
 function changedCount(st) { return st.params.filter(p => (p.base !== undefined && p.v !== p.base) || (p.vB !== undefined && p.base !== undefined && p.vB !== p.base)).length; }
 
+function cpuTotalNow() { let t = 0, any = false, unknown = false; blocks.forEach(st => { const k = devKeyOf(st); if (k && k !== "DELETE") { const ef = byKey.get(k); if (ef) { any = true; if (typeof ef.cpu === "number") t += ef.cpu; else unknown = true; } } }); return any ? { t, unknown } : null; }
+function updateCpuLine() { const el = $("cpuLine"); if (!el) return; const r = cpuTotalNow(); el.textContent = r === null ? "" : tt("CPU 合計") + ": " + Math.round(r.t / 706000 * 100) + "%" + (r.unknown ? tt("（未測定のエフェクトを含む）") : ""); }
 function renderChain() {
   const wrap = $("chain");
   wrap.innerHTML = "";
@@ -5260,6 +5520,7 @@ function renderChain() {
       sw.appendChild(c);
     });
   }
+  updateCpuLine();
 }
 
 function drawChainLines() {
@@ -5997,7 +6258,7 @@ function panelHtml(face, st) {
   const isA = face === "A";
   const slotV = isA ? st.slotA : st.slotB;
   const ooOn = isA ? (st.onOffA === "on" ? true : st.onOffA === "off" ? false : !!st.fetchedOn) : effOnOffB(st);
-  return `<div class="panel${st.devSrc === face ? " editface" : ""}${isA ? "" : " proonly"}"${isA ? "" : " inert"}>${isA ? "" : '<span class="proonly-tag">開発中</span>'}<div class="editbox"><div class="ptitle">${isA ? '<span class="devctl" inert><span class="proonly-tag">開発中</span>' : ""}<button class="sub pCopySound">${tt("今の音を読み込む")}</button> <button class="sub pCopyFace">${tt("コピー")}</button> <button class="sub pPasteFace"${faceClip ? "" : " disabled"}>${tt("貼り付け")}</button>${isA ? "</span>" : ""} <button class="sub pClearFace"${faceIsSet(st, face) ? "" : " disabled"}>${tt("クリア")}</button></div>
+  return `<div class="panel${st.devSrc === face ? " editface" : ""}${isA ? "" : " proonly"}"${isA ? "" : " inert"}>${isA ? "" : '<span class="proonly-tag">' + tt("開発中") + '</span>'}<div class="editbox"><div class="ptitle">${isA ? '<span class="devctl" inert><span class="proonly-tag">' + tt("開発中") + '</span>' : ""}<button class="sub pCopySound">${tt("今の音を読み込む")}</button> <button class="sub pCopyFace">${tt("コピー")}</button> <button class="sub pPasteFace"${faceClip ? "" : " disabled"}>${tt("貼り付け")}</button>${isA ? "</span>" : ""} <button class="sub pClearFace"${faceIsSet(st, face) ? "" : " disabled"}>${tt("クリア")}</button></div>
     <div class="prow"><span class="plabel">${isLineSelectorFx(face === "A" ? st.fx : (st.fxB !== undefined ? st.fxB : st.fx)) ? tt("ルート選択") : tt("ブロック ON/OFF")}</span><button class="sub onOffBtn${ooOn ? " on" : ""}" data-face="${face}"${isNoOnOffFx(face === "A" ? st.fx : (st.fxB !== undefined ? st.fxB : st.fx)) ? " disabled" : ""}>${isLineSelectorFx(face === "A" ? st.fx : (st.fxB !== undefined ? st.fxB : st.fx)) ? (ooOn ? tt("Aルート") : tt("Bルート")) : (ooOn ? "ON" : "OFF")}</button></div>
     <div class="prow"><span class="plabel">${tt("エフェクト")}</span><select class="fxSel" data-face="${face}">${isA ? fxOptions(st.fx) : fxOptionsB(st)}</select></div>
     ${fxWarnHtml(face, st)}
