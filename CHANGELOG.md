@@ -1,5 +1,35 @@
 # 更新履歴 / Changelog
 
+## v0.4.3（2026-12-02）
+※ v0.4.2 は公開せず、本版（v0.4.3）にまとめました。v0.4.1 からお使いの方は、本版にそのまま差し替えてください。
+- プログラムを切り替えたあと、ブロックごとの Slot の基準が新しいプログラムに合わず、ブロックをクリックすると本体の Slot まで切り替わってしまう問題を修正しました
+- 保存 Slot の読み取り位置が1ブロック分ずれていた問題を修正しました（ヘッダー g16〜g29）
+- edit のクリアで、別の Slot が上書きされてしまう問題を修正しました（ホーム Slot にはホーム Slot 自身の取得値を書き、edit が入っていた Slot にはその Slot の取得値を書き戻します）
+- Slot の取得中や送信中に状態の読み直しが割り込むと、一時的な Slot をホーム Slot と誤って記録してしまう問題を修正しました（取得中にプログラムが切り替わった場合は、取得を中止します）
+- 初めて行くプログラムへ切り替えたときの復元は、状態を読み直してから送るようにしました
+- edit 中に本体のフットスイッチでプログラムを切り替えると、edit の破棄と一緒に本体の音も ORIGINAL に戻すようになりました
+- 本体のフットスイッチでのプログラム切り替えが、ツール側にも届くようになりました（接続時にセッション開始コマンドを送るようにしました）
+- 接続ボタンの行の余白と「取得完了」表示の位置を整えました
+- Note: v0.4.2 was never released; its changes are included in this version (v0.4.3). If you are using v0.4.1, please replace it with this version.
+- Fixed the per-block baseline Slot not following program switches; clicking a block could switch the device's Slot to the previous program's value
+- Fixed saved Slot values being read shifted by one block (header groups g16-g29)
+- Fixed clearing an edit overwriting a different Slot (the home Slot now gets its own fetched values, and the Slot the edit lived in gets its own fetched values written back)
+- Fixed a temporary Slot being misrecorded as the home Slot when a state re-read interrupted a Slot fetch or an in-flight send (a fetch is now aborted if the program changes mid-fetch)
+- Restores for a first-visited program are now sent after the state has been re-read
+- Switching programs with the device footswitch while editing now also returns the device sound to ORIGINAL as the edit is discarded
+- Program switches made with the device footswitch now reach the tool as well (a session-start command is sent when connecting)
+- Tidied the spacing of the connect button row and the position of the fetch-complete indicator
+
+## v0.4.1（2026-12-02）
+- edit のクリアで、表示だけでなく本体の音も読み込み時の状態（ORIGINAL）に戻るようにしました
+- 試用レポートの送信結果が分かるようにしました（送信中はボタンを無効にし、失敗したときはその旨を表示します。本文は失敗しても残ります）
+- 英語表示の残りを整えました（「開発中」タグ、ダウンロードエフェクトの選択肢、本体へ保存欄の見出しとラベル）
+- リグ設定エリアの余白を詰めて、少しコンパクトにしました
+- Clearing an edit panel now also returns the device sound to the loaded state (ORIGINAL), so the display and the sound agree
+- Trial report now shows whether sending succeeded (the button is disabled while sending, failures are reported, and your text is kept on failure)
+- Finished the remaining English labels (In development tags, the downloaded-effects option, and the Save to device section)
+- Tightened the spacing of the Rig settings area
+
 ## v0.4.0（2026-12-02）
 - ベータ版の編集モデルを整理: 1ブロックの音色比較と SysEx 書き出しに絞り、ブロックを切り替えると編集は破棄され、本体の音も読み込み時の状態に戻ります（本体を汚しません）
 - ORIGINAL は常に ON で鳴るようにし、比較試聴で音が出ないことがないように。ORIGINAL の ON/OFF 表示は廃止

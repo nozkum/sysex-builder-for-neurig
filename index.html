@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG Beta ver. v0.4.1 （形式: yymmddhhmm、編集のたびに更新） -->
+<!-- SysEx Builder for NEURIG Beta ver. v0.4.3 （形式: yymmddhhmm、編集のたびに更新） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -30,6 +30,7 @@
   .brand { font-size: 19px; font-weight: bold; letter-spacing: .04em; }
   .brand span { font-size: 12px; color: #9a9ab0; font-weight: normal; margin-left: 8px; }
   .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 16px; background: #14141b; border-bottom: 1px solid #26262f; }
+  #btnConnect, #btnLoadSel { min-width: 140px; }
   #namesWrap, #rigSwitchWrap { flex-basis: 100%; }
   main { padding: 12px 16px 20px; }
   h2 { font-size: 17px; margin: 22px 0 8px; color: #8fc1ff; border-bottom: 1px solid #2c2c38; padding-bottom: 5px; }
@@ -185,7 +186,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">Beta / Chocolate Plus 用 / ver. v0.4.1</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">Beta / Chocolate Plus 用 / ver. v0.4.3</span></div>
   <select id="langSel" style="float:right; margin-top:4px;"><option value="ja">日本語</option><option value="en">English</option></select>
 </header>
 <div data-i18n-html="unofficial" style="border:1px solid #8a6d3b; background:#2a2113; color:#ffd9a0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）</div>
@@ -203,7 +204,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 ・複数ブロック分をまとめた SysEx（開発中）<br>
 ・全部が1画面にあります。本体では奥のメニューにある Rig Mode の切替も、ページを潜らずその場でできます</div>
 <div data-i18n-html="connectNote" style="border:1px solid #3b5bdb; background:#131c2a; color:#a9c6ff; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px;">PC と NEURIG を USB 接続し、NEURIG 本体の Bluetooth（アプリ接続）を切ってから [NEURIGと接続] を押してください。Chrome / Edge 専用です。iPhone / iPad（iOS）では Chrome でも動作しません。</div>
-<div style="margin:10px 0;"><button id="btnConnect" data-i18n="NEURIGと接続">NEURIGと接続</button> <span id="portInfo" class="note" data-i18n="未接続">未接続</span></div>
+<div style="margin:10px 0; padding-left:16px;"><button id="btnConnect" data-i18n="NEURIGと接続">NEURIGと接続</button> <span id="portInfo" class="note" data-i18n="未接続">未接続</span></div>
 <div class="toolbar">
 
   <label style="display:none;">生成:
@@ -222,12 +223,12 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
   </span>
   <span id="rigSwitchWrap">
     <button id="btnLoadSel" disabled data-i18n="リグ読み込み">リグ読み込み</button>
-    <span id="fetchDone" style="display:none;"><span data-i18n="取得完了">取得完了</span> <span class="tipwrap"><span class="tipmark">?</span><span class="tip" id="fetchDoneTip"></span></span></span>
     <label><span data-i18n="リグ選択: ">リグ選択: </span><select id="rigNum" style="min-width:230px;"></select></label>
     <button id="btnRigSwitch" class="sub" disabled style="display:none;">リグ切替</button>
     <span class="devbtn-wrap" inert><span class="proonly-tag" data-i18n="開発中">開発中</span><button id="btnRigNamesTop" class="sub devbtn" disabled data-i18n="リグ名を再取得">リグ名を再取得</button></span>
     <span class="tipwrap"><span class="tipmark">?</span><span class="tip" data-i18n-html="pcNote">このツールは Bank モード専用です。本体の設定（Program Change Mode）が Bank でないと切り替わりません。切替には「Program Change Receive = On」が必要です（RX Ch は Omni 前提）<br>リグを切り替えたら [リグ読み込み] で内容を取得してください</span></span>
     <button id="btnFetch" class="sub" disabled style="display:none;">現在の内容を取得（エフェクト＋パラメーター値）</button>
+    <span id="fetchDone" style="visibility:hidden;"><span data-i18n="取得完了">取得完了</span> <span class="tipwrap"><span class="tipmark">?</span><span class="tip" id="fetchDoneTip"></span></span></span>
     <span id="fetchInfo" class="note"></span>
   </span>
 </div>
@@ -356,13 +357,14 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
   <button id="btnResMon" class="sub" disabled>モニター開始（12秒）</button>
   <button id="btnResSave" class="sub" disabled>保存テスト送信（64 4E）</button>
   <button id="btnResCopy" class="sub">調査結果をコピー</button>
+  <button id="btnResClear" class="sub">結果をクリア</button>
 </div>
 <textarea id="resOut" rows="8" readonly placeholder="調査結果がここに出ます" style="margin-top:6px;"></textarea>
 </div>
 
 <div class="devonly"><span class="devonly-tag">開発版のみ</span>
 <h2>ログ</h2>
-<div class="edrow"><button id="btnCopyLog" class="sub">ログを全てコピー</button></div>
+<div class="edrow"><button id="btnCopyLog" class="sub">ログを全てコピー</button> <button id="btnClearLog" class="sub">ログをクリア</button></div>
 <div id="log"></div>
 </div>
 <h2><span data-i18n="試用レポート">試用レポート</span> <span class="tipwrap"><span class="tipmark">?</span><span class="tip" data-i18n-html="reportNote">本文なしでも大歓迎です。ログが自動で添付されるので、送信ボタンを押すだけで助かります。バージョン情報・ブラウザ情報も自動で付きます。連絡先は任意です（追加でお聞きしたい場合のみ使います）。</span></span></h2>
@@ -3477,7 +3479,7 @@ function trMsg(s) {
   return out.replace(/（/g, " (").replace(/）/g, ")").replace(/ {2,}/g, " ");
 }
 const HTML_I18N = {
-  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.4.1", "Beta / for Chocolate Plus / v0.4.1"],
+  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.4.3", "Beta / for Chocolate Plus / v0.4.3"],
   unofficial: ["⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）", "⚠ This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. <b>Please do not contact ZOOM about this tool.</b> (See the disclaimer at the bottom of this page.)"],
   autosave: ["⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。", "⚠ <b>Turn OFF Auto Save on the NEURIG before use.</b> If it stays ON, your current rig will be overwritten as you audition and send changes."],
   betaBanner: ["<b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style=\"font-size:12px;\">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span>", "<b>Beta version.</b> You can edit and generate SysEx with the left panel. The right panel is display-only, planned for a future update. Not supported: looper control / saving to the device from this tool (save on the device itself) / Bluetooth (USB + Chrome/Edge only; Safari is not supported). Some features are still being verified on real hardware and may be unstable. Back up your important rigs in advance."],
@@ -3543,7 +3545,7 @@ MSG_PATTERNS.push(
   [/^(.+) はリグ内に1つまでです$/, "Only one $1 per rig"]
 );
 const logLines = [];
-const BUILD_VER = "v0.4.1";
+const BUILD_VER = "v0.4.3";
 function logMsg(text, cls = "") {
   logLines.push(text); if (logLines.length > 300) logLines.shift();
   const el = $("log");
@@ -3640,7 +3642,7 @@ function resetEditorUnloaded(target) {
   selBlock = 0;
   renderChain(); renderEditor(); regenerate();
   $("fetchInfo").textContent = "";
-  $("fetchDone").style.display = "none";
+  $("fetchDone").style.visibility = "hidden";
 }
 
 // ---- MIDI ----
@@ -3656,16 +3658,24 @@ let captureBuf = null;
 function onMidiMessage(e) {
   const d = Array.from(e.data);
   if (captureBuf) captureBuf.push(d);
+  if (!FREE_TIER && d[0] === 0xB0 && d[1] === 0x45) logMsg(`受信: CC#69 = ${d[2]}（本体のプログラム切替通知）`, "sys");
+  if (!FREE_TIER && d.length === 11 && d[5] === 0x51 && d[7] === 0x14) logMsg(`受信: 51 00 14 prog=${d[8]} val=${d[9]}（本体の On/Off Control 通知）`, "sys");
   if (d[0] === 0xB0 && d[1] === 0x20) lastBankLsb = d[2];
   if (d[0] === 0xB0 && d[1] === 0x45 && d[2] < 4 && !isStompRig() && d[2] !== liveProg) {
-    liveProg = d[2];
-    const lp4 = $("liveProgSel"); if (lp4) lp4.value = String(d[2]);
-    oocState[d[2]] = 0; refreshOocButtons();
-    setTimeout(refreshProgState, 350);
+    const p = d[2];
+    const edited = FREE_TIER ? discardEditsForProgSwitch() : [];
+    const firstVisit = !progSnap[p];
+    liveProg = p;
+    const lp4 = $("liveProgSel"); if (lp4) lp4.value = String(p);
+    oocState[p] = 0; refreshOocButtons();
+    applyProgPrediction(p);
+    if (FREE_TIER) restoreEditedAfterProgSwitch(edited, firstVisit);
+    renderChain(); renderEditor(); regenerate();
+    setTimeout(() => refreshProgState(true), 350);
   }
   if (d.length === 11 && d[5] === 0x51 && d[7] === 0x14 && d[8] < 4) {
     const p = d[8], v = d[9];
-    if (p !== liveProg) setTimeout(refreshProgState, 350);
+    if (p !== liveProg) { const edited = FREE_TIER ? discardEditsForProgSwitch() : []; const firstVisit = !progSnap[p]; liveProg = p; const lp5 = $("liveProgSel"); if (lp5) lp5.value = String(p); applyProgPrediction(p); if (FREE_TIER) restoreEditedAfterProgSwitch(edited, firstVisit); renderChain(); renderEditor(); regenerate(); setTimeout(() => refreshProgState(true), 350); }
     else if ((oocState[p] === 0 || oocState[p] === 1) && oocState[p] !== v) {
       let fl = false;
       for (let b = 0; b < NBLOCKS; b++) { if (oocTargets[p][b] === 1 && blocks[b].fetchedOn !== undefined) { blocks[b].fetchedOn = !blocks[b].fetchedOn; fl = true; } }
@@ -3727,6 +3737,12 @@ $("btnConnect").addEventListener("click", async () => {
     midiIn = ins.find(i => (i.name || "").includes("NEURIG")) || ins[0] || null;
     if (!midiOut) { logMsg("MIDI 出力ポートが見つかりません", "err"); hideProgress(); return; }
     if (midiIn) midiIn.onmidimessage = onMidiMessage;
+    if (midiIn) {
+      // セッション開始（2026-12-02 実機で確認）: 公式アプリは接続直後に F0 52 00 6E 50 F7 を送り、本体が F0 52 00 6E 00 00 F7 を返す。これを送ると本体フットスイッチの通知（CC#69 / 51 00 14）が USB でも届くようになるため、全版で接続の最初に送る。反対の命令（51）は NEURIG での意味が未確認なので送らない
+      logMsg("セッション開始 50 を送信", "sys");
+      const res50 = await sendAndWait([0xF0, 0x52, 0x00, 0x6E, 0x50, 0xF7], d => d.length === 7 && d[4] === 0x00 && d[5] === 0x00, 1500);
+      logMsg(res50 ? "50 への応答を受信: " + res50.map(hx).join(" ") : "50 への応答なし（タイムアウト）", res50 ? "sys" : "err");
+    }
     if (midiIn) {
       const res = await sendAndWait([...HEAD, 0x5F, 0xF7], d => d.length >= 7 && d[4] === 0x64 && d[5] === 0x60, 2000);
       if (!res) { logMsg("NEURIG から応答がありません。USB 接続と、本体の Bluetooth（アプリ接続）が切れているか確認してください", "err"); midiIn.onmidimessage = null; midiOut = null; midiIn = null; hideProgress(); return; }
@@ -3893,28 +3909,92 @@ function restoreBlockMessages(b, st) {
   return msgs;
 }
 const FREE_TIER = true; // beta (free) build flips this: leaving a block discards its edit and restores the fetched sound
-function restoreFetchedMessages(b, st) {
+function restoreFetchedMessages(b, st, srcOverride) {
   const msgs = [];
   const ef = st.baseFx && st.baseFx !== "DELETE" ? byKey.get(st.baseFx) : null;
   if (ef) msgs.push({ key: `FT-${b}-set`, label: `Block ${b + 1} セット: ${ef.name}`, bytes: setMsg(b, ef.id) });
   else if (st.baseFx !== undefined) msgs.push({ key: `FT-${b}-del`, label: `Block ${b + 1} 削除`, bytes: deleteMsg(b) });
-  const homeSlot = st.fetchSlot !== undefined ? st.fetchSlot : st.cvSlot;
+  const homeSlot = st.homeSlot !== undefined ? st.homeSlot : st.cvSlot;
   if (!isStompRig() && homeSlot !== undefined) msgs.push({ key: `FT-${b}-slot`, label: `Block ${b + 1} Slot ${homeSlot + 1}（読み込み時）`, bytes: slotMsg(b, liveProg, homeSlot) });
-  for (const pr of (st.baseParams || [])) if (pr.base !== undefined) msgs.push({ key: `FT-${b}-p${pr.p}`, label: `Block ${b + 1} パラメーター${pr.p} = ${pr.base}`, bytes: paramMsg(b, pr.p, pr.base) });
+  // ホーム Slot へ書く値は、必ずホーム Slot 自身の取得値を使う。
+  // baseParams は syncBaseToHome で「edit が住んでいる Slot」の値に差し替わることがあり、そのまま使うと
+  // 別の Slot の値をホーム Slot に書いてしまう（Slot 2 の値で Slot 3 が壊れる不具合の原因）
+  const homeVals = isStompRig() || homeSlot === undefined ? (st.baseParams || [])
+    : (st.slotVals && st.slotVals[homeSlot]) ? st.slotVals[homeSlot]
+    : (st.baseSlot === undefined || st.baseSlot === homeSlot) ? (st.baseParams || []) : [];
+  for (const pr of homeVals) if (pr.base !== undefined) msgs.push({ key: `FT-${b}-p${pr.p}`, label: `Block ${b + 1} パラメーター${pr.p} = ${pr.base}`, bytes: paramMsg(b, pr.p, pr.base) });
   const baseOnF = st.fetchOn !== undefined ? st.fetchOn : st.fetchedOn;
   if (baseOnF !== undefined && !isNoOnOffFx(st.baseFx)) msgs.push({ key: `FT-${b}-onoff`, label: `Block ${b + 1} ${baseOnF ? "ON" : "OFF"}`, bytes: onOffMsg(b, baseOnF) });
+  // edit が住んでいた Slot（ホームと違う場合）の保存値を、本体の Slot ストレージへ書き戻し、最後にホーム Slot へ戻す
+  if (!isStompRig() && homeSlot !== undefined) {
+    const srcs = srcOverride || st._progSwitchSrc || st.srcSlot || {};
+    let wroteSrc = false;
+    for (const face of ["A", "B"]) {
+      const src = srcs[face];
+      if (src === undefined || src === homeSlot) continue;
+      const vals = st.slotVals && st.slotVals[src];
+      if (!vals || !vals.length) continue;
+      msgs.push({ key: `FT-${b}-src${face}-slot`, label: `Block ${b + 1} Slot ${src + 1}（編集していた Slot）へ切替`, bytes: slotMsg(b, liveProg, src) });
+      for (const pr of vals) if (pr.base !== undefined) msgs.push({ key: `FT-${b}-src${face}-p${pr.p}`, label: `Block ${b + 1} パラメーター${pr.p} = ${pr.base}`, bytes: paramMsg(b, pr.p, pr.base) });
+      wroteSrc = true;
+    }
+    if (wroteSrc) msgs.push({ key: `FT-${b}-back`, label: `Block ${b + 1} Slot ${homeSlot + 1}（読み込み時）へ戻す`, bytes: slotMsg(b, liveProg, homeSlot) });
+  }
   return msgs;
 }
 function resetDevToFetched(st) {
-  const homeSlot = st.fetchSlot !== undefined ? st.fetchSlot : st.cvSlot;
+  const homeSlot = st.homeSlot !== undefined ? st.homeSlot : st.cvSlot;
   const cv = homeSlot ?? 0;
   st.cvSlot = cv;
-  st.slotVals = [undefined, undefined, undefined]; if (st.baseParams) st.slotVals[cv] = st.baseParams;
+  // 取得済みの Slot の値は消さない（復元で本体の Slot は取得値どおりに戻っているので、そのまま使える）
+  st.slotVals = st.slotVals || [undefined, undefined, undefined];
+  if (!st.slotVals[cv] && st.baseParams && st.baseParams.length && (st.baseSlot === undefined || st.baseSlot === cv)) st.slotVals[cv] = st.baseParams;
+  // 基準（baseParams）をホーム Slot の値にそろえ直す
+  if (st.slotVals[cv]) st.baseParams = st.slotVals[cv];
+  else if (st.baseParams !== undefined && st.baseSlot !== undefined && st.baseSlot !== cv) st.baseParams = []; // 別 Slot の値を基準に残さない（setHomeSlot と同じ扱い）
   st.selSlot = cv; st.baseSlot = cv;
   st.devFace = undefined; st.selFace = undefined;
   st.selSrc = isStompRig() ? "S" : cv; st.devSrc = isStompRig() ? "S" : cv;
   st.devFx = st.baseFx; st.dispFx = st.baseFx;
   st.devVals = {}; (st.baseParams || []).forEach(pr => { if (pr.base !== undefined) st.devVals[pr.p] = pr.base; });
+}
+function setHomeSlot(st, s) {
+  if (s === undefined || s < 0 || s > 2) return;
+  const changed = st.homeSlot !== s;
+  st.homeSlot = s;
+  st.storedSlot = s;
+  if (!changed) return;
+  st.selSlot = s; st.baseSlot = s;
+  if (st.slotVals && st.slotVals[s]) st.baseParams = st.slotVals[s];
+  else if (st.baseParams !== undefined) st.baseParams = [];
+}
+function discardEditsForProgSwitch() {
+  const edited = [];
+  blocks.forEach((st, b) => {
+    if (!st.fetched || (!st.fx && !st.fxB)) return;
+    edited.push(b);
+    st._progSwitchSrc = { A: st.srcSlot ? st.srcSlot.A : undefined, B: st.srcSlot ? st.srcSlot.B : undefined };
+    st.fx = ""; st.params = []; st.paramsFxKey = ""; st.fxB = undefined; st.paramsB = []; st.paramsBFxKey = "";
+    st.onOffA = undefined; st.onOffB = undefined; st.slotTouchedA = false; st.slotTouchedB = false;
+    st.srcSlot = { A: undefined, B: undefined };
+    st.devFace = undefined; st.selFace = undefined;
+  });
+  return edited;
+}
+let pendingFirstVisitRestore = [];
+function restoreEditedAfterProgSwitch(edited, firstVisit) {
+  // 初めて行くプログラムでは、ホーム Slot も保存 ON/OFF もまだ分からない（homeSlot は前のプログラムのまま）。
+  // このまま送ると前のプログラムの Slot を新しいプログラムに選ばせたり、別の Slot に値を書いたりするので、
+  // 復元は refreshProgState(true) がヘッダーを読んだあとに回す
+  if (firstVisit) { edited.forEach(b => { if (!pendingFirstVisitRestore.includes(b)) pendingFirstVisitRestore.push(b); }); return; }
+  edited.forEach(b => {
+    const st = blocks[b];
+    st.fetchOn = st.fetchedOn;
+    const msgs = restoreFetchedMessages(b, st);
+    if (msgs.length) sendBundle(msgs, `Block ${b + 1} の編集を破棄して元の音に復元`);
+    st._progSwitchSrc = undefined;
+    resetDevToFetched(st);
+  });
 }
 function freeTierLeave(b) {
   if (!FREE_TIER || !midiOut) return;
@@ -3930,6 +4010,7 @@ function freeTierLeave(b) {
 function clearFace(face, b) {
   const st = blocks[b];
   if (!st || !st.fetched) return;
+  const srcAtEntry = st.srcSlot ? st.srcSlot[face] : undefined;
   const clearB = () => {
     st.fxB = undefined; st.paramsB = []; st.paramsBFxKey = "";
     st.onOffB = undefined; st.slotTouchedB = false; st.slotB = undefined;
@@ -3949,9 +4030,10 @@ function clearFace(face, b) {
     clearB();
   }
   const wasLive = st.devSrc === face || st.selSrc === face;
+  const rm = wasLive && midiOut ? restoreFetchedMessages(b, st, { [face]: srcAtEntry }) : null;
   if (wasLive) resetDevToFetched(st);
   logMsg(`Block ${b + 1} の edit（${face === "A" ? "左" : "右"}）を初期状態に戻しました`, "sys");
-  if (wasLive && midiOut) { const rm = restoreFetchedMessages(b, st); if (rm.length) sendBundle(rm, `Block ${b + 1} の edit をクリアして元の音に復元`); }
+  if (rm && rm.length) sendBundle(rm, `Block ${b + 1} の edit をクリアして元の音に復元`);
   renderEditor(); regenerate();
 }
 function restoreMessages() {
@@ -4032,7 +4114,7 @@ function parse7fMeta(d) {
   for (let k = 0; k < 14; k++) { const r = best.off + 20 * k; slots.push(r - 5 >= 0 ? d[r - 5] : 0); onoffs.push(r - 10 >= 0 ? d[r - 10] : 0); }
   // ヘッダーミラー（g15〜g28）= プログラムに保存されたSlot。レコード側（上で読んだ値）= 本体が今表示している実効Slot。64 02 ダンプが返すのは実効Slotの値
   const effSlots = slots.slice();
-  if (d.length > 160) for (let k = 0; k < 14; k++) { const mv = d[8 + (15 + k) * 5] + d[9 + (15 + k) * 5] * 128; if (mv >= 0 && mv <= 2) slots[k] = mv; }
+  if (d.length > 160) for (let k = 0; k < 14; k++) { const mv = d[8 + (16 + k) * 5] + d[9 + (16 + k) * 5] * 128; if (mv >= 0 && mv <= 2) slots[k] = mv; }
   return { slots, effSlots, onoffs };
 }
 function parse7fBlockIds(d) {
@@ -4128,23 +4210,43 @@ let slotFetchBusy = false;
 async function fetchBlockSlots(b) {
   const st = blocks[b];
   if (!midiOut || !midiIn || slotFetchBusy) return;
-  await sendQueue;
-  if (isStompRig()) return;
-  if (!st.fetched || st.fetched === "Blank" || !st.baseFx) return;
-  st.slotVals = st.slotVals || [undefined, undefined, undefined];
-  if (st.baseSlot !== undefined && !st.slotVals[st.baseSlot] && st.baseParams) st.slotVals[st.baseSlot] = st.baseParams;
-  const missing = [0, 1, 2].filter(x => !st.slotVals[x]);
-  if (!missing.length) return;
+  // 読み直し（refreshProgState）の最中は Slot を動かさない。終わってからやり直す
+  if (progRefreshBusy) { setTimeout(() => fetchBlockSlots(b), 300); return; }
+  // await の前に旗を立てる（待っている間に読み直しや別の取得が割り込まないように）
   slotFetchBusy = true; busyOn();
   try {
+    await sendQueue;
+    if (isStompRig()) return;
+    if (!st.fetched || st.fetched === "Blank" || !st.baseFx) return;
+    st.slotVals = st.slotVals || [undefined, undefined, undefined];
+    if (st.baseSlot !== undefined && !st.slotVals[st.baseSlot] && st.baseParams && st.baseParams.length) st.slotVals[st.baseSlot] = st.baseParams;
+    const missing = [0, 1, 2].filter(x => !st.slotVals[x]);
+    if (!missing.length) return;
+    const progAtStart = liveProg;
+    const homeAtStart = st.homeSlot !== undefined ? st.homeSlot : st.cvSlot;
+    let touched = false;
     for (const s of missing) {
-      midiOut.send(slotMsg(b, liveProg, s));
+      // プログラムが切り替わったら、新しいプログラムへは Slot 命令を出さずに中止
+      if (liveProg !== progAtStart) break;
+      midiOut.send(slotMsg(b, progAtStart, s));
+      touched = true;
       await sleep(250);
+      if (liveProg !== progAtStart) break;
       const vals = await fetchSlotVals(b);
+      if (liveProg !== progAtStart) break; // 切替後に読んだ値は別プログラムの Slot の可能性があるので捨てる
       if (vals) st.slotVals[s] = vals;
     }
-    const target = st.selSlot !== undefined ? st.selSlot : (st.cvSlot ?? 0);
-    midiOut.send(slotMsg(b, liveProg, target));
+    if (liveProg !== progAtStart) {
+      // 元のプログラムで一時的に切り替えた Slot を、元のホームへ戻しておく（戻ってきたときに一時的な Slot をホームと読まないように）
+      if (touched && homeAtStart !== undefined) { midiOut.send(slotMsg(b, progAtStart, homeAtStart)); await sleep(150); }
+      if (st.homeSlot !== undefined && st.slotVals[st.homeSlot]) { st.baseParams = st.slotVals[st.homeSlot]; st.baseSlot = st.homeSlot; }
+      logMsg(`Block ${b + 1}: 取得中にプログラムが切り替わったため、Slot の着地を中止しました`, "sys");
+      if (selBlock === b) { renderEditor(); regenerate(); }
+      return;
+    }
+    if (st.homeSlot !== undefined && st.slotVals[st.homeSlot]) { st.baseParams = st.slotVals[st.homeSlot]; st.baseSlot = st.homeSlot; }
+    const target = st.homeSlot !== undefined ? st.homeSlot : (st.cvSlot ?? 0);
+    midiOut.send(slotMsg(b, progAtStart, target));
     st.cvSlot = target;
     st.devSrc = target;
     if (st.slotVals[target]) { st.devVals = {}; st.slotVals[target].forEach(pr => { if (pr.base !== undefined) st.devVals[pr.p] = pr.base; }); st.devFace = undefined; }
@@ -4380,9 +4482,10 @@ $("btnFetch").addEventListener("click", async () => {
   regenerate();
   resetCmp(); allBypassOn = false; bypassSnapshot = null; for (let i = 0; i < 4; i++) { const fb = $("fsw" + i); if (fb) fb.classList.remove("on"); }
   $("fetchDoneTip").textContent = trMsg(`一致 ${matched} / 空 ${blank} / 同名候補あり ${amb} / 不明 ${unknown} / パラメーター ${pcount} 件`);
-  $("fetchDone").style.display = "";
-  blocks.forEach(st => { if (st.baseParams !== undefined) { st.slotVals = [undefined, undefined, undefined]; st.slotVals[st.cvSlot ?? 0] = st.baseParams; st.selSlot = st.cvSlot ?? 0; st.baseSlot = st.cvSlot ?? 0; st.fetchSlot = st.cvSlot ?? 0; st.fetchOn = st.fetchedOn; st.fx = ""; st.params = []; st.paramsFxKey = ""; st.fxB = undefined; st.paramsB = []; st.paramsBFxKey = ""; st.onOffA = undefined; st.onOffB = undefined; st.srcSlot = { A: undefined, B: undefined }; st.devFace = undefined; st.selFace = undefined; st.selSrc = isStompRig() ? "S" : (st.cvSlot ?? 0); st.devVals = {}; (st.baseParams || []).forEach(pr => { if (pr.base !== undefined) st.devVals[pr.p] = pr.base; }); st.devSrc = isStompRig() ? "S" : (st.cvSlot ?? 0); } });
+  $("fetchDone").style.visibility = "visible";
+  blocks.forEach(st => { if (st.baseParams !== undefined) { st.slotVals = [undefined, undefined, undefined]; st.slotVals[st.cvSlot ?? 0] = st.baseParams; st.homeSlot = st.storedSlot !== undefined ? st.storedSlot : (st.cvSlot ?? 0); st.selSlot = st.homeSlot; st.baseSlot = st.homeSlot; st.fetchOn = st.fetchedOn; st.fx = ""; st.params = []; st.paramsFxKey = ""; st.fxB = undefined; st.paramsB = []; st.paramsBFxKey = ""; st.onOffA = undefined; st.onOffB = undefined; st.srcSlot = { A: undefined, B: undefined }; st.devFace = undefined; st.selFace = undefined; st.selSrc = isStompRig() ? "S" : (st.cvSlot ?? 0); st.devVals = {}; (st.baseParams || []).forEach(pr => { if (pr.base !== undefined) st.devVals[pr.p] = pr.base; }); st.devSrc = isStompRig() ? "S" : (st.cvSlot ?? 0); if (st.slotVals[st.homeSlot]) st.baseParams = st.slotVals[st.homeSlot]; else if (st.homeSlot !== (st.cvSlot ?? 0)) st.baseParams = []; } });
   blocks.forEach((st, b) => { if (st.baseParams && st.baseParams.length && st.storedSlot !== undefined && st.cvSlot !== undefined && st.storedSlot !== st.cvSlot) logMsg(`Block ${b + 1}: 本体が選択中のSlot ${st.cvSlot + 1} の値を読みました（プログラムに保存されたSlotは ${st.storedSlot + 1}）`, "sys"); });
+  pendingFirstVisitRestore = [];
   fetchBlockSlots(selBlock);
   lastFetchMs = Date.now() - fetchT0;
   if (curRigNum !== null) { $("saveRigNum").value = curRigNum; $("libRigNum").value = curRigNum; refreshRigNumNames(); }
@@ -4453,15 +4556,23 @@ function refreshFsUI() {
 }
 document.querySelectorAll(".libProgName").forEach(sp => {
   const sw = Number(sp.dataset.prog);
+  let nameClickTimer = null;
+  const canEditName = () => !FREE_TIER && $("rigModeSel").value !== "stomp" && fsAssign[sw] === 0;
   sp.addEventListener("click", e => {
     if (sp.contentEditable === "true") { e.stopPropagation(); return; }
-    if ($("rigModeSel").value !== "stomp" && fsAssign[sw] === 0 && sw === liveProg) {
-      e.stopPropagation();
-      sp.contentEditable = "true";
-      sp.focus();
-      const range = document.createRange(); range.selectNodeContents(sp);
-      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    }
+    if (!canEditName()) return;
+    e.stopPropagation();
+    clearTimeout(nameClickTimer);
+    nameClickTimer = setTimeout(() => { nameClickTimer = null; pressSw(sw); }, 250);
+  });
+  sp.addEventListener("dblclick", e => {
+    if (!canEditName()) return;
+    e.stopPropagation();
+    clearTimeout(nameClickTimer); nameClickTimer = null;
+    sp.contentEditable = "true";
+    sp.focus();
+    const range = document.createRange(); range.selectNodeContents(sp);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
   });
   sp.addEventListener("keydown", e => {
     e.stopPropagation();
@@ -4527,14 +4638,14 @@ let idShift7 = 0, progRefreshBusy = false;
 const progSnap = [null, null, null, null];
 function snapshotProg(p) {
   if (p < 0 || p > 3) return;
-  progSnap[p] = { on: blocks.map(st => st.savedOn), slots: blocks.map(st => st.cvSlot) };
+  progSnap[p] = { on: blocks.map(st => st.savedOn), slots: blocks.map(st => st.homeSlot !== undefined ? st.homeSlot : st.cvSlot) };
 }
 function applyProgPrediction(p) {
   const snap = progSnap[p];
   if (!snap) return;
   blocks.forEach((st, b) => {
     if (snap.on[b] !== undefined) { st.savedOn = snap.on[b]; st.fetchedOn = snap.on[b]; }
-    if (!isStompRig() && snap.slots[b] !== undefined && snap.slots[b] >= 0 && snap.slots[b] <= 2) { st.cvSlot = snap.slots[b]; }
+    if (!isStompRig() && snap.slots[b] !== undefined && snap.slots[b] >= 0 && snap.slots[b] <= 2) { st.cvSlot = snap.slots[b]; setHomeSlot(st, snap.slots[b]); if (typeof st.devSrc === "number") st.devSrc = st.homeSlot; if (typeof st.selSrc === "number") st.selSrc = st.homeSlot; }
   });
 }
 function refreshOocButtons() { refreshFsUI(); }
@@ -4556,7 +4667,7 @@ const doProgTransfer = (kind) => {
   oocState[to] = 0;
   const lp3 = $("liveProgSel"); if (lp3) lp3.value = String(to);
   refreshOocButtons(); refreshFsUI();
-  setTimeout(refreshProgState, 350);
+  setTimeout(() => refreshProgState(true), 350);
   logMsg(`プログラム${kind === "copy" ? "コピー" : "移動"}: P${from + 1} → P${to + 1}（51 00 ${kind === "copy" ? "0E" : "0F"}）を送信しました`, "tx");
 };
 const rigSetLast = new Map(), rigSetTimers = new Map();
@@ -4598,11 +4709,19 @@ $("btnTap").addEventListener("click", () => {
     logMsg(`TAP: ${bpm} BPM`, "tx");
   }
 });
-async function refreshProgState() {
+let progRefreshRetry = false, progRefreshRetryHome = false;
+async function refreshProgState(updateHome) {
   resetRigCompare();
-  if (!midiOut || captureBuf || progRefreshBusy) return;
+  if (!midiOut) return;
+  if (captureBuf || progRefreshBusy || slotFetchBusy) {
+    if (updateHome) progRefreshRetryHome = true;
+    if (!progRefreshRetry) { progRefreshRetry = true; setTimeout(() => { progRefreshRetry = false; const uh = progRefreshRetryHome; progRefreshRetryHome = false; refreshProgState(uh); }, 500); }
+    return;
+  }
   progRefreshBusy = true; busyOn();
   try {
+    // 送信中の命令（復元の Slot 書き戻しなど）が終わってから読む。途中で読むと一時的な Slot をホームと誤記録する
+    await sendQueue;
     const res7 = await sendAndWait([...HEAD, 0x51, 0x00, 0x7F, 0xF7], d => d[5] === 0x51 && d[7] === 0x7F, 2500);
     if (!res7 || res7.length < 200) return;
     const g15 = res7[83] + res7[84] * 128, g30 = res7[158] + res7[159] * 128;
@@ -4617,14 +4736,17 @@ async function refreshProgState() {
       const onC = rot(meta.onoffs), slC = rot(meta.slots);
       for (let b = 0; b < 14; b++) {
         if (blocks[b].fetchedOn !== undefined) { const v = onC[b] === 1; blocks[b].savedOn = (oocState[g15] === 1 && oocTargets[g15][b] === 1) ? !v : v; blocks[b].fetchedOn = v; }
-        if (slC[b] >= 0 && slC[b] <= 2) { blocks[b].cvSlot = slC[b]; if (!blocks[b].srcSlot) blocks[b].srcSlot = { A: undefined, B: undefined }; if (!isStompRig()) blocks[b].devSrc = blocks[b].selSrc !== undefined ? blocks[b].selSrc : slC[b]; }
+        if (slC[b] >= 0 && slC[b] <= 2) { blocks[b].cvSlot = slC[b]; if (!blocks[b].srcSlot) blocks[b].srcSlot = { A: undefined, B: undefined }; if (updateHome) { setHomeSlot(blocks[b], slC[b]); if (typeof blocks[b].selSrc === "number") blocks[b].selSrc = blocks[b].homeSlot; if (!isStompRig()) blocks[b].devSrc = blocks[b].selSrc !== undefined ? blocks[b].selSrc : slC[b]; if (typeof blocks[b].devSrc === "number") blocks[b].devSrc = blocks[b].homeSlot; } }
       }
     }
     const ids7r = parse7fBlockIds(res7);
     if (ids7r) for (let b = 0; b < 14; b++) { const src = b + idShift7; const id = src >= 0 && src < 14 ? ids7r[src] : null; if (!id) continue; const stb = blocks[b]; if (id.every(v => v === 0)) { stb.fetched = "Blank"; stb.baseFx = ""; stb.devFx = ""; } else { const ef7 = byId.get(id.join(",")); if (ef7) { stb.fetched = ef7.name; stb.baseFx = keyOf(ef7); stb.devFx = stb.baseFx; } } }
     blocks.forEach(s2 => { s2.devFace = undefined; s2.devVals = null; });
+    // 初めて行ったプログラムで後回しにしていた復元を、本当のホーム Slot が分かったここで行う
+    if (updateHome && pendingFirstVisitRestore.length) { const pend = pendingFirstVisitRestore; pendingFirstVisitRestore = []; restoreEditedAfterProgSwitch(pend, false); }
     renderChain(); renderEditor(); regenerate();
     snapshotProg(liveProg);
+    { const sb = blocks[selBlock]; if (sb && sb.fetched && sb.fetched !== "Blank" && sb.baseFx && sb.homeSlot !== undefined && !(sb.slotVals && sb.slotVals[sb.homeSlot])) fetchBlockSlots(selBlock); }
   } finally { progRefreshBusy = false; busyOff(); }
 }
 let confirmBusy = false, confirmPending = -1, confirmRetryTimer = null;
@@ -4643,7 +4765,7 @@ async function confirmBlockOnOff(b) {
     if (!res7 || res7.length < 200) return;
     const g15 = res7[83] + res7[84] * 128, g30 = res7[158] + res7[159] * 128;
     if (g15 < 0 || g15 > 3) return;
-    if (g15 !== liveProg) { setTimeout(refreshProgState, 50); return; }
+    if (g15 !== liveProg) { setTimeout(() => refreshProgState(true), 50); return; }
     for (let i = 0; i < 14; i++) oocTargets[g15][i] = (g30 >> i) & 1 ? 1 : 0;
     const meta = parse7fMeta(res7);
     if (!meta) return;
@@ -4707,14 +4829,17 @@ function pressSw(sw) {
       renderChain(); if (blk === selBlock) renderEditor(); regenerate();
       logMsg(`SW${sw + 1}: Block ${blk + 1} を ${nv2 ? "ON" : "OFF"}`, "tx");
     } else if (liveProg !== sw) {
+      const edited = FREE_TIER ? discardEditsForProgSwitch() : [];
+      const firstVisit = !progSnap[sw];
       snapshotProg(liveProg);
       liveProg = sw;
       const lp = $("liveProgSel"); if (lp) lp.value = String(sw);
       midiOut.send([0xB0, 0x45, sw]);
       oocState = [0, 0, 0, 0]; refreshOocButtons();
       applyProgPrediction(sw);
+      if (FREE_TIER) restoreEditedAfterProgSwitch(edited, firstVisit);
       renderChain(); renderEditor(); regenerate();
-      setTimeout(refreshProgState, 350);
+      setTimeout(() => refreshProgState(true), 350);
       logMsg(`SW${sw + 1}: Program ${sw + 1} へ切り替えました`, "tx");
     } else {
       const nv = oocState[sw] === 1 ? 0 : 1;
@@ -4919,6 +5044,7 @@ $("fileLoadPatch").addEventListener("change", async e => {
         st.slotVals = [0, 1, 2].map(s => sv.slotVals && sv.slotVals[s] ? sv.slotVals[s].map(pr => ({ p: pr.p, name: pr.name || "", base: pr.base ?? undefined, baseDisp: pr.baseDisp || "" })) : undefined);
         st.cvSlot = sv.cvSlot ?? undefined;
         st.storedSlot = sv.storedSlot ?? undefined;
+        st.homeSlot = st.storedSlot;
         st.fetchOn = sv.fetchOn === null || sv.fetchOn === undefined ? undefined : sv.fetchOn;
         st.savedOn = sv.savedOn === null || sv.savedOn === undefined ? undefined : sv.savedOn;
         st.srcSlot = { A: sv.srcSlot && sv.srcSlot.A !== null && sv.srcSlot.A !== undefined ? sv.srcSlot.A : undefined, B: sv.srcSlot && sv.srcSlot.B !== null && sv.srcSlot.B !== undefined ? sv.srcSlot.B : undefined };
@@ -6568,8 +6694,9 @@ $("selProg").addEventListener("change", () => {
   if (!midiOut) return;
   midiOut.send([0xB0, 0x45, v]);
   oocState = [0, 0, 0, 0]; refreshOocButtons();
+  applyProgPrediction(v);
   renderEditor(); regenerate();
-  setTimeout(refreshProgState, 350);
+  setTimeout(() => refreshProgState(true), 350);
   logMsg(`プログラム切替: Program ${v + 1}（CC#69 = ${v}）を送信`, "tx");
 });
 $("btnRigSwitch").addEventListener("click", () => {
@@ -6652,6 +6779,8 @@ $("btnResCopy").addEventListener("click", () => copyText($("resOut").value, "調
 $("btnRigCompare").addEventListener("click", () => setRigCompare(!rigCompare));
 renderAll();
 $("btnCopyLog").addEventListener("click", () => copyText(logLines.join("\n"), "ログ全文"));
+$("btnClearLog").addEventListener("click", () => { logLines.length = 0; const el = $("log"); if (el) el.innerHTML = ""; logMsg(`ログをクリアしました（ver. ${BUILD_VER}）`, "sys"); });
+$("btnResClear").addEventListener("click", () => { $("resOut").value = ""; });
 logMsg(`ページを読み込みました（ver. ${BUILD_VER}）。「接続」から始めてください（接続なしでも生成とコピーはできます）。`, "sys");
 // ---- floating tooltip (escapes scroll containers) ----
 const tipFloat = $("tipFloat");
