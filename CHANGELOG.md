@@ -1,5 +1,19 @@
 # 更新履歴 / Changelog
 
+## v0.5.0（2026-12-05）
+- 画面を一新しました（レイアウトと配色を整理し、少ないスクロールで使えるようにしました）
+- 編集の仕組みを変更しました: 全ブロックのパラメーターと ON/OFF を編集でき、ブロックを切り替えても編集は保持されます
+- SysEx は「各ブロックで今鳴っている Slot の変更分だけ」を生成するようにしました（Slot の切替は含みません）。上限は 128 バイトで、入れるブロックを番号ボタンで選べます
+- リグ読み込み直後に、全ブロックの Slot を先読みするようにしました（読み込み直後は数秒だけ音がミュートされます）
+- 本体のつまみで変えた値を、「本体の値を取得」で取り込めるようにしました
+- エフェクトの変更、本体への保存、リグ設定と Rig Mode の変更は「準備中」とし、将来の機能拡張に回しました
+- The UI has been redesigned (layout and colors reorganized; less scrolling)
+- New editing model: parameters and ON/OFF can be edited on all blocks, and edits are kept when you switch blocks
+- SysEx now contains just the changes in the Slot each block is playing now (no Slot switching). The limit is 128 bytes, and you pick the blocks with the numbered buttons
+- All Slots are pre-read right after a rig loads (the sound mutes for a few seconds while this runs)
+- Knob tweaks made on the unit can be pulled in with "Get values from unit"
+- Changing effects, saving to the unit, rig settings and Rig Mode are marked "coming soon" and will arrive in a future update
+
 ## v0.4.3（2026-12-02）
 ※ v0.4.2 は公開せず、本版（v0.4.3）にまとめました。v0.4.1 からお使いの方は、本版にそのまま差し替えてください。
 - プログラムを切り替えたあと、ブロックごとの Slot の基準が新しいプログラムに合わず、ブロックをクリックすると本体の Slot まで切り替わってしまう問題を修正しました
