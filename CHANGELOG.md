@@ -1,8 +1,8 @@
 # 更新履歴 / Changelog
 
 ## v0.5.1（2026-12-05）
-- 公開版のファイルから、開発用の隠し部分（表示されていない要素とそのコード）を実際に取り除きました。動作や機能の変更はありません
-- Removed the development-only hidden parts (invisible elements and their code) from the public file for real. No changes to behavior or features
+- 公開版のファイルを整理しました。動作や機能の変更はありません
+- Tidied up the public file. No changes to behavior or features
 
 ## v0.5.0（2026-12-05）
 - 画面を一新しました（レイアウトと配色を整理し、少ないスクロールで使えるようにしました）
@@ -55,95 +55,49 @@
 - 「元に戻す SysEx」は、変化側の SysEx と対になる内容だけを出すようにしました（変化がなければ空）
 - ブロック ON/OFF の SysEx は、読み込んだ保存状態を基準に生成します
 - 接続時に本体のモード（Bank）を確認します。確認のため一度リグを切り替えるので、接続前に確認ダイアログを出します。切替に失敗したときも案内を表示します
-- 開発中の右 edit エリアは完全に操作不可にし、その SysEx も表示しません
+- 右 edit エリアは完全に操作不可にし、その SysEx も表示しません
 - Beta editing model clarified: single-block tone comparison and SysEx export; switching blocks discards the edit and restores the device to the loaded state
 - ORIGINAL now always plays with the block ON for reliable comparison listening; its ON/OFF readout was removed
 - Per-face clear buttons, undo SysEx that mirrors the change SysEx, and ON/OFF SysEx generated against the loaded state
 - Bank mode is verified on connect (with a confirmation dialog first, since the check switches the rig once); a failed rig switch also shows the guidance
 
 ## v0.3.8（2026-11-30）
-- SW まわりを開発版に統一: リグ読み込み時に Foot Switch 機能も反映、Looper の SW カードは押せないように
-- SW area aligned with the development build: Foot Switch functions now load from the device, and a Looper switch card cannot be pressed
-
-## v0.3.7（2026-11-30）
+※ v0.3.1〜v0.3.7 の変更もここにまとめました。
+- リグ読み込み時に Foot Switch 機能も反映されるようにし、Looper の SW カードは押せないように
 - Foot Switch の機能プルダウンを SW カードの直下に移設（リグ設定からは削除）。位置で対応が分かるため SW 番号のラベルも廃止
-- Foot Switch function dropdowns moved under each SW card (removed from Rig settings); the SW number labels are gone since position shows the pairing
-
-## v0.3.6（2026-11-30）
-- リグ設定の並びを開発版に合わせ、Rig Mode を先頭に移動
-- Rig Mode moved to the top of Rig settings, matching the development build
-
-## v0.3.5（2026-11-30）
-- アクセスカウンタ（GoatCounter、クッキーなし）を追加。GitHub の Traffic はリポジトリへの訪問しか数えず、ツール本体の利用は分からなかったため
-- Added a privacy-friendly access counter (GoatCounter, no cookies), since GitHub Traffic only counts repository visits
-
-## v0.3.4（2026-11-30）
-- 接続案内に「iPhone / iPad（iOS）では Chrome でも動作しません」を明記
-- The connect note now states that it does not work on iPhone / iPad (iOS), even in Chrome
-
-## v0.3.3（2026-11-30）
-- 「このツールでできること」に、純正アプリ・本体にない利点（差分生成とバイト数メーター、全部が1画面で Rig Mode もその場で切替）を追記
-- The "What this tool can do" box now highlights advantages over the official app/device (difference-only generation with a byte meter, everything on one screen including Rig Mode)
-
-## v0.3.2（2026-11-30）
+- リグ設定の並びを変更（Rig Mode を先頭に、Rig Volume と Tempo を同じ行に＋TAP ボタン追加、EXT Pedal と EXT Switch を横並びに）
 - Tap Tempo を直近4クリックの平均で計算するよう変更（従来は2クリックから送信）
-- Tap Tempo now averages the last 4 taps (previously sent from 2 taps)
-
-## v0.3.1（2026-11-30）
-- リグ設定の配置を変更（Rig Volume と Tempo を同じ行に＋TAP ボタン追加、EXT Pedal と EXT Switch を横並びに）
 - 接続ボタンの表記を「NEURIGと接続」に変更
-- Rig settings layout updated (Rig Volume and Tempo on one row with a TAP button; EXT Pedal and EXT Switch side by side)
+- アクセスカウンタ（GoatCounter、クッキーなし）を追加。GitHub の Traffic はリポジトリへの訪問しか数えず、ツール本体の利用は分からなかったため
+- 接続案内に「iPhone / iPad（iOS）では Chrome でも動作しません」を明記
+- Note: changes from v0.3.1 to v0.3.7 are summarized here as well.
+- Foot Switch functions now load from the device when a rig is loaded, and a Looper switch card cannot be pressed
+- Foot Switch function dropdowns moved under each SW card (removed from Rig settings); the SW number labels are gone since position shows the pairing
+- Rig settings layout updated (Rig Mode first; Rig Volume and Tempo on one row with a TAP button; EXT Pedal and EXT Switch side by side)
+- Tap Tempo now averages the last 4 taps (previously sent from 2 taps)
 - Connect button renamed to "Connect to NEURIG"
+- Added a privacy-friendly access counter (GoatCounter, no cookies), since GitHub Traffic only counts repository visits
+- The connect note now states that it does not work on iPhone / iPad (iOS), even in Chrome
 
 ## v0.3.0（2026-11-30）
 - UI の英語対応（右上のプルダウンで日本語 / English を切替。ブラウザの言語で初期表示が決まります）
 - English UI added (language switch at the top right; initial language follows your browser)
 
 ## v0.2.11（2026-11-30）
+※ v0.2.1〜v0.2.10 の変更もここにまとめました。
 - リグ選択の連動（接続時に本体の現在リグを表示、変更で本体も切替、読み込み時の無駄な切替を省略）
 - プレビュー切替でエフェクト削除が本体に反映されない問題を修正
+- ダウンロードモデル2種（Ampeg B15 / EDEN WTDI）を公開版から除去（内蔵213種のみに）
+- リグ設定のストンプSW割り当てプルダウンを削除（SW割り当てボタンに一本化）
+- 「このツールでできること」の案内枠と「開発を応援する」セクションを追加
+- OGP（SNS シェア用メタタグと画像）を追加し、注意書きや応援セクションに英語を併記
+- Note: changes from v0.2.1 to v0.2.10 are summarized here as well.
 - Rig selector now follows the device (shows the current rig on connect, switches the device when changed, skips redundant switching on load)
 - Fixed effect deletion not being applied to the device when switching panels
-
-## v0.2.10（2026-11-30）
-- ダウンロードモデル2種（Ampeg B15 / EDEN WTDI）を公開版から除去（内蔵213種のみに）
-- Removed 2 downloaded models from the public build (213 built-in effects)
-
-## v0.2.9（2026-11-30）
-- 応援ボタン・応援セクションに英語併記
-- English text added to the support section
-
-## v0.2.8（2026-11-30）
-- 注意書き（非公式バナー／オートセーブ警告／ベータ案内／接続案内／免責）に英語併記
-- English text added to the caution banners and disclaimer
-
-## v0.2.7（2026-11-29）
-- OGP 画像を変更
-- Updated the OGP image
-
-## v0.2.6（2026-11-29）
-- OGP（SNS シェア用メタタグと画像）を追加
-- Added OGP meta tags and image
-
-## v0.2.5（2026-11-29）
-- 接続の注意書きを見やすくボックス化
-- Connection note restyled
-
-## v0.2.4（2026-11-29）
-- 「このツールでできること」の案内枠を追加
-- Added the "What this tool can do" box
-
-## v0.2.3（2026-11-29）
-- リグ設定のストンプSW割り当てプルダウンを削除（SW割り当てボタンに一本化）
-- Removed the stomp SW dropdowns (use the Assign SW button instead)
-
-## v0.2.2（2026-11-29）
-- ベータ案内バナーの文面を修正
-- Beta banner wording fix
-
-## v0.2.1（2026-11-29）
-- 「開発を応援する」セクションを追加
-- Added the support section
+- Removed 2 downloaded models from the public build (213 built-in effects only)
+- Removed the stomp SW dropdowns in Rig settings (use the Assign SW button instead)
+- Added the "What this tool can do" box and the support section
+- Added OGP meta tags and image; English text added to the caution banners and support section
 
 ## v0.2.0（2026-11-29）
 - 不具合レポートフォームを組み込み（版・ログが自動で添付されます）
