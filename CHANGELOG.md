@@ -1,5 +1,9 @@
 # 更新履歴 / Changelog
 
+## v0.5.1（2026-12-05）
+- 公開版のファイルから、開発用の隠し部分（表示されていない要素とそのコード）を実際に取り除きました。動作や機能の変更はありません
+- Removed the development-only hidden parts (invisible elements and their code) from the public file for real. No changes to behavior or features
+
 ## v0.5.0（2026-12-05）
 - 画面を一新しました（レイアウトと配色を整理し、少ないスクロールで使えるようにしました）
 - 編集の仕組みを変更しました: 全ブロックのパラメーターと ON/OFF を編集でき、ブロックを切り替えても編集は保持されます

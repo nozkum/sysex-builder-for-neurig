@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SysEx Builder for NEURIG Beta（UI 段階1・見た目の作り替え） ver. v0.5.0 （形式: yymmddhhmm、編集のたびに更新） -->
+<!-- SysEx Builder for NEURIG Beta（UI 段階1・見た目の作り替え） ver. v0.5.1 （形式: yymmddhhmm、編集のたびに更新） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -454,7 +454,7 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 <body>
 <div class="wrap">
 <header class="topbar">
-  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">Beta / Chocolate Plus 用 / ver. v0.5.0</span></div>
+  <div class="brand">SysEx Builder for NEURIG<span data-i18n-html="brandSub">Beta / Chocolate Plus 用 / ver. v0.5.1</span></div>
   <div class="hgroup">
   <nav class="hnav"><a href="https://note.com/nozomukumagai/n/ndfb57daf12a4" target="_blank" rel="noopener" data-i18n="開発記（note）">開発記（note）</a><a href="#about" data-i18n="できること">できること</a><a href="#disc" data-i18n="免責">免責</a></nav>
   <span class="hsp"></span>
@@ -538,7 +538,6 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 </div>
 <div id="swAssignHint" class="note" style="text-align:center; display:none; margin-top:4px;"></div>
 </div>
-<div class="devonly" style="margin:10px 0;"><span class="devonly-tag">開発版のみ</span><button class="sub" id="btnRigCompare">保存状態と比較視聴</button></div>
 <div class="edwrap">
 <div id="editor"></div>
 </div>
@@ -566,80 +565,8 @@ input.vin.changed { border-color: #ffb84d; color: #ffb84d; }
 
 
 
-<div class="devonly"><span class="devonly-tag">開発版のみ</span>
-<h2>リグとプログラムの整理 <span class="tipwrap"><span class="tipmark">?</span><span class="tip">現在のリグの名前の変更、プログラムやリグのコピー・移動・削除、リグのファイル保存と書き込みができます。</span></span></h2>
-<div class="edrow">
-  <button id="btnLoadSelLib" disabled>再読み込み</button>
-  <span class="plabel">リグ選択</span>
-  <label><select id="rigNumLib" style="min-width:230px;"></select></label>
-  <span class="devbtn-wrap"><span class="proonly-tag" data-i18n="開発中">開発中</span><button class="sub devbtn" id="btnRigNamesTopLib" disabled>リグ名を再取得</button></span>
-  <span class="tipwrap"><span class="tipmark">?</span><span class="tip">冒頭のリグ選択・再読み込み・リグ名を再取得と同じものです（表示も連動します）</span></span>
-</div>
-<div class="edrow">
-  <span class="plabel">リグ名</span>
-  <label><input type="text" id="libRigName" maxlength="28" style="width:200px;"></label>
-  <button class="sub" id="btnSendRigName" disabled>名前を現在のリグへ送信</button>
-  <span class="tipwrap"><span class="tipmark">?</span><span class="tip">リグ名の変更はここだけです。51 00 08、半角英数のみ・28文字まで</span></span>
-</div>
-<div class="edrow">
-  <span class="plabel">プログラム</span>
-  <label><select id="moveFrom"><option value="0">P1</option><option value="1">P2</option><option value="2">P3</option><option value="3">P4</option></select></label>
-  <span>→</span>
-  <label><select id="moveTo"><option value="0">P1</option><option value="1" selected>P2</option><option value="2">P3</option><option value="3">P4</option></select></label>
-  <button class="sub" id="btnProgCopy" disabled>コピー</button>
-  <button class="sub" id="btnProgMove" disabled>移動</button>
-  <span class="tipwrap"><span class="tipmark">?</span><span class="tip">プログラムの中身（名前・ON/OFF・Slot選択ごと）をコピー（51 00 0E）/ 移動（51 00 0F、移動は元と先の入れ替え）。選択もコピー/移動先に移ります</span></span>
-</div>
-<div class="edrow">
-  <span class="plabel">リグ</span>
-  <label>元: <select id="rigCopyFrom" style="min-width:230px;"></select></label>
-  <span>→</span>
-  <label>先: <select id="rigCopyTo" style="min-width:230px;"></select></label>
-  <button class="sub" id="btnRigCopy" disabled>コピー</button>
-  <button class="sub" id="btnRigMove" disabled>移動</button>
-  <button class="sub" id="btnRigDelete" disabled>先の番号を削除</button>
-  <span class="tipwrap"><span class="tipmark">?</span><span class="tip">リグ全体を別の番号へコピー（51 00 11）/ 移動（51 00 12、挿入式で間のリグがずれます）/ 削除（51 00 13、「先」の番号を削除）。コピー/移動先が現在のリグになります</span></span>
-</div>
-<div class="edrow">
-  <span class="plabel">リグファイル</span>
-  <button class="sub" id="btnSavePatch">ファイルに保存</button>
-  <button class="sub" id="btnLoadPatch">ファイルから読み込み</button>
-  <input type="file" id="fileLoadPatch" accept=".json,application/json" style="display:none;">
-  <span id="libInfo" class="note"></span>
-  <span style="flex-basis:100%; height:0;"></span>
-  <label>書き込み先リグ: <select id="libRigNum" style="min-width:230px;"></select></label>
-  <button id="btnLoadToRig" disabled>指定リグへ書き込む（切替→全内容を送信）</button>
-  <span class="tipwrap"><span class="tipmark">?</span><span class="tip">左パネルの内容を書き込みます（右パネルの内容を書き込む場合は、先に右パネルから左パネルへコピーしてください）。対象リグの内容は上書きされます。書き込み後は本体側で保存が必要です（Auto Save が ON の場合は自動保存、OFF の場合は本体の Save 操作をしてください）。本体の Program Change Mode が Bank である必要があります。</span></span>
-</div>
-</div>
 
-<div class="devonly keeplite"><span class="devonly-tag">開発版のみ</span>
-<h2>プログラム調査（実験） <span class="tipwrap"><span class="tipmark">?</span><span class="tip">全プログラム名の取得とライブラリアン化（プルダウン選択→取得→別プログラムへ書き込み）に向けた調査用です。まだプログラム関連のコマンドが未解読なので、まず手がかりを集めます。<br>①「51 7F ダンプ」: 全件ダンプ要求を送り、応答を丸ごと記録します（プログラム名が含まれているか確認）。<br>②「モニター」: 12秒間、受信を全部記録します。開始後に本体のフットスイッチでプログラム切替、エンコーダーでリグ切替を操作してください（切替コマンドが流れれば拾えます）。<br>結果をコピーして Muse に貼ると解析できます。</span></span></h2>
-<div>
-  <button id="btnRes51" class="sub" disabled>51 7F ダンプを取得</button>
-  <button id="btnResMon" class="sub" disabled>モニター開始（12秒）</button>
-  <button id="btnResSave" class="sub" disabled>保存テスト送信（64 4E）</button>
-  <button id="btnResCopy" class="sub">調査結果をコピー</button>
-  <button id="btnResClear" class="sub">結果をクリア</button>
-</div>
-<div style="margin-top:8px;">
-  <span class="note">MIDI 送信テスト（前後処理なしで指定メッセージだけを送る）:</span><br>
-  Rig <input type="number" id="msRig" value="80" min="1" max="200" style="width:56px;">
-  <button id="msRigFull" class="sub">Bank で呼び出し（CC#0→CC#32→PC）</button>
-  <button id="msRigDirect" class="sub">Direct で呼び出し（CC#0→CC#32→PC）</button>
-  <button id="msSyncOn" class="sub">50（PC Sync On）</button>
-  <button id="msSyncOff" class="sub">51（PC Sync Off）</button>
-</div>
-<textarea id="msRaw" rows="2" placeholder="SysEx などを貼って送る（1行＝1メッセージ、16進）。例: F0 52 00 6E 33 F7" style="margin-top:4px;"></textarea>
-<div><button id="msRawSend" class="sub">SysEx を貼って送る</button></div>
-<textarea id="resOut" rows="8" readonly placeholder="調査結果がここに出ます" style="margin-top:6px;"></textarea>
-</div>
 
-<div class="devonly keeplite"><span class="devonly-tag">開発版のみ</span>
-<h2>ログ</h2>
-<div class="edrow"><button id="btnCopyLog" class="sub">ログを全てコピー</button> <button id="btnClearLog" class="sub">ログをクリア</button></div>
-<div id="log"></div>
-</div>
 <details class="next liteonly"><summary data-i18n="これから追加する機能（準備中）">これから追加する機能（準備中）</summary><ul data-i18n-html="soonList"><li>エフェクトの変更（v0.6 予定）</li><li>本体への保存</li><li>Rig Mode の変更</li><li>リグ設定（音量・テンポ・EXT）の変更</li><li>リグやプログラムの整理</li></ul></details>
 <details class="about" id="about"><summary data-i18n="このツールについて">このツールについて</summary><div data-i18n-html="aboutBox"><b>このツールでできること</b><br>
 ・本体からリグを読み込み、PC の画面でパラメーターを編集できます（変更は本体へそのまま送信されます）<br>
@@ -3674,7 +3601,10 @@ const EFFECTS = [
 <script>
 
 "use strict";
-const $ = id => document.getElementById(id);
+const __dummyFn = new Proxy(function () {}, { get(t, p) { if (p === "length") return 0; if (typeof p === "symbol" || p === "then") return undefined; return __dummyFn; }, apply() { return __dummyEl; } });
+const __dummyList = new Proxy([], { get(t, p) { if (p === "length") return 0; if (p === Symbol.iterator) return [][Symbol.iterator].bind([]); if (typeof p === "string" && /^\d+$/.test(p)) return __dummyEl; return Reflect.get(t, p); } });
+const __dummyEl = new Proxy({}, { get(t, p) { if (p === "children" || p === "childNodes") return []; if (p === "options") return __dummyList; if (p === "classList") return { add() {}, remove() {}, toggle() {}, contains: () => false }; if (p === "style" || p === "dataset") return {}; if (p === "value" || p === "textContent" || p === "innerHTML") return ""; if (typeof p === "symbol" || p === "then") return undefined; return __dummyFn; }, set() { return true; } });
+const $ = id => document.getElementById(id) || __dummyEl;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hx = b => b.toString(16).toUpperCase().padStart(2, "0");
 const hexJoin = (arr, space) => arr.map(hx).join(space ? " " : "");
@@ -3767,7 +3697,7 @@ function trMsg(s) {
   return out.replace(/（/g, " (").replace(/）/g, ")").replace(/ {2,}/g, " ");
 }
 const HTML_I18N = {
-  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.5.0", "Beta / for Chocolate Plus / v0.5.0"],
+  brandSub: ["ベータ版 / Chocolate Plus 用 / v0.5.1", "Beta / for Chocolate Plus / v0.5.1"],
   unofficial: ["⚠ 本ツールは有志による<b>非公式</b>ツールです。株式会社ズーム（ZOOM）とは一切関係ありません。<b>本ツールについて ZOOM に問い合わせないでください。</b>（詳細はページ末尾の免責事項）", "⚠ This is an <b>unofficial</b> third-party tool, not affiliated with ZOOM. <b>Please do not contact ZOOM about this tool.</b> (See the disclaimer at the bottom of this page.)"],
   autosave: ["⚠ <b>本体のオートセーブは OFF にして使ってください。</b>ON のままだと、試聴や送信のたびに現在のリグが上書きされます。", "⚠ <b>Turn OFF Auto Save on the NEURIG before use.</b> If it stays ON, your current rig will be overwritten as you audition and send changes."],
   betaBanner: ["<b>ベータ版</b>です。左側のパネルで編集と SysEx 生成ができます。右側のパネルは将来の機能拡張予定で、現在は表示のみです。できないこと: ルーパーの操作 / 本体への保存の実行（保存は本体側の Save 操作で行ってください）/ Bluetooth 接続（USB + Chrome・Edge のみ対応、Safari は不可）。一部機能は実機検証中のため、動作が不安定な場合があります。大切なリグは事前にバックアップしてください。<br><span style=\"font-size:12px;\">Beta version: edit and generate SysEx with the left panel. The right panel is display-only (planned for a future update). Not supported: looper control / saving to the device from this tool (save on the device itself).</span>", "<b>Beta version.</b> You can edit and generate SysEx with the left panel. The right panel is display-only, planned for a future update. Not supported: looper control / saving to the device from this tool (save on the device itself) / Bluetooth (USB + Chrome/Edge only; Safari is not supported). Some features are still being verified on real hardware and may be unstable. Back up your important rigs in advance."],
@@ -3833,7 +3763,7 @@ MSG_PATTERNS.push(
   [/^(.+) はリグ内に1つまでです$/, "Only one $1 per rig"]
 );
 const logLines = [];
-const BUILD_VER = "v0.5.0";
+const BUILD_VER = "v0.5.1";
 function logMsg(text, cls = "") {
   const d = new Date(), ts = [d.getHours(), d.getMinutes(), d.getSeconds()].map(v => String(v).padStart(2, "0")).join(":") + "." + String(d.getMilliseconds()).padStart(3, "0");
   logLines.push(`[${ts}] ${text}`); if (logLines.length > 300) logLines.shift();
@@ -5225,27 +5155,7 @@ function applyProgPrediction(p) {
   if (typeof ueAfterProgSwitch === "function") ueAfterProgSwitch();
 }
 function refreshOocButtons() { refreshFsUI(); }
-const doProgTransfer = (kind) => {
-  if (!midiOut) return;
-  const from = Number($("moveFrom").value), to = Number($("moveTo").value);
-  if (from === to) { logMsg("コピー/移動の元と先が同じです", "rx"); return; }
-  midiOut.send(kind === "copy" ? progCopyMsg(from, to) : progMoveMsg(from, to));
-  if (kind === "copy") {
-    progNames[to] = progNames[from];
-    if (progSnap[from]) progSnap[to] = { on: [...progSnap[from].on], slots: [...progSnap[from].slots] };
-    oocTargets[to] = [...oocTargets[from]];
-  } else {
-    [progNames[from], progNames[to]] = [progNames[to], progNames[from]];
-    [progSnap[from], progSnap[to]] = [progSnap[to], progSnap[from]];
-    [oocTargets[from], oocTargets[to]] = [oocTargets[to], oocTargets[from]];
-  }
-  liveProg = to;
-  oocState[to] = 0;
-  const lp3 = $("liveProgSel"); if (lp3) lp3.value = String(to);
-  refreshOocButtons(); refreshFsUI();
-  setTimeout(() => refreshProgState(true), 150);
-  logMsg(`プログラム${kind === "copy" ? "コピー" : "移動"}: P${from + 1} → P${to + 1}（51 00 ${kind === "copy" ? "0E" : "0F"}）を送信しました`, "tx");
-};
+
 const rigSetLast = new Map(), rigSetTimers = new Map();
 function sendRigSetting(key, bytes) {
   if (!midiOut) return;
@@ -5509,53 +5419,15 @@ document.querySelectorAll(".fsAssignSel").forEach(sel => {
     logMsg(`Foot Switch ${sw + 1}: ${FS_OPTIONS[fn]}（51 00 07）を送信しました`, "tx");
   });
 });
-$("btnProgCopy").addEventListener("click", () => doProgTransfer("copy"));
+
 const rigRefMsg = (idx0) => { const bank = Math.floor(idx0 / 10), idx = idx0 % 10; return [...HEAD, 0x4E, 0x00, 0x00, bank & 0x7F, (bank >> 7) & 0x7F, idx, 0x00, 0xF7]; };
-const doRigTransfer = async (kind) => {
-  if (!midiOut) return;
-  const from = Math.min(200, Math.max(1, Number($("rigCopyFrom").value) || 1)) - 1;
-  const to = Math.min(200, Math.max(1, Number($("rigCopyTo").value) || 1)) - 1;
-  if (from === to) { logMsg("リグコピー/移動の元と先が同じです", "rx"); return; }
-  const sub = kind === "copy" ? 0x11 : 0x12;
-  const opMsg = kind === "copy" ? rigCopyMsg(from, to) : rigMoveMsg(from, to);
-  const label = `リグ${kind === "copy" ? "コピー" : "移動"}: Rig ${from + 1} → Rig ${to + 1}`;
-  if (!midiIn) {
-    midiOut.send([...HEAD, 0x5F, 0xF7]);
-    setTimeout(() => { if (midiOut) midiOut.send(rigRefMsg(from)); }, 150);
-    setTimeout(() => { if (midiOut) midiOut.send(opMsg); }, 300);
-    logMsg(`${label}（64 5F → 64 4E → 51 00 ${kind === "copy" ? "11" : "12"}）を送信しました`, "tx");
-    return;
-  }
-  const r1 = await sendAndWait([...HEAD, 0x5F, 0xF7], d => d.length >= 7 && d[4] === 0x64 && d[5] === 0x60, 2000);
-  if (!r1) { logMsg(`${label}: 本体から応答がありません（64 5F）`, "err"); return; }
-  const r2 = await sendAndWait(rigRefMsg(from), d => d.length === 7 && d[4] === 0x00 && d[5] === 0x00, 2000);
-  if (!r2) { logMsg(`${label}: 本体から応答がありません（64 4E）`, "err"); return; }
-  const r3 = await sendAndWait(opMsg, d => d.length >= 10 && d[5] === 0x51 && d[6] === 0x01 && d[8] === sub, 3000);
-  if (!r3) { logMsg(`${label}: 本体から完了応答がありませんでした`, "err"); return; }
-  logMsg(`${label} が完了しました。現在のリグが${kind === "copy" ? "コピー" : "移動"}先に切り替わります`, "tx");
-  const nb = $("btnAllRigNames"); if (nb && !nb.disabled) setTimeout(() => nb.click(), 400);
-};
-$("btnRigCopy").addEventListener("click", () => doRigTransfer("copy"));
-$("btnRigMove").addEventListener("click", () => doRigTransfer("move"));
-$("btnRigDelete").addEventListener("click", async () => {
-  if (!midiOut) return;
-  const to = Math.min(200, Math.max(1, Number($("rigCopyTo").value) || 1)) - 1;
-  if (!window.confirm(`Rig ${to + 1} を削除します。よろしいですか？`)) return;
-  if (!midiIn) { midiOut.send(rigDeleteMsg(to)); logMsg(`リグ削除: Rig ${to + 1}（51 00 13）を送信しました`, "tx"); return; }
-  const r = await sendAndWait(rigDeleteMsg(to), d => d.length >= 10 && d[5] === 0x51 && d[6] === 0x01 && d[8] === 0x13, 3000);
-  if (!r) { logMsg(`リグ削除: Rig ${to + 1} の完了応答がありませんでした`, "err"); return; }
-  logMsg(`リグ削除: Rig ${to + 1} を削除しました`, "tx");
-  const nb = $("btnAllRigNames"); if (nb && !nb.disabled) setTimeout(() => nb.click(), 400);
-});
-$("btnProgMove").addEventListener("click", () => doProgTransfer("move"));
+
+
+
+
+
 const validName = nm => !!nm && /^[\x20-\x7E]+$/.test(nm);
-$("btnSendRigName").addEventListener("click", () => {
-  if (!midiOut) return;
-  const nm = $("libRigName").value.trim();
-  if (!nm || !/^[\x20-\x7E]+$/.test(nm)) { logMsg("リグ名は半角英数・記号で入力してください", "err"); return; }
-  midiOut.send(rigNameMsg(nm.slice(0, 28)));
-  logMsg(`リグ名を送信: ${nm.slice(0, 28)}`, "tx");
-});
+
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function patchData() {
   return {
@@ -5582,81 +5454,9 @@ function patchData() {
     }))
   };
 }
-$("btnSavePatch").addEventListener("click", () => {
-  const data = patchData();
-  const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `neurig-rig-${(data.rigName || "rig").replace(/[^\w-]+/g, "_")}.json`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  $("libInfo").textContent = "リグを保存しました";
-  logMsg("リグをファイルに保存しました", "sys");
-});
-$("btnLoadPatch").addEventListener("click", () => $("fileLoadPatch").click());
-$("fileLoadPatch").addEventListener("change", async e => {
-  const f = e.target.files[0];
-  e.target.value = "";
-  if (!f) return;
-  try {
-    const data = JSON.parse(await f.text());
-    if (data.kind !== "rig-patch" || !Array.isArray(data.blocks)) throw new Error("リグファイルではありません");
-    data.blocks.forEach((sv, i) => {
-      const st = blocks[i];
-      if (!st || !sv) return;
-      st.fx = sv.fx || "";
-      st.fetched = sv.fetched || "";
-      st.fetchedOn = sv.fetchedOn === null || sv.fetchedOn === undefined ? undefined : sv.fetchedOn;
-      st.onOffA = sv.onOffA ?? undefined;
-      st.onOffB = sv.onOffB ?? undefined;
-      st.slotA = sv.slotA ?? undefined;
-      st.slotB = sv.slotB ?? undefined;
-      st.setFxA = true; st.setFxB = false;
-      st.enabled = true; st.amb = false;
-      st.params = (sv.params || []).map(pr => ({ p: pr.p, v: pr.v, vB: pr.vB ?? undefined, base: pr.base ?? undefined, name: pr.name || "", disp: pr.disp || "", incA: pr.incA !== false, incB: pr.incB === true }));
-      st.fxB = sv.fxB || undefined;
-      st.paramsB = (sv.paramsB || []).map(pr => ({ p: pr.p, v: pr.v, base: pr.base ?? undefined, name: pr.name || "", disp: pr.disp || "", inc: pr.inc === true }));
-      if (sv.baseFx !== undefined || sv.baseParams) {
-        st.baseFx = sv.baseFx || undefined;
-        st.baseParams = (sv.baseParams || []).map(pr => ({ p: pr.p, name: pr.name || "", base: pr.base ?? undefined, baseDisp: pr.baseDisp || "" }));
-        st.slotVals = [0, 1, 2].map(s => sv.slotVals && sv.slotVals[s] ? sv.slotVals[s].map(pr => ({ p: pr.p, name: pr.name || "", base: pr.base ?? undefined, baseDisp: pr.baseDisp || "" })) : undefined);
-        st.cvSlot = sv.cvSlot ?? undefined;
-        st.storedSlot = sv.storedSlot ?? undefined;
-        st.homeSlot = st.storedSlot;
-        st.fetchOn = sv.fetchOn === null || sv.fetchOn === undefined ? undefined : sv.fetchOn;
-        st.savedOn = sv.savedOn === null || sv.savedOn === undefined ? undefined : sv.savedOn;
-        st.srcSlot = { A: sv.srcSlot && sv.srcSlot.A !== null && sv.srcSlot.A !== undefined ? sv.srcSlot.A : undefined, B: sv.srcSlot && sv.srcSlot.B !== null && sv.srcSlot.B !== undefined ? sv.srcSlot.B : undefined };
-      } else {
-        st.baseParams = st.params.map(pr => ({ p: pr.p, name: pr.name, base: pr.base, baseDisp: pr.baseDisp }));
-        st.slotVals = [undefined, undefined, undefined];
-        st.slotVals[st.cvSlot ?? 0] = st.baseParams;
-        st.srcSlot = { A: st.cvSlot ?? 0, B: undefined };
-      }
-      st.selSlot = st.cvSlot ?? 0;
-      st.baseSlot = st.cvSlot ?? 0;
-      st.devFx = st.baseFx; st.dispFx = st.baseFx !== undefined ? st.baseFx : st.fx;
-      st.devVals = {}; (st.baseParams || []).forEach(pr => { if (pr.base !== undefined) st.devVals[pr.p] = pr.base; });
-      st.devSrc = isStompRig() ? "S" : (st.cvSlot ?? 0); st.selSrc = st.devSrc;
-      st.devFace = undefined; st.selFace = undefined;
-      st.paramsFxKey = st.fx; st.paramsBFxKey = st.fxB;
-    });
-    $("libRigName").value = data.rigName || "";
-    if (Array.isArray(data.programNames)) { progNames = [0, 1, 2, 3].map(i => typeof data.programNames[i] === "string" ? data.programNames[i] : ""); refreshFsUI(); }
-    if (Array.isArray(data.programOnOffControl)) { oocState = data.programOnOffControl.map(v => v === 0 || v === 1 ? v : null); refreshOocButtons(); }
-    if (Array.isArray(data.onOffControlTargets)) { oocTargets = data.onOffControlTargets.map(r => Array.from({ length: 14 }, (_, i) => r && (r[i] === 0 || r[i] === 1) ? r[i] : null)); if (typeof renderEditor === "function") renderEditor(); }
-    if (Array.isArray(data.stompSwAssign)) { swAssign = Array.from({ length: 4 }, (_, i) => Number.isInteger(data.stompSwAssign[i]) && data.stompSwAssign[i] >= -1 && data.stompSwAssign[i] < 14 ? data.stompSwAssign[i] : -1); refreshSwUI(); }
-    if (Array.isArray(data.footSwitch)) { fsAssign = Array.from({ length: 4 }, (_, i) => Number.isInteger(data.footSwitch[i]) && data.footSwitch[i] >= 0 && data.footSwitch[i] < 4 ? data.footSwitch[i] : 0); refreshFsUI(); }
-    if (data.extPedal) {
-      if (data.extPedal.mm) for (const k of [2, 3]) { const a = data.extPedal.mm[k]; if (Array.isArray(a)) extMM[k] = [0, 1].map(i => Number.isInteger(a[i]) && a[i] >= 0 && a[i] <= 100 ? a[i] : extMM[k][i]); }
-      if (Number.isInteger(data.extPedal.assign) && data.extPedal.assign >= 0 && data.extPedal.assign < 4) $("selExtPedal").value = String(data.extPedal.assign);
-      refreshExtMM();
-    }
-    renderAll();
-    regenerate();
-    $("libInfo").textContent = `読み込みました: ${f.name}`;
-    logMsg(`リグを読み込みました: ${f.name}`, "sys");
-  } catch (err) { logMsg("リグの読み込みに失敗: " + err.message, "err"); }
-});
+
+
+
 let lastNameChunks = null;
 function extractNameFromRecord(rec) {
   let best = "", cur = "";
@@ -5720,9 +5520,9 @@ function parseAllRigNames(chunks) {
     s2.value = sid === "rigCopyTo" ? "2" : "1";
   }
 }
-$("rigNumLib").addEventListener("change", () => { const rn = $("rigNum"); rn.value = $("rigNumLib").value; rn.dispatchEvent(new Event("change")); });
-$("btnLoadSelLib").addEventListener("click", () => $("btnLoadSel").click());
-$("btnRigNamesTopLib").addEventListener("click", () => $("btnRigNamesTop").click());
+
+
+
 $("allRigList").addEventListener("change", () => {
   const v = $("allRigList").value;
   if (!v) return;
@@ -5903,46 +5703,7 @@ async function sendRigSwitch(n) {
   }
   return result;
 }
-$("btnLoadToRig").addEventListener("click", async () => {
-  if (!midiOut) return;
-  const btn = $("btnLoadToRig");
-  btn.disabled = true;
-  try {
-    const n = Math.min(200, Math.max(1, Number($("libRigNum").value) || 1)) - 1;
-    const mSw = await sendRigSwitch(n + 1);
-    if (!mSw || curRigNum !== n + 1) { logMsg(`書き込みを中止しました: 本体が Rig ${n + 1} に切り替わりませんでした（現在 Rig ${curRigNum}）。本体の Program Change Receive = On か確認してください`, "err"); return; }
-    logMsg(`Rig ${n + 1} へ切り替えて書き込みます`, "tx");
-    midiOut.send([0xB0, 0x45, 0]);
-    await sleep(200);
-    const msgs = patchWriteMessages();
-    for (const m of msgs) { midiOut.send(m.bytes); await sleep(30); }
-    logMsg(`書き込み送信完了: ${msgs.length} メッセージ`, "sys");
-    const nm = $("libRigName").value.trim();
-    if (validName(nm)) { midiOut.send(rigNameMsg(nm.slice(0, 28))); logMsg(`リグ名を送信: ${nm.slice(0, 28)}`, "tx"); }
-    for (let p = 0; p < 4; p++) {
-      const pn = (progNames[p] || "").trim();
-      if (validName(pn)) { midiOut.send(progNameMsg(p, pn.slice(0, 28))); await sleep(50); }
-    }
-    logMsg("プログラム名を送信しました", "tx");
-    for (let p = 0; p < 4; p++) {
-      if (oocState[p] === 0 || oocState[p] === 1) { midiOut.send(oocMsg(p, oocState[p] === 1)); await sleep(50); }
-      for (let b = 0; b < 14; b++) {
-        if (oocTargets[p][b] === 0 || oocTargets[p][b] === 1) { midiOut.send(oocTargetMsg(p, b, oocTargets[p][b] === 1)); await sleep(30); }
-      }
-    }
-    for (let sw = 0; sw < 4; sw++) {
-      if (swAssign[sw] >= 0) { midiOut.send(swAssignMsg(sw, swAssign[sw], true)); await sleep(30); }
-    }
-    {
-      const v = Number($("selExtPedal").value);
-      midiOut.send(extPedalMsg(v)); await sleep(30);
-      if (v === 2 || v === 3) { midiOut.send(extPedalMMMsg(v, 1, extMM[v][0])); await sleep(30); midiOut.send(extPedalMMMsg(v, 2, extMM[v][1])); await sleep(30); }
-    }
-    for (let sw = 0; sw < 4; sw++) { midiOut.send(fsMsg(sw, fsAssign[sw])); await sleep(30); }
-    curRigNum = n + 1;
-    logMsg("本体側で保存してください（Auto Save が ON の場合は自動保存されます）", "sys");
-  } finally { btn.disabled = false; }
-});
+
 
 // ---- 初期読み込み（リグ情報＋全内容をワンボタンで） ----
 $("btnInit").addEventListener("click", async () => {
@@ -6141,57 +5902,9 @@ $("btnSaveRow").addEventListener("click", () => {
   $("btnSaveToDevice").click();
   nameEl.value = keep;
 });
-$("btnSaveToDevice").addEventListener("click", async () => {
-  if (!midiOut) return;
-  const btn = $("btnSaveToDevice");
-  const target = Math.min(200, Math.max(1, Number($("saveRigNum").value) || 1));
-  const rawName = $("saveRigName").value.trim();
-  if (rawName && !/^[\x20-\x7E]+$/.test(rawName)) { logMsg("保存する名前は半角英数・記号で入力してください", "err"); return; }
-  const srcName = (rawName ? rawName.slice(0, 28) : "") || (curRigNum !== null && rigNamesArr[curRigNum - 1]) || $("libRigName").value || "";
-  if (!window.confirm(`今聞こえている音を Rig ${target} に名前「${srcName}」で保存します。Rig ${target} の現在の内容は上書きされます。よろしいですか？`)) return;
-  btn.disabled = true;
-  try {
-    if (typeof ueBeforeSave === "function") await ueBeforeSave();
-    const items = saveCmdMsgs(target).map((bytes, i) => ({ label: i === 0 ? `保存（64 4E / Rig ${target}）` : "保存（64 5F）", bytes }));
-    await sendBundle(items, "本体へ保存");
-    await sleep(500);
-    rigQueryAt = Date.now();
-    try { midiOut.send([0xF0, 0x52, 0x00, 0x6E, 0x33, 0xF7]); } catch (e) {}
-    for (let i = 0; i < 10 && rigQueryAt; i++) await sleep(100);
-    if (curRigNum !== null && curRigNum !== target) logMsg(`注意: 本体は Rig ${curRigNum} のままです（目標 Rig ${target}）。保存先へ切り替わっていない可能性があります`, "err");
-    rigReloaded = true;
-    logMsg(`Rig ${target} へ保存しました（64 4E Bank ${Math.floor((target - 1) / 10)} / Index ${(target - 1) % 10}）`, "tx");
-    $("btnAllRigNames").click();
-    for (let i = 0; i < 40 && $("btnAllRigNames").disabled; i++) await sleep(300);
-    if (srcName && rigNamesArr.length === 200 && rigNamesArr[target - 1] !== srcName) {
-      midiOut.send(rigNameMsg(srcName));
-      await sleep(300);
-      await sendBundle(saveCmdMsgs(target).map((bytes, i) => ({ label: i === 0 ? `保存（64 4E / Rig ${target}）` : "保存（64 5F）", bytes })), "名前を保存し直し");
-      logMsg(`名前が移っていなかったため、名前「${srcName}」を送って Rig ${target} へ保存し直しました`, "sys");
-      $("btnAllRigNames").click();
-    }
-    saveNameDirty = false;
-    syncSaveRigName();
-  } finally { btn.disabled = false; }
-});
+
 // 機能制限版の保存（2026-12-04 決定）：今のリグに、名前を変えずに上書き。選んでいるプログラム・Slot・edit した値も戻さず、今の状態のまま保存する
-$("btnSaveLite").addEventListener("click", async () => {
-  if (!midiOut) return;
-  const target = curRigNum;
-  if (target === null || target === undefined) { window.alert(LANG === "en" ? "Load a rig first." : "先にリグを読み込んでください。"); return; }
-  const nm = rigNamesArr[target - 1] || "";
-  if (!window.confirm(LANG === "en"
-    ? `Save the current state (selected program, Slots and edited values) over Rig ${target}${nm ? ` "${nm}"` : ""}, exactly as it sounds now.\nThe saved contents of this rig will be replaced and cannot be restored. Continue?`
-    : `Rig ${target}${nm ? `「${nm}」` : ""}に、今の状態（選んでいるプログラムと Slot、edit した値）をそのまま上書き保存します。\nこのリグの保存内容は置き換わり、元には戻せません。よろしいですか？`)) return;
-  const btn = $("btnSaveLite"); btn.disabled = true;
-  try {
-    await sendBundle(saveCmdMsgs(target).map((bytes, i) => ({ label: i === 0 ? `保存（64 4E / Rig ${target}）` : "保存（64 5F）", bytes })), "今のリグに上書き保存");
-    logMsg(`Rig ${target} に今の状態のまま上書き保存しました`, "tx");
-    await sleep(500);
-    // 保存した内容を「元の値」にするため、読み込み直す（edit 欄の記憶は消える）
-    if ($("btnFetch") && !$("btnFetch").disabled) $("btnFetch").click();
-  } finally { btn.disabled = false; }
-});
+
 // ---- SessionZ-style UI (chain + editor) ----
 const CAT_COLORS = { "Dynamics": "#ab47bc", "Filter": "#fdd835", "Drive": "#ef5350", "Amp Head": "#ff7043", "Cabinet": "#a1887f", "Modulation": "#9ccc65", "SFX": "#fdd835", "Delay": "#9ccc65", "Reverb": "#26c6da", "Pedal": "#ffee58", "DNA": "#ef5350", "Drive DNA": "#ef5350", "Amp DNA": "#ff7043", "Tool": "#f5f5f5", "Bass": "#66bb6a" };
 let selBlock = 0;
@@ -7050,7 +6763,6 @@ function panelHtml(face, st) {
     <div id="edParams${face}"></div></div>
     <div class="sysexarea">
       <div class="ptitle" style="font-size:13px; margin-bottom:4px;">SysEx <span class="tipwrap"><span class="tipmark">?</span><span class="tip">${tt("選択中のブロックについて、この面の編集内容から生成した SysEx です。")}</span></span></div>
-    ${isStompRig() ? "" : `<div class="prow devonly"><span class="devonly-tag">開発版のみ</span><span class="plabel">${tt("Slot指定")}</span><select class="slotSel" data-face="${face}"><option value="" ${slotV === undefined ? "selected" : ""}>${tt("送らない")}</option><option value="0" ${slotV === 0 ? "selected" : ""}>Slot 1</option><option value="1" ${slotV === 1 ? "selected" : ""}>Slot 2</option><option value="2" ${slotV === 2 ? "selected" : ""}>Slot 3</option></select></div>`}
       <div id="meter${face}"></div>
       <div id="list${face}" class="msglist"></div>
       <div><button class="sub pCopyLines">${tt("コピー")}</button></div>
@@ -7368,94 +7080,27 @@ $("btnRigSwitch").addEventListener("click", async () => {
 });
 
 // ---- program research captures ----
-function fmtCapture(msgs) {
-  if (!msgs.length) return "（何も受信しませんでした）";
-  return msgs.map(d => {
-    const runs = extractRuns(d);
-    return hexJoin(d, true) + (runs.length ? `\n  文字列: ${runs.map(r => JSON.stringify(r)).join(" | ")}` : "");
-  }).join("\n");
-}
-async function collectSilence(maxMs, silenceMs) {
-  let seen = 0, last = Date.now();
-  const start = Date.now();
-  while (Date.now() - start < maxMs) {
-    await sleep(150);
-    if (captureBuf.length > seen) { seen = captureBuf.length; last = Date.now(); }
-    else if (seen > 0 && Date.now() - last > silenceMs) break;
-  }
-  const msgs = captureBuf; captureBuf = null;
-  return msgs;
-}
-let lastDump7f = null;
-$("btnResSave").addEventListener("click", () => {
-  if (!midiOut) return;
-  const rig = curRigNum ?? (Number($("rigNum").value) || 1);
-  const bank = Math.floor((rig - 1) / 10);
-  midiOut.send([...HEAD, 0x4E, 0x00, 0x00, bank & 0x7F, (bank >> 7) & 0x7F, 0x01, 0x00, 0xF7]);
-  logMsg(`保存テスト: 64 4E 00 00 [Bank ${bank}] 01 00 を送信（対象 Rig ${rig}）。続けて 64 5F も送ります`, "tx");
-  setTimeout(() => { if (midiOut) { try { midiOut.send([...HEAD, 0x5F, 0xF7]); } catch (e) {} } }, 300);
-});
-$("btnRes51").addEventListener("click", async () => {
-  if (!midiOut) { $("resOut").value = "MIDI 未接続です。先に接続してください。"; return; }
-  $("btnRes51").disabled = true;
-  $("resOut").value = "51 00 7F（全件ダンプ要求）を送信しました。応答を記録中...";
-  captureBuf = [];
-  try { midiOut.send([...HEAD, 0x51, 0x00, 0x7F, 0xF7]); } catch (e) { $("resOut").value = "送信エラー: " + e.message; captureBuf = null; $("btnRes51").disabled = false; return; }
-  const msgs = await collectSilence(12000, 1800);
-  $("resOut").value = `== 51 00 7F ダンプ: ${msgs.length} 件 ==\n` + fmtCapture(msgs);
-  logMsg(`調査: 51 7F ダンプを ${msgs.length} 件受信`, "sys");
-  const dump = msgs.reduce((a, m) => (m.length > (a ? a.length : 0) ? m : a), null);
-  if (dump) {
-    if (lastDump7f) {
-      if (lastDump7f.length === dump.length) {
-        const df = [];
-        for (let i = 0; i < dump.length; i++) if (dump[i] !== lastDump7f[i]) df.push(`offset ${i}: ${lastDump7f[i]}→${dump[i]}`);
-        logMsg(df.length ? `前回ダンプとの差分 ${df.length} 件: ${df.slice(0, 40).join(", ")}` : "前回ダンプとの差分はありません", "sys");
-      } else logMsg(`前回ダンプと長さが違います（${lastDump7f.length} → ${dump.length}）`, "sys");
-    }
-    lastDump7f = dump.slice();
-  }
-  $("btnRes51").disabled = false;
-});
-$("btnResMon").addEventListener("click", async () => {
-  if (!midiIn) { $("resOut").value = "MIDI 未接続です。先に接続してください。"; return; }
-  $("btnResMon").disabled = true;
-  captureBuf = [];
-  for (let t = 12; t > 0; t--) {
-    $("resOut").value = `モニター中... 残り ${t} 秒\n本体のフットスイッチでプログラム切替、エンコーダーでリグ切替などを操作してください。`;
-    await sleep(1000);
-  }
-  const msgs = captureBuf; captureBuf = null;
-  $("resOut").value = `== モニター結果: ${msgs.length} 件 ==\n` + fmtCapture(msgs);
-  logMsg(`調査: モニターで ${msgs.length} 件受信`, "sys");
-  $("btnResMon").disabled = false;
-});
-$("btnResCopy").addEventListener("click", () => copyText($("resOut").value, "調査結果"));
+
+
+
+
+
+
+
 
 // ---- MIDI 送信テスト（解析用）: 接続処理などの前後処理を挟まず、指定したメッセージだけを送る ----
-function msSend(bytes, label) {
-  if (!midiOut) { logMsg("送信テスト: 接続していません", "err"); return; }
-  try { midiOut.send(bytes); } catch (e) { logMsg("送信テスト: 送信に失敗しました", "err"); return; }
-  logMsg(`送信テスト ${label || ""}: ${[...bytes].map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ")}`, "sys");
-}
-function msRigParts() { const rig = Math.min(200, Math.max(1, +$("msRig").value || 1)); return { bank: Math.floor((rig - 1) / 10), idx: (rig - 1) % 10 }; }
-async function msSeq(msgs, label) { for (const m of msgs) { msSend(m, label); await sleep(30); } }
-$("msRigFull").addEventListener("click", () => { const { bank, idx } = msRigParts(); msSeq([[0xB0, 0x00, 0x00], [0xB0, 0x20, bank], [0xC0, idx]], "Rig呼出(Bank)"); });
-$("msRigDirect").addEventListener("click", () => { const rig = Math.min(200, Math.max(1, +$("msRig").value || 1)); msSeq([[0xB0, 0x00, 0x00], [0xB0, 0x20, Math.floor((rig - 1) / 128)], [0xC0, (rig - 1) % 128]], "Rig呼出(Direct)"); });
-$("msSyncOn").addEventListener("click", () => msSend([0xF0, 0x52, 0x00, 0x6E, 0x50, 0xF7], "PC Sync On"));
-$("msSyncOff").addEventListener("click", () => msSend([0xF0, 0x52, 0x00, 0x6E, 0x51, 0xF7], "PC Sync Off"));
-$("msRawSend").addEventListener("click", async () => {
-  const lines = $("msRaw").value.split(/\n/).map(x => x.trim()).filter(Boolean);
-  for (const line of lines) {
-    const bytes = line.split(/[\s,]+/).filter(Boolean).map(h => parseInt(h, 16));
-    if (!bytes.length || bytes.some(isNaN)) { logMsg("送信テスト: 解釈できない行: " + line, "err"); continue; }
-    msSend(bytes, "raw"); await sleep(30);
-  }
-});
 
-$("btnRigCompare").addEventListener("click", () => setRigCompare(!rigCompare));
+
+
+
+
+
+
+
+
+
 renderAll();
-$("btnCopyLog").addEventListener("click", () => copyText(logLines.join("\n"), "ログ全文"));
+
 function applyLiteMode() {
   document.body.classList.toggle("lite", FREE_TIER);
   document.querySelectorAll(".proonly:not(.panel), .devbtn-wrap").forEach(el => { el.inert = FREE_TIER; });
@@ -7486,8 +7131,8 @@ if (LITE_SWITCH && $("liteSw")) {
   });
 }
 applyLiteMode();
-$("btnClearLog").addEventListener("click", () => { logLines.length = 0; const el = $("log"); if (el) el.innerHTML = ""; logMsg(`ログをクリアしました（ver. ${BUILD_VER}）`, "sys"); });
-$("btnResClear").addEventListener("click", () => { $("resOut").value = ""; });
+
+
 logMsg(`ページを読み込みました（ver. ${BUILD_VER}）。「接続」から始めてください（接続なしでも生成とコピーはできます）。`, "sys");
 // ---- floating tooltip (escapes scroll containers) ----
 const tipFloat = $("tipFloat");
@@ -7539,7 +7184,7 @@ HTML_I18N.aboutBox[1] = HTML_I18N.aboutBox[1].replace(/・/g, "• ");
 const ui2ApplyLang = () => {
   const en = LANG === "en";
   const bs = document.querySelector(".brand span"); if (bs) bs.textContent = en ? bs.textContent.replace("Chocolate Plus 用", "for Chocolate Plus") : bs.textContent.replace("for Chocolate Plus", "Chocolate Plus 用");
-  const lw = $("liteSwWrap"); if (lw) { lw.title = en ? "Switch to the same look and behavior as the beta (limited version). The log and monitor stay visible" : "ベータ（機能限定版）と同じ見た目と動きに切り替えます。ログとモニターは見えたままです"; const tn = [...lw.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (tn) tn.textContent = " " + tt("機能限定版で表示"); }
+   
   for (let i = 0; i < 4; i++) { const sel = $("fsAssign" + i); if (sel) { const t = en ? `Switch ${i + 1} function` : `スイッチ ${i + 1} の機能`; sel.title = t; sel.setAttribute("aria-label", t); } }
   if (typeof ui2SyncRigMode === "function") ui2SyncRigMode();
 
@@ -8156,8 +7801,8 @@ function ueRender() {
 }
 function ueSxHtml(st, sel) {
   const u = ueOf(st);
-  return `<div class="sysexarea"><div class="ptitle"><span>${ueT("生成", "Generated")}</span> <span class="note" id="ueBytesA"></span> <button type="button" class="sub sm" id="ueCopyA">${tt("コピー")}</button> <button type="button" class="sub sm devonly keeplite" id="ueSendA">${ueT("送信", "Send")}</button></div><div class="msglist" id="ueListA"></div></div>
-      <div class="sysexarea undoarea"><div class="ptitle"><span>${ueT("復帰", "Undo")}</span> <span class="note" id="ueBytesU"></span> <button type="button" class="sub sm" id="ueCopyU">${tt("コピー")}</button> <button type="button" class="sub sm devonly keeplite" id="ueSendU">${ueT("送信", "Send")}</button></div><div class="msglist" id="ueListU"></div></div>`;
+  return `<div class="sysexarea"><div class="ptitle"><span>${ueT("生成", "Generated")}</span> <span class="note" id="ueBytesA"></span> <button type="button" class="sub sm" id="ueCopyA">${tt("コピー")}</button> </div><div class="msglist" id="ueListA"></div></div>
+      <div class="sysexarea undoarea"><div class="ptitle"><span>${ueT("復帰", "Undo")}</span> <span class="note" id="ueBytesU"></span> <button type="button" class="sub sm" id="ueCopyU">${tt("コピー")}</button> </div><div class="msglist" id="ueListU"></div></div>`;
 }
 function ueBindSx(b) {
   const fr = $("ueSxFrames"); if (fr) fr.innerHTML = ueSxHtml(blocks[b], null);
